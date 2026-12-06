@@ -16,6 +16,7 @@ skills/
 │   └── assets/                # TASTE.template.md, PRODUCT.template.md
 ├── research-synthesis/        # Gate 0: why, evidence, gaps. Runs on every lane
 ├── context-lock/              # Gate 1: who, what, visual contract, session DESIGN.md
+│   └── references/measure.md  # browser snippets that measure a reference URL or screenshot
 ├── direction-lock/            # Gate 2: three directions tied to findings
 ├── design-lock/               # Gate 3: hi-fi HTML, lint, QA, Figma export
 │   ├── design-md-spec.md
