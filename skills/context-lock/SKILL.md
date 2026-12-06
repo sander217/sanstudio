@@ -111,38 +111,57 @@ Infer what you can, then fill gaps in Step 1 and Step 1.5.
 ## Step 0.5: Reference Visual Extraction (MANDATORY when URL or screenshot provided)
 
 When the user provides a reference URL or screenshot, you MUST extract concrete
-visual values — not abstract descriptions. This is the single most important step
+visual values, not abstract descriptions. This is the single most important step
 for visual fidelity downstream.
 
-### For URLs: fetch and extract
+### Measure first, estimate last
 
-Use `web_fetch` to load the page. Then extract:
+Read `skills/context-lock/references/measure.md` and take the best path you have:
+
+1. **A browser tool that runs JavaScript** (Claude in Chrome, a Playwright or
+   Chrome DevTools MCP): open the URL at 1440 x 900, run the page digest, take
+   the hover shots and a first-screen screenshot. Values are weighted by use,
+   so the first rows are the page's real roles, not every hex that appears once.
+2. **Only a page fetch:** read the HTML and its stylesheets with `web_fetch`.
+   CSS shows what is declared, not what wins or dominates; ask for a screenshot.
+3. **A screenshot:** run the image snippet where any tool can run code (ten
+   main colors with shares, a pixel grid to read sizes); otherwise read by eye.
+
+Mark every value with where it came from: `[m]` measured, `[css]` read from
+source, `~` estimated by eye. Never present an estimate as a measurement.
+
+### The contract
 
 ```
 🎨 REFERENCE VISUAL CONTRACT
-Source: [URL]
+Source: [URL or screenshot]   Extraction: measured | css | estimated
 
-Colors (hex values):
-- Background primary: [hex] (e.g., #0A0A0A, #FFFFFF)
-- Background secondary: [hex] (e.g., #F5F5F5, #1A1A1A)
-- Primary accent: [hex] (e.g., #2563EB)
-- Secondary accent: [hex or "none"]
-- Text primary: [hex]
-- Text secondary: [hex]
-- CTA color: [hex]
+Colors (by share of use):
+- Ground: [hex] · Panel: [hex]
+- Ink: primary [hex] · secondary [hex] · muted [hex]
+- Accent: [hex] (where it appears) · Secondary accent: [hex or "none"]
+- CTA: [hex fill] on [hex text]
+- Hairline: [rgba, e.g. rgba(255,255,255,.08)] (keep translucent lines translucent)
 
-Typography:
-- Heading font: [family] (the face the reference actually uses; name it exactly)
-- Body font: [family]
-- Heading weight: [number] (e.g., 700, 600)
-- Body size estimate: [px]
+Typography (from the type rows):
+- Heading: [family] [weight] [size]/[line-height] tracking [em]
+- Body: [family] [weight] [size]/[line-height] tracking [em]
+- Label or UI text: [family] [weight] [size] [case]
+- Swap: [open face when the reference face is not free to use, else "none"]
 
-Layout:
-- Max content width: [px estimate] (e.g., 1200px, 1440px)
+Shape and depth:
+- Radius: controls [px] · cards [px] · inputs [px] · pills [px or "none"]
+- Shadow: [value or "none"] · Effects: [backdrop blur etc. or "none"]
+
+Motion:
+- Hover: [what changes] over [duration] [easing]
+- Signature motion: [keyframes the page really uses, or "none"]
+
+Layout (shares and relations, not coordinates):
+- Content width: [max-width] · Text column: [about N% of width, alignment]
 - Hero pattern: full-bleed | split-60/40 | text-only | banded
 - Navigation style: fixed top | sticky | hamburger | sidebar
-- Section gap estimate: [px]
-- Card usage: yes/no, border-radius estimate
+- Rhythm: [section gap as a multiple of the gap inside a section]
 - Grid pattern: asymmetric | equal-column | single-column
 
 Content density:
@@ -152,25 +171,38 @@ Content density:
 - Above-fold CTA count: [N]
 - Image usage: hero-only | per-section | minimal | none
 
+Rules (3 to 6, one line each, each with a number):
+- [only what a capable model told "make it look like this" would get wrong]
+
 Colors NOT present (explicit exclusion):
-- [list colors absent that Claude might default to — e.g., "no purple,
-  no gradient backgrounds, no warm tones"]
+- [colors absent that a model might default to, e.g. "no purple, no gradient
+  backgrounds, no pure white text"]
 ```
 
+**Rules earn their place.** A rule goes in only if a capable model asked to
+copy the reference would get it wrong without it: an odd weight, a negative
+tracking, a tint instead of a grey, a hover that only changes color. "Uses a
+sans-serif" fails the test. Layout rules are shares and relations ("text
+column about 45% of the width, set left"), never coordinates, so they fit a
+page the reference never had.
+
 **This contract is BINDING.** Gate 3 must use these exact values as the starting
-palette. Deviations require explicit user approval.
+palette. Deviations require explicit user approval. `~` values are confirmed
+with the user before they bind; `[m]` values are not re-asked.
 
-### For screenshots: extract what's visible
+### Fonts
 
-When the user uploads a screenshot instead of a URL, extract the same fields by
-visual inspection. Mark estimated values with `~` (e.g., `~#2563EB`). Confirm with
-user before passing downstream.
+Name the face from the digest's loaded fonts or the letterforms. When it is not
+free to use, name the closest open-licence face under Swap. Never link or copy
+the reference's font files.
 
 ### What this replaces
 
-Previous versions extracted abstract labels like "sans-first" or "copy-light".
-These are useless — they don't constrain CSS. Every value in the contract must be
-directly usable in code: hex colors, font family names, pixel values, layout ratios.
+Earlier versions read the HTML with `web_fetch` and guessed. A fetch does not
+run scripts, so many sites hide their fonts and colors from it, and a guess
+cannot tell a body color from one used once. Every value in the contract must be
+directly usable in code: hex or rgba colors, font family names, pixel and em
+values, timing and easing, layout shares.
 
 ---
 
@@ -266,6 +298,11 @@ create it. The session slug is derived from the user's request.
 - **At minimum**: `colors.primary`, `colors.surface`, `colors.on-surface`, one
   typography token (`body-md`), and the `## Overview` + `## Do's and Don'ts` sections.
 - **From reference URL/screenshot**: populate every token you extracted in Step 0.5.
+  Line height and tracking go on each typography token (`lineHeight`,
+  `letterSpacing`), radii per component under `rounded`, the hairline as a color
+  token in rgba, hover timing and easing in `## Components`, and the contract's
+  Rules as `## Do's and Don'ts` lines. Keep the `[m]`, `[css]` or `~` mark in the
+  prose so Gate 3 knows which values were measured.
 - **From Figma MCP**: ingest existing tokens directly into the YAML.
 - **From design system library (Step 0.55 picked one)**: read
   `design-systems/<name>/DESIGN.md` and use it as the **base**. Inherit its YAML
@@ -602,7 +639,7 @@ product_md: .sanstudio/PRODUCT.md | PRODUCT.md | none
 design_system_digest: [JSON] | none
 design_system_ref: <name> | <name1>+<name2> | .sanstudio/DESIGN.md | none   # library name(s) under design-systems/, or the project contract
 contract: .sanstudio (<brand>[/<product>], design <ref>, qa <N> gates, memory <N> accepted) | none
-visual_contract: {"bg_primary":"#hex","bg_secondary":"#hex","accent_primary":"#hex","accent_secondary":"#hex|none","text_primary":"#hex","text_secondary":"#hex","cta_color":"#hex","heading_font":"family","body_font":"family","heading_weight":N,"max_width":"Npx","hero_pattern":"type","section_gap":"Npx","excluded_colors":["list"]} | none
+visual_contract: {"extraction":"measured|css|estimated","bg_primary":"#hex","bg_secondary":"#hex","accent_primary":"#hex","accent_secondary":"#hex|none","text_primary":"#hex","text_secondary":"#hex","cta_color":"#hex","hairline":"rgba|none","heading_font":"family","body_font":"family","heading_weight":N,"heading_type":"size/line-height tracking","body_type":"size/line-height tracking","radius":{"control":"Npx","card":"Npx"},"hover":"change duration easing","max_width":"Npx","hero_pattern":"type","section_gap":"Npx","rules":["list"],"excluded_colors":["list"]} | none
 design_md_path: <output-root>/sessions/<slug>/DESIGN.md | none
 research_lock: [finding ids cited, e.g. C1,C3] | none
 design_md_lint: {"errors":N,"warnings":N,"blocking_failures":["list"]} | none
@@ -627,7 +664,8 @@ Acknowledge → save PARTIAL block → summarize progress.
 2. **2-question limit per turn.** Infer-and-confirm doesn't count.
 3. **The Key Insight must be specific.** "Consider accessibility" is a failure.
 4. **Visual Contract must have hex values.** "dark theme" is a failure. "#0A0A0A bg,
-   #FFFFFF text, #2563EB accent" is correct.
+   #FFFFFF text, #2563EB accent" is correct. Measure before you estimate, and mark
+   which values are which.
 5. **Match the user's energy.** ITERATE = fast. BLANK = exploratory.
 6. **No AI slop.** No filler, no corporate voice, no empty praise.
 7. **Emit DESIGN.md when extracting visual contract.** This is the cross-gate

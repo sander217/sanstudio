@@ -107,8 +107,8 @@ w=$( { grep -rnEi 'base64|\bcurl\b|\bfetch\(|\bsudo\b' "$PKG" || true; } | wc -l
 [[ "$w" == "0" ]] || warn "$w lines mention base64, curl, fetch or sudo; Agensi scores each as a warning"
 
 echo "scan: third-party licences"
-for lic in APACHE-2.0.txt MIT-hallmark.txt MIT-taste-skill.txt; do [[ -f "$PKG/licenses/$lic" ]] || fail "missing licenses/$lic (required by an adapted source)"; done
-grep -q "impeccable" "$PKG/NOTICE.md" && grep -q "taste-skill" "$PKG/NOTICE.md" && grep -q "hallmark" "$PKG/NOTICE.md" && grep -q "design.md" "$PKG/NOTICE.md" || fail "NOTICE.md must credit every adapted source"
+for lic in APACHE-2.0.txt MIT-hallmark.txt MIT-taste-skill.txt MIT-extract-taste.txt; do [[ -f "$PKG/licenses/$lic" ]] || fail "missing licenses/$lic (required by an adapted source)"; done
+grep -q "impeccable" "$PKG/NOTICE.md" && grep -q "taste-skill" "$PKG/NOTICE.md" && grep -q "hallmark" "$PKG/NOTICE.md" && grep -q "design.md" "$PKG/NOTICE.md" && grep -q "extract-taste" "$PKG/NOTICE.md" || fail "NOTICE.md must credit every adapted source"
 
 echo "scan: cross references"
 missing=0
