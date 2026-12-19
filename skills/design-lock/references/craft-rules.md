@@ -174,6 +174,18 @@ reviewer can verify on a render.
 
 ## Controls
 
+- `UI-SELECT-001` Center the dropdown chevron vertically inside its trigger.
+  Keep at least 12px between the icon box and the trailing edge, 8px above
+  and below it, and 8px between the longest option label and the icon.
+  Reserve space for the icon in the trigger's inline-end padding. For a
+  native select with a custom indicator, preserve keyboard behavior and let
+  pointer events pass through the icon. At the narrowest supported width,
+  measure the icon against the trigger with the longest option selected.
+  Verify the expanded menu in the target theme as well. Its surface, text,
+  selected option and focus indicator must stay legible. When a native popup
+  cannot match the design, use an accessible themed listbox with arrow-key
+  navigation, Enter to select, and Escape to return focus to the trigger.
+
 - `UI-PILL-001` No dot markers inside pills or chips. A status pill, filter
   chip, segmented option or tag never contains a standalone circular dot,
   bullet or status light, in any state (default, hover, selected, focus,
@@ -258,7 +270,7 @@ reviewer can verify on a render.
 ## Honesty
 
 - `CR-TRUTH-001` A mockup is a proposal preview, never product truth. Do not
-  present Gate 3 HTML or a Figma frame as shippable code or as a finished
+  present Gate 3 HTML as shippable code or as a finished
   product.
 - `CR-TRUTH-002` Missing tools are evidence gaps, recorded in the artifact.
   Never invent a research finding, an image source or a precedent.

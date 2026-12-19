@@ -159,6 +159,19 @@ Six skills (design-chain, research-synthesis, context-lock, direction-lock, desi
 **Does it work with Figma?**
 If your agent has a Figma MCP connected, Gate 3 pushes the mockup into Figma directly. Without one, it writes figma/design-export.json in the session folder. Gate 1 can also read a Figma link you give it as a reference. No Figma credentials are stored in the pack.
 
+## Pending listing update (v3.2.0 removes Figma)
+
+The live listing still describes Figma. When the v3.2.0 pack is uploaded as an
+update, also change these fields on Agensi:
+
+- Tags: remove `figma`.
+- Description table, G3 row: "hi-fi HTML, captures, review" (drop "Figma JSON").
+- Demo result, G3: delete the line "Figma export JSON written to the session folder."
+- Compatibility note and Requires: drop the Figma MCP mention.
+- Use case 4: "Turn a screenshot or reference URL into a locked DESIGN.md visual contract."
+- FAQ "Which agents": drop the Figma MCP sentence. FAQ "Does it work with Figma?": replace the answer with "No. It reads screenshots and URLs and delivers HTML, DESIGN.md, captures and Markdown docs. If you share a Figma link, it asks for screenshots of the frames instead."
+- FAQ "What is in the pack?": drop "a Figma export schema".
+
 ## Still to add after approval
 
 - Logo, 512 x 512.

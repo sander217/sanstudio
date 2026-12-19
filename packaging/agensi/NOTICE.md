@@ -12,7 +12,7 @@ agent.
 The gated chain (design-chain and its five gates), the research gate, the
 lanes, the stop-at-every-gate control vocabulary, the project contract folder,
 the craft rule set as organized and numbered here, the reference library
-annotations, the Figma export schema and the Chinese aliases are original
+annotations and the Chinese aliases are original
 work. Ideas taken from the projects below were rewritten in new wording and
 reshaped for this pipeline; no source file is included as-is.
 

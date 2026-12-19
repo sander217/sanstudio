@@ -3,7 +3,7 @@ name: design-chain
 description: One entry point for the whole sanstudio design pipeline. Turns a design request plus evidence into research, a locked visual contract, meaningfully different directions, a hi-fi mockup and, when asked, a production design package, pausing for your decision at every gate.
 when_to_use: Use when the user wants to design, redesign, critique or iterate on any interface (website, landing page, mobile app, dashboard, component or flow) and has not named a single gate. Triggers include "design this", "redesign", "make a mockup", "I need a landing page", "help me design", "幫我設計", "設計一個", "改一下這個 UI", a UI screenshot, a Figma link or a reference URL. Do not use for a one-line copy fix or a question that needs no design artifact.
 metadata:
-  version: 3.1.1
+  version: 3.2.0
   suite: sanstudio
   role: orchestrator
 ---
@@ -23,7 +23,7 @@ Resolve the user-owned inputs in the working directory, in this order:
 0. `PRODUCT.md`: durable product truth (users, purpose, positioning, operating context, evidence on hand), at `.sanstudio/PRODUCT.md` or the working directory root. G0 reads it as supplied context and G1 fills user and goal from it instead of re-asking. Template: `assets/PRODUCT.template.md`.
 1. `.sanstudio/`: a project contract folder (brand `DESIGN.md`, `TASTE.md` or `taste.yml`, `EXPERIENCE.md`, `qa-policy.yml`, `memory/`). When present, read [references/contracts.md](references/contracts.md) and announce `CONTRACT LOADED`. The contract's `DESIGN.md` becomes the base of the session `DESIGN.md`; its QA gates join Gate 3 and 4 checks; its accepted memory becomes prior decisions.
 2. `TASTE.md` in the working directory, when `.sanstudio/` has no taste file: the user's brand taste. If neither exists, use `assets/TASTE.template.md` defaults and tell the user once that they can copy the template to `TASTE.md` to make the chain theirs.
-3. Output root: `$SANSTUDIO_OUTPUT` if set, else `./sanstudio-output/`. Every artifact goes under `<output-root>/sessions/<YYYYMMDD-HHMM>-<slug>/` with `html/`, `figma/`, `docs/`, `research/` and `DESIGN.md`. Refresh `<output-root>/latest` to point at the current session. Never write artifacts into `skills/`.
+3. Output root: `$SANSTUDIO_OUTPUT` if set, else `./sanstudio-output/`. Every artifact goes under `<output-root>/sessions/<YYYYMMDD-HHMM>-<slug>/` with `html/`, `review/`, `docs/`, `research/` and `DESIGN.md`. Refresh `<output-root>/latest` to point at the current session. Never write artifacts into `skills/`.
 
 Announce once:
 
@@ -89,7 +89,7 @@ Invoke `direction-lock`. It first names the rut (the category default and its pr
 
 ### G3 Design lock
 
-Invoke `design-lock` for the chosen direction (fast lane: the single inferred direction). It loads `DESIGN.md`, the craft rules, the user's taste and the reference library, produces hi-fi HTML with real content, runs the Anti-Slop Pass, Hi-Fi Fill Checklist and `DESIGN.md` lint, then a **fresh-eyes review** from rendered captures by a context that did not build it (`skills/design-lock/references/review.md`), and acts on its disposition before the user sees anything. Figma export is optional: it pushes when a Figma tool is connected and you agree, writes the JSON file only when you ask, and otherwise skips.
+Invoke `design-lock` for the chosen direction (fast lane: the single inferred direction). It loads `DESIGN.md`, the craft rules, the user's taste and the reference library, produces hi-fi HTML with real content, runs the Anti-Slop Pass, Hi-Fi Fill Checklist and `DESIGN.md` lint, then a **fresh-eyes review** from rendered captures by a context that did not build it (`skills/design-lock/references/review.md`), and acts on its disposition before the user sees anything.
 
 ### G4 Production lock, major only
 
@@ -110,7 +110,7 @@ Do not continue on silence, on a question, or on a message that is not one of th
 
 ## 4. Tools and evidence gaps
 
-Use whatever research and design tools the agent has: web search, image search, a browser, Mobbin or similar pattern libraries, a Figma MCP. When a tool is missing, record the gap in the artifact (`evidence gap: no image search, used Picsum seeds`) and continue. A missing optional tool never blocks a gate. This skill ships no scripts and makes no network calls of its own.
+Use whatever research and design tools the agent has: web search, image search, a browser, Mobbin or similar pattern libraries. When a tool is missing, record the gap in the artifact (`evidence gap: no image search, used Picsum seeds`) and continue. A missing optional tool never blocks a gate. This skill ships no scripts and makes no network calls of its own.
 
 ## 5. Deliver
 
@@ -123,7 +123,6 @@ At the end of the lane, list what exists and where:
 | Direction wireframes (G2) | `html/directions/` |
 | Hi-fi mockup (G3) | `html/` |
 | Captures and review (G3) | `review/`, `docs/review.md` |
-| Figma export (G3, optional, only when connected or asked) | Figma file, or `figma/design-export.json` |
 | Production package (G4) | `docs/` |
 | Decision record | `docs/decisions.md` |
 
