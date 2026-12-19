@@ -141,6 +141,36 @@ the gate summary and stays in `docs/review.md` as the backlog for
 scored three fixes supports "the three fixes are resolved", not "no issues
 remain".
 
+## Reference fidelity
+
+Runs before the review above, only when Gate 1 extracted a reference. The
+builder runs it; it is a comparison, not a judgment, so it needs no
+independent context.
+
+1. **Pair.** List the elements the mockup shares with the reference: the
+   largest heading, body text, the primary button at rest and hovered, a card,
+   an input, a list row, the navigation. Five to eight pairs; skip what the
+   reference does not have.
+2. **Shoot.** Capture each pair at the same viewport width and the same scale,
+   cropped to the element plus a little of its ground. The reference side comes
+   from the Gate 1 screenshots or a fresh capture of the URL; the hover side from
+   the Gate 1 hover shots.
+3. **Compare in this order** and fix the first difference before looking at
+   the next, because each one changes how the later ones read:
+   1. size and weight of the largest type
+   2. line height and tracking
+   3. ink levels: text, secondary text, muted text against the ground
+   4. lines and radii: hairline color and opacity, corner radius per element
+   5. spacing inside and between elements
+   6. states and timing: hover, press, focus, duration and easing
+4. **Stop** when, apart from the words, the two sides could be swapped. Where
+   the mockup departs from the reference on purpose (the direction contract, a
+   craft rule, the user's words), leave it and name the reason.
+
+Write the pairs, what was fixed and what remains under `## Reference fidelity`
+in `docs/review.md`. No browser tool: compare the mockup's CSS with the
+contract values instead and record `evidence gap: no render`.
+
 ## 5. Write `docs/review.md`
 
 ```markdown
@@ -156,6 +186,7 @@ Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>
 ## Priority issues
 - [P1] <what> | why | fix | verb | status: open|fixed (<date>)
 ## Craft and contract failures
+## Reference fidelity  (when a reference was extracted)
 ```
 
 `ITERATE polish` reads the open items here and marks them fixed. A later
@@ -164,4 +195,5 @@ review appends a new dated section rather than overwriting the old one.
 Sources: the two-assessment independence, heuristic scoring with mode
 applicability, severity scale and persona walk are adapted from impeccable by
 Paul Bakaus (Apache 2.0); the persona set and wording are original. Nielsen's
-heuristics are by Jakob Nielsen.
+heuristics are by Jakob Nielsen. The fidelity comparison order is adapted from
+extract-taste by Julien Thibeaut (MIT).

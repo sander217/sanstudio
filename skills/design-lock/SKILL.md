@@ -194,7 +194,11 @@ Background: [hex values]
 Accent: [hex values]
 Text: [hex values]
 Fonts: [family names]
+Type: [heading and body size/line-height and tracking]
+Lines and radii: [hairline rgba, radius per component]
+Hover: [what changes, duration, easing]
 Layout: [max-width, hero pattern, section gaps]
+Rules: [the contract's rule lines, binding]
 Excluded colors: [list]
 ```
 
@@ -938,6 +942,8 @@ QA CHECKLIST:
 - Images: no gray placeholders, hero has real photo via image_search or source.unsplash.com,
   SVG icons via Iconify API only — zero emoji in UI, alt text on all images
 - Visual contract: all values from Gate 1 contract used, no drift
+- Reference fidelity (Step 13.4, when a reference was extracted): every pair compared,
+  remaining differences listed
 - Hi-Fi Fill: Step 8 Fill Checklist passed with 0 failures
 - Contract QA (when `.sanstudio/qa-policy.yml` exists): every gate with `severity: blocking`
   and `design` in `phases` is listed here by id with its `criteria` as check lines; a
@@ -961,6 +967,21 @@ QA CHECKLIST:
 ```
 
 Fix failures before export.
+
+## Step 13.4: Reference Fidelity (MANDATORY when Gate 1 extracted a reference)
+
+The fresh-eyes review asks whether the mockup works. It does not ask whether
+it looks like the reference the user pointed at. When the CONTEXT-LOCK block
+carries a `visual_contract` or a DESIGN.md built from a reference URL or
+screenshot, run the fidelity pass in `skills/design-lock/references/review.md`
+("Reference fidelity") first: shoot each element the two share at the same
+width, put them side by side and fix differences in a fixed order, largest
+type first, motion last. Skip it when there was no reference or the contract
+came only from the library or the project contract.
+
+```
+FIDELITY: <N> pairs · <N> fixed · remaining <list or none> · <render|DEGRADED: no render>
+```
 
 ## Step 13.5: Fresh-Eyes Review (MANDATORY, before the user sees the mockup)
 
