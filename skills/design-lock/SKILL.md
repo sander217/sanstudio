@@ -1,9 +1,9 @@
 ---
 name: design-lock
-description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and exports to Figma only when a Figma tool is connected or the user asks.
-when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup, a Figma export or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
+description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
+when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.1.1
+  version: 3.2.0
   suite: sanstudio
   gate: "3"
 ---
@@ -999,63 +999,21 @@ REVIEW: <method> · <heuristics total>/<max> · P0 <n> · P1 <n> · disposition 
 
 ---
 
-## Step 14: Figma Export (optional)
-
-Figma is optional. The chain is complete without it: the HTML mockup, the
-captures and `DESIGN.md` are the deliverables. Run this step only when one of
-these is true; otherwise skip it and say so in one line.
-
-- A Figma tool is connected: any tool whose name contains `figma`
-  (case-insensitive), for example `mcp__Figma_Dev_Mode__*` or
-  `mcp__plugin_design_figma__*`. Ask once at the Final Gate: "Push this to
-  Figma? Full flow, key screens, or skip."
-- The user asked for it: "export to Figma", "Figma JSON", "匯出 Figma", or the
-  prefix control `figma: export`.
-
-Never call a local server, run a script, or write outside the session folder
-for this step.
-
-### Path A: Figma tool connected and the user said yes
-
-1. Read `skills/design-lock/figma-schema-v0.2.md` for the JSON schema.
-2. Generate `design-export.json` per the schema for the screens the user chose.
-3. Push it with the connected tool's create or import function.
-4. Confirm the push succeeded and name the Figma file that was updated.
-
-### Path B: no Figma tool, and the user asked for the file
-
-1. Read `skills/design-lock/figma-schema-v0.2.md`.
-2. Write `<output-root>/sessions/<slug>/figma/design-export.json`.
-3. Tell the user where it is and that any importer that reads figma-schema
-   v0.2 can consume it.
-
-### Otherwise: skip
-
-> "Skipped Figma export (no Figma tool connected, not requested). Say `export to Figma` any time to get it."
-
-Record `figma_export: pushed | file | skipped` in the handoff block.
-
-(The sanstudio repository ships an optional local bridge under `figma-plugin/`
-for its maintainers. It is developer tooling, not part of the skill, and the
-skill never uses it.)
-
----
-
-## Step 15: Companion Documents
+## Step 14: Companion Documents
 
 ### DDR (Design Decision Record)
 Context → Techniques Applied → Key Decisions (with gate + status) →
 Design Changes (ITERATE) → Design Debt → Open Items
 
 ### Handoff Summary
-Screens, states, viewport, dark mode, DS, what to do in Figma,
-what NOT to change (LOCKED decisions).
+Screens, states, viewport, dark mode, DS, and what NOT to change
+(LOCKED decisions).
 
 ---
 
-## Step 16: Final Gate
+## Step 15: Final Gate
 
-Present outputs. "Confirm, or adjust?" When a Figma tool is connected, add the one-line Figma question from Step 14.
+Present outputs. "Confirm, or adjust?"
 
 After the user confirms the prototype, offer the next altitude when the chain is not
 already on the major lane:
@@ -1094,7 +1052,6 @@ open_issues: [P2/P3 count; P0/P1 must be 0 or listed as user-approved]
 hifi_fill_status: all-pass|regenerated-N-times
 iteration_rounds: [N]
 companion_docs: DDR,interaction-spec,handoff-summary
-figma_export: pushed|file|skipped
 ---END-DESIGN-LOCK---
 ```
 

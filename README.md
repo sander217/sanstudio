@@ -60,9 +60,9 @@ Refine verbs give scoped passes at Gate 3: `ITERATE polish|bolder|quieter|distil
 - `skills/design-lock/references/craft-rules.md` holds brand-independent rules with ids, for example `UI-PILL-001` (no dots inside chips) and `UI-STROKE-001` (no bordered cards). They apply to every brand. Exceptions need your words and are recorded in `docs/decisions.md`.
 - `TASTE.md` is your brand. The session `DESIGN.md` can override its tokens; craft rules override both.
 
-## Figma
+## Output format
 
-Optional. With a Figma MCP connected, Gate 3 asks once and pushes the mockup directly. Without one it skips Figma entirely, unless you ask (`figma: export` or "export to Figma"), in which case it writes `figma/design-export.json` following `skills/design-lock/figma-schema-v0.2.md`.
+The deliverable is HTML you open in a browser, plus `DESIGN.md`, captures and Markdown docs. sanstudio does not read or write Figma files; if you share a Figma link as a reference, it asks for screenshots instead.
 
 ## Repository layout for maintainers
 
@@ -70,7 +70,7 @@ Optional. With a Figma MCP connected, Gate 3 asks once and pushes the mockup dir
 skills/            the product; see CLAUDE.md for the gate map
 TASTE.md           the maintainer's own taste, not shipped
 design-systems/    73 imported DESIGN.md references (Apache 2.0 and MIT), not shipped
-figma-plugin/      optional local bridge for maintainers, not shipped
+figma-plugin/      legacy local bridge from v2, unused by the skills, not shipped
 packaging/agensi/  pack README, NOTICE and listing draft for the marketplace
 scripts/package-agensi.sh   builds dist/sanstudio-pack-v<version>.zip and runs the Agensi checks
 ```

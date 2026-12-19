@@ -38,7 +38,7 @@ or redesign, `major` when engineering will build from it.
 | G0 | research-synthesis | research report with findings and gaps |
 | G1 | context-lock | session DESIGN.md (tokens and rules) |
 | G2 | direction-lock | three directions and a direction contract |
-| G3 | design-lock | hi-fi HTML, captures, review, optional Figma export |
+| G3 | design-lock | hi-fi HTML, captures, review |
 | G4 | production-lock | states, components, handoff, readiness scorecard |
 
 ## Make it yours
@@ -54,7 +54,7 @@ design system can drop it into a `.sanstudio/` folder; see
 
 Any agent that loads SKILL.md folders. Works best with web search, image
 search, a browser tool for rendering captures, and subagents for the
-independent review. A Figma MCP is optional for direct export. Missing tools
+independent review. Missing tools
 are recorded as evidence gaps, never faked.
 
 This pack ships no scripts and makes no network calls of its own. Mockup HTML

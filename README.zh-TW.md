@@ -59,9 +59,9 @@ G3 的精修動詞：`ITERATE polish|bolder|quieter|distill|harden|clarify|types
 - `skills/design-lock/references/craft-rules.md` 是跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001`（chip 裡不放圓點）、`UI-STROKE-001`（card 不加框線）。每個品牌都適用。要例外必須你開口，並記進 `docs/decisions.md`。
 - `TASTE.md` 是你的品牌。session 的 `DESIGN.md` 可以覆蓋它的 token，工藝規則蓋過兩者。
 
-## Figma
+## 產出格式
 
-選配。有連 Figma MCP 時，Gate 3 問你一次要不要推，要就直接推。沒有連就整段跳過，除非你要求（開頭加 `figma: export` 或說「匯出 Figma」），才把 `figma/design-export.json` 寫進 session 資料夾，格式照 `skills/design-lock/figma-schema-v0.2.md`。
+交付的是用瀏覽器打開的 HTML，加上 `DESIGN.md`、截圖和 Markdown 文件。sanstudio 不讀也不寫 Figma 檔；你給 Figma 連結當參考時，它會改請你給截圖。
 
 ## 維護者看的 repo 結構
 
@@ -69,7 +69,7 @@ G3 的精修動詞：`ITERATE polish|bolder|quieter|distill|harden|clarify|types
 skills/            產品本體，gate 地圖見 CLAUDE.md
 TASTE.md           維護者自己的品味，不出貨
 design-systems/    73 份匯入的 DESIGN.md 參考（Apache 2.0 和 MIT），不出貨
-figma-plugin/      維護者用的本機 bridge，不出貨
+figma-plugin/      v2 留下的本機 bridge，skill 已不使用，不出貨
 packaging/agensi/  marketplace 用的 pack README、NOTICE 和上架文案草稿
 scripts/package-agensi.sh   打 dist/sanstudio-pack-v<版本>.zip 並跑 Agensi 檢查
 ```

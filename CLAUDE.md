@@ -18,10 +18,9 @@ skills/
 ├── context-lock/              # Gate 1: who, what, visual contract, session DESIGN.md
 │   └── references/measure.md  # browser snippets that measure a reference URL or screenshot
 ├── direction-lock/            # Gate 2: three directions tied to findings
-├── design-lock/               # Gate 3: hi-fi HTML, lint, QA, Figma export
+├── design-lock/               # Gate 3: hi-fi HTML, lint, QA, fresh-eyes review
 │   ├── design-md-spec.md
 │   ├── design-techniques-db.md
-│   ├── figma-schema-v0.2.md
 │   ├── mobile-app-patterns.md
 │   ├── svg-patterns.md
 │   └── references/
@@ -73,7 +72,6 @@ Artifacts never go into `skills/`. Output root is `$SANSTUDIO_OUTPUT`, else `./s
     DESIGN.md
     research/report.md
     html/            # G3 mockups, html/directions/ for G2 wireframes
-    figma/design-export.json
     docs/            # decisions.md, G4 package
 ```
 
@@ -81,7 +79,7 @@ Every visual artifact is an HTML file on disk, never inline. Images are mandator
 
 ## Figma
 
-Figma is optional. When a Figma MCP is connected, Gate 3 asks once and pushes. Without one it skips Figma unless the user asks (`figma: export` or "export to Figma"), then writes `figma/design-export.json` (schema in `skills/design-lock/figma-schema-v0.2.md`). It never calls a local server. The local bridge in `figma-plugin/` is maintainer tooling: `node figma-plugin/server.js`, then Figma plugin, Auto-import, Start listening. The skills never assume it is running.
+sanstudio does not use Figma. Gates read screenshots and URLs and write HTML, `DESIGN.md`, captures and Markdown; a Figma link given as a reference is answered with a request for screenshots. `figma-plugin/` is a v2 leftover (local bridge plus `schema-v0.2.md`); nothing in `skills/` uses it.
 
 ## Handoff blocks
 

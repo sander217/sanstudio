@@ -29,7 +29,7 @@ No G2. The fast lane does not explore alternatives; if G0 or G1 shows the approa
 1. G0 research, full: Explore or Evaluate as fits. Desk research allowed where it can change a direction or an acceptance criterion.
 2. G1 context lock: full inference, `DESIGN.md` emitted, surface declared.
 3. G2 direction lock: three directions, each tied to a finding, one recommended.
-4. G3 design lock: the selected or combined direction, hi-fi, QA, optional Figma export.
+4. G3 design lock: the selected or combined direction, hi-fi, QA, review.
 
 ### major
 

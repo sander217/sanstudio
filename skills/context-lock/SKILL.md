@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.1.1
+  version: 3.2.0
   suite: sanstudio
   gate: "1"
 ---
@@ -72,20 +72,12 @@ Inventory what the user provided and process each type:
 2. Note top 2-3 issues unprompted. Flag ambiguities (states, responsiveness, scroll).
 3. If user wants output "closer to this", extract a realism contract (see Step 0.5).
 
-### Figma Links
+### Design-tool links (Figma and similar)
 
-**Check for Figma MCP first.** If any `mcp__Figma*` or `mcp__plugin_design_figma*`
-tools are listed in the current session:
-
-1. Call `get_design_context` or equivalent to pull the file's layer tree, styles,
-   and component inventory
-2. Extract the same visual contract fields as the URL/screenshot path:
-   colors (hex), fonts, spacing, component names
-3. Note which components already exist (Gate 3 should reuse them, not rebuild)
-4. Flag any design system tokens found (colors, text styles, effects)
-
-If Figma MCP is NOT available: ask for screenshots directly. Do not try to fetch
-Figma URLs via `web_fetch` — Figma requires auth and will return an error page.
+sanstudio does not read or write design-tool files. When the user shares a
+Figma (or similar) link, ask for screenshots or exported PNGs of the frames
+that matter and treat them as screenshots (above). Do not try to fetch the
+link; it needs a sign-in and returns an error page.
 
 ### Documents (PRD, Spec, Brief)
 
@@ -303,7 +295,6 @@ create it. The session slug is derived from the user's request.
   token in rgba, hover timing and easing in `## Components`, and the contract's
   Rules as `## Do's and Don'ts` lines. Keep the `[m]`, `[css]` or `~` mark in the
   prose so Gate 3 knows which values were measured.
-- **From Figma MCP**: ingest existing tokens directly into the YAML.
 - **From design system library (Step 0.55 picked one)**: read
   `design-systems/<name>/DESIGN.md` and use it as the **base**. Inherit its YAML
   frontmatter (colors / typography / components) wholesale, then add project-specific
