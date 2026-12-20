@@ -1,8 +1,9 @@
 # Agensi listing
 
-The fields as submitted for review on 2026-10-28 (draft
-471344ee-c98e-4c31-995d-b5cb56dd8a04, pack v3.1.0, free). Update this file
-whenever the live listing changes, so the repo and the listing stay in step.
+The fields as resubmitted for review on 2026-12-19 with pack v3.2.0 (listing
+835096f8-ed4f-4a36-bfa7-0768fa37c8b9, free; first approved with v3.1.0 as
+draft 471344ee-c98e-4c31-995d-b5cb56dd8a04). Update this file whenever the
+live listing changes, so the repo and the listing stay in step.
 Lengths are checked by `scripts/package-agensi.sh --check`.
 
 ## Name (60 characters max)
@@ -20,12 +21,12 @@ confirmation on Agensi; past installs are never charged.
 
 ## Categories (up to 3, first is primary)
 
-Branding & Design, Research & Analysis, Frontend & Web Apps
+Branding & Design, Research & Analysis, UX & UI Design
 
 ## Tags
 
-branding, web-design, research, ux-research, design-system, ui-design, figma,
-design-review
+branding, research, web-design, ux-research, design-system, design-review,
+ui-ux (Agensi adds the category tags itself)
 
 ## Description
 
@@ -34,7 +35,7 @@ header, and markdown there renders raw.
 
 A design pipeline for your agent that researches before it designs, offers three real directions, reviews its own mockup with fresh eyes, and waits for your approval at every gate.
 
-**What it does.** Six skills that turn a design request into artifacts you can keep: a research report, a session `DESIGN.md` with tokens and rules, three directions that differ in structure (not color), a hi-fi HTML mockup with real content, a review with heuristic scores and P0 to P3 issues, Figma JSON, and on the major lane a production package with states, components and a readiness scorecard.
+**What it does.** Six skills that turn a design request into artifacts you can keep: a research report, a session `DESIGN.md` with tokens and rules measured from your references, three directions that differ in structure (not color), a hi-fi HTML mockup with real content, a review with heuristic scores and P0 to P3 issues, and on the major lane a production package with states, components and a readiness scorecard.
 
 **How it works.** `design-chain` picks a lane (fast, standard, major), a visitor mode (Persuade, Operate, Read, Experience) and an invention scope, then runs the gates in order. Research always comes first. Directions refuse the category's default page. Gate 3 is checked against 50+ craft rules (no dots in chips, no gradient text, generous spacing, chosen fonts) and then reviewed from rendered captures by a context that did not build it. After every gate you reply APPROVE, ITERATE, BACK or STOP; refine verbs such as `bolder`, `quieter` and `distill` give scoped passes.
 
@@ -44,12 +45,12 @@ A design pipeline for your agent that researches before it designs, offers three
 | G0 | research-synthesis | research report with findings and gaps |
 | G1 | context-lock | session DESIGN.md (tokens and rules) |
 | G2 | direction-lock | three directions and a direction contract |
-| G3 | design-lock | hi-fi HTML, captures, review, Figma JSON |
+| G3 | design-lock | hi-fi HTML, captures, review |
 | G4 | production-lock | states, components, handoff, readiness scorecard |
 
-**Where it stops.** It designs; it does not write your product code or merge anything. Mockups are proposals, not shipped UI. It uses the tools your agent already has (search, browser, Figma MCP) and records any missing tool as an evidence gap instead of faking it. Your brand stays yours: a `TASTE.md`, `PRODUCT.md` or `.sanstudio/` contract in your project overrides its defaults.
+**Where it stops.** It designs; it does not write your product code or merge anything. Mockups are proposals, not shipped UI. It does not read or write Figma; give it screenshots or URLs. It uses the tools your agent already has (search, browser, subagents) and records any missing tool as an evidence gap instead of faking it. Your brand stays yours: a `TASTE.md`, `PRODUCT.md` or `.sanstudio/` contract in your project overrides its defaults.
 
-**Credits.** Original pipeline and rules, with a few ideas adapted in new wording from impeccable (Apache 2.0), design.md (Apache 2.0), hallmark (MIT) and taste-skill (MIT). Full credits and licence texts ship in `NOTICE.md` and `licenses/`.
+**Credits.** Original pipeline and rules, with a few ideas adapted in new wording from impeccable (Apache 2.0), design.md (Apache 2.0), hallmark (MIT), taste-skill (MIT) and extract-taste (MIT). Full credits and licence texts ship in `NOTICE.md` and `licenses/`.
 
 ## See it in action
 
@@ -105,7 +106,6 @@ Recommended: A. The familiar version is offered as a quiet option. _"B, with A's
 - A hi-fi HTML mockup in a phone frame, real merchants and amounts, no dots in chips, no bordered cards.
 - Anti-slop pass: clean. Captures taken at 390 x 844.
 - Independent review: heuristics 29/40; persona walk as a one-thumb commuter and a screen-reader user; **one P1**: no empty state for a merchant with no visits this month. Fixed before the user saw the screen. Disposition: ship.
-- Figma export JSON written to the session folder.
 
 _ITERATE quieter_ tones down the merchant category colors without touching layout, then the review re-runs on the changed area.
 
@@ -113,14 +113,14 @@ _ITERATE quieter_ tones down the merchant category colors without touching layou
 
 ## Compatibility note
 
-Six SKILL.md folders, one pack. Built for Claude Code; works in any agent that loads SKILL.md folders. Best with web search, image search, a browser tool and subagents; a Figma MCP is optional. No scripts, no network calls of its own.
+Six SKILL.md folders, one pack. Built for Claude Code; works in any agent that loads SKILL.md folders. Best with web search, image search, a browser tool and subagents. No scripts, no network calls of its own, no Figma or other design-tool account needed.
 
 ## Use cases
 
 - Convert raw user feedback into evidence-backed design directions.
 - Generate high-fidelity HTML mockups governed by strict visual contracts.
 - Automate the creation of production handoff packages with state matrices.
-- Turn a screenshot, Figma link or reference URL into a locked DESIGN.md visual contract.
+- Turn a screenshot or reference URL into a locked DESIGN.md visual contract with measured values.
 - Enforce professional craft rules and brand taste across all UI outputs.
 
 ## Permissions
@@ -133,10 +133,18 @@ Required tools and software:
 Optional: web search and image search
 Optional: a browser tool (renders captures for the review)
 Optional: subagents (independent review)
-Optional: Figma MCP (direct export)
 ```
 
-Notes: Read and write files: the chain reads your TASTE.md, PRODUCT.md and .sanstudio/ folder, and writes its artifacts (research report, DESIGN.md, HTML mockups, review, Figma JSON) to ./sanstudio-output/ in your project. Network: only through your agent's own web and image search during research and image sourcing; the pack ships no scripts and makes no network calls itself. Browser: renders the mockup to capture screenshots for the review. It never writes your product code.
+Note for buyers: The browser tool renders captures for the review, and
+subagents give an independent review. Without them the chain still runs and
+says so.
+
+Agensi tools: none. On every upload Agensi guesses paid tools from the files
+(it added Google Veo 3.1 and ElevenLabs TTS to v3.2.0, which the pack never
+uses) and, on submit, offers more in an "Add tools" dialog. Remove the guesses
+and choose "Continue without tools".
+
+Notes: Read and write files: the chain reads your TASTE.md, PRODUCT.md and .sanstudio/ folder, and writes its artifacts (research report, DESIGN.md, HTML mockups, captures, review) to ./sanstudio-output/ in your project. Network: only through your agent's own web and image search during research and image sourcing; the pack ships no scripts and makes no network calls itself. Browser: renders the mockup to capture screenshots for the review. It never writes your product code.
 
 ## Known limitations
 
@@ -148,29 +156,42 @@ Designs, does not code: mockups are HTML proposals, never your product code, and
 Agents jump straight to a pretty screen that looks like every other AI screen and ignores why the change was asked for. The chain researches the reason first, locks your visual contract, offers three directions that differ in structure, and has a separate context review the result before you see it. You decide at every step.
 
 **Which agents does it work with?**
-Any agent that loads SKILL.md folders; it is built for Claude Code. It needs no MCP server. It works best when the agent has web search, image search, a browser tool and subagents. A Figma MCP is optional and only used to push the mockup into Figma.
+Any agent that loads SKILL.md folders; it is built for Claude Code. It needs no MCP server and no design-tool account. It works best when the agent has web search, image search, a browser tool and subagents.
 
 **Can I use my own brand or design system?**
 Yes. Put a TASTE.md in your project for colors, type and rules, a PRODUCT.md for durable product facts, or a whole design system in a .sanstudio/ folder (DESIGN.md, QA gates, accepted decisions). Contract values are used exactly; the chain only adds overrides for the current request, and raises any clash with its craft rules for you to decide.
 
 **What is in the pack?**
-Six skills (design-chain, research-synthesis, context-lock, direction-lock, design-lock, production-lock) with their reference files: the DESIGN.md format, 50+ numbered craft rules, the review protocol, refine verbs, mobile app patterns, a Figma export schema, and TASTE and PRODUCT templates. Text only; no scripts.
+Six skills (design-chain, research-synthesis, context-lock, direction-lock, design-lock, production-lock) with their reference files: the DESIGN.md format, a guide for measuring reference sites, 50+ numbered craft rules, the review protocol, refine verbs, mobile app patterns, and TASTE and PRODUCT templates. Text only; no scripts.
 
 **Does it work with Figma?**
-If your agent has a Figma MCP connected, Gate 3 pushes the mockup into Figma directly. Without one, it writes figma/design-export.json in the session folder. Gate 1 can also read a Figma link you give it as a reference. No Figma credentials are stored in the pack.
+No. It reads screenshots and URLs and delivers HTML, DESIGN.md, captures and Markdown docs. If you share a Figma link, it asks for screenshots of the frames instead.
 
-## Pending listing update (v3.2.0 removes Figma)
+## What it does (3-6 items)
 
-The live listing still describes Figma. When the v3.2.0 pack is uploaded as an
-update, also change these fields on Agensi:
+1. Runs a gated process from research to handoff and stops for your approval at each gate
+2. Checks every mockup against 50+ numbered craft rules, from chip styling to spacing
+3. Builds hi-fi HTML mockups with real content that you open in your browser
+4. Offers three structurally different directions for new screens and redesigns
+5. Writes a developer spec with every state and component when you choose the major lane
+6. Uses your brand colors, fonts and product facts from TASTE.md and PRODUCT.md every session
 
-- Tags: remove `figma`.
-- Description table, G3 row: "hi-fi HTML, captures, review" (drop "Figma JSON").
-- Demo result, G3: delete the line "Figma export JSON written to the session folder."
-- Compatibility note and Requires: drop the Figma MCP mention.
-- Use case 4: "Turn a screenshot or reference URL into a locked DESIGN.md visual contract."
-- FAQ "Which agents": drop the Figma MCP sentence. FAQ "Does it work with Figma?": replace the answer with "No. It reads screenshots and URLs and delivers HTML, DESIGN.md, captures and Markdown docs. If you share a Figma link, it asks for screenshots of the frames instead."
-- FAQ "What is in the pack?": drop "a Figma export schema".
+## Who it's for (up to 4 cards)
+
+| Who they are | What they get | A request they could try |
+|---|---|---|
+| Founders with a new app idea | Move from a fuzzy idea to a researched, reviewed hi-fi mockup before hiring a team. | I want to design a booking app for dog walkers. |
+| Product managers needing mockups | Turn project requirements into interactive prototypes and developer handoff files quickly. | Create a hi-fi mockup for our new user dashboard based on these requirements. |
+| Marketers building landing pages | Landing pages built around one clear action and real proof, checked against craft rules before you see them. | Design a landing page for my new organic coffee subscription service. |
+
+Agensi's autofill drafts these two sections and the technical details; check
+them for overclaims before submitting. Never press "Rewrite with the new
+autofill" or "Update my listings": they overwrite the copy above.
+
+## Version history
+
+- 3.2.0 (submitted 2026-12-19): removes Figma (the pack never reads or writes Figma; a Figma link gets a request for screenshots), and Gate 1 now measures reference sites instead of estimating. Earlier 3.1 fixes: a symlink bug that broke Linux installs, and no hard-coded output paths.
+- 1.0 on Agensi (pack v3.1.0, approved 2026-10). Agensi versions only go up, so the listing jumped from 1.0 to 3.2.0 to match the pack.
 
 ## Still to add after approval
 
