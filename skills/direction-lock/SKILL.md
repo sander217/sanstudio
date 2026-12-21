@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.2.0
+  version: 3.3.0
   suite: sanstudio
   gate: "2"
 ---
@@ -89,12 +89,16 @@ directions to data. Weight: user data > research > conventions > patterns > tast
 ## Step 2: Flow Visualization
 
 **Proactive — don't wait for user to ask.** Generate a flow diagram when the design
-involves more than one screen. Skip only for single isolated screens.
+involves more than one screen. Skip for single isolated screens and single
+components; a component's three directions are shown as wireframes of the
+component itself.
 
 ### Diagram Technical Requirements
 
 Single self-contained HTML with SVG. Color palette: white nodes, dark gray borders,
 accent blue for happy path, amber for decisions, dashed gray for edge cases.
+When the session palette excludes one of these, use the nearest color it allows;
+the diagram is a working document, not part of the design.
 Include hover tooltips, toggleable edge case paths, max width 1000px.
 
 Use tabs/toggles to show how the 3 directions differ structurally.
@@ -114,7 +118,9 @@ Audience scene: [where and how they meet this surface]
 ```
 
 Neither rut line may become a direction, and no direction may land in a
-`CR-WORLD-001` cluster unless the brief, taste or contract asks for it.
+`CR-WORLD-001` cluster unless the brief, taste or contract asks for it. On
+the component axis the Baseline is the category's usual structure on
+purpose and is exempt from this line; Colour-led and Concept are not.
 
 For `world` scope, and `surface` scope when the structure is genuinely open,
 build the candidate pool (`modes.md` § Candidate pool and spread): five to seven
@@ -123,6 +129,36 @@ and how it looks, ordered by resonance, at most one spent on the brief's
 literal metaphor. Choose three by spread: top third, middle, far end.
 
 ## Step 3: Three Directions
+
+**Component axis.** When the job is a single component (a sidebar, a table, a
+card, a command bar) or the brief is about finish rather than structure, use
+these three instead of A, B and C below, all doing the same job at the same
+size:
+
+- **Baseline:** the category's usual structure, finished to the level of the
+  best product in the category. On this axis it may be the recommendation.
+- **Colour-led:** the same structure, with one main colour carrying the
+  surface instead of a neutral one.
+- **Concept:** one idea the category does not expect, still recognisable as
+  this component and still usable all day.
+
+Inventing a new structure for a sidebar is not ambition; panels that stop
+reading as a sidebar are the failure this axis prevents.
+
+On this axis the scope cuts below do not apply, and the pool is optional:
+when scope is `world`, build a short pool (three to five ideas) and draw the
+Concept direction from it; on `extend` or `surface` skip it and write
+`candidate_pool: none`. Baseline and Colour-led never come from the pool.
+Leave the `A only` fields
+(What it cuts, Design debt) out of the per-direction format, which names the
+three Baseline, Colour-led and Concept. Invention scope still decides whether
+the world (palette, type, voice) is open; the structure stays the category's.
+
+**Discard the first idea.** Before writing a direction, name the first idea
+that came to mind for it. If a direction is that idea, assume every other
+model given this brief had it too, and replace it. When you write briefs for
+other agents (a fan-out of the same request), give them no example
+directions: examples get copied.
 
 Always exactly three. Each pairs one candidate from the pool with one scope cut
 below, and varies what the visitor mode allows (`modes.md`): Persuade varies
@@ -175,9 +211,11 @@ After all three, give your recommendation, a hybrid or a starting point, not "pi
 
 Three directions that differ only in color, radius or type are one direction.
 If two share the same `Differs on` axis and layout, replace one before showing them.
+On the component axis the three share a structure by design and differ in
+finish, colour and idea instead; this check does not apply there.
 
 Under the three, show the candidate pool as one compact table (number, name,
-one line) so the user can pull another in by number, and one quiet line offering the familiar version: the category's usual answer, done well. The user may take it; you never recommend it. If they do, ask which two or three products it should stand next to and hold it to their finish.
+one line) so the user can pull another in by number, and one quiet line offering the familiar version: the category's usual answer, done well. The user may take it; you never recommend it, except on the component axis, where it is the Baseline. If they do, ask which two or three products it should stand next to and hold it to their finish.
 
 ---
 
@@ -248,7 +286,7 @@ Design Debt: [if MVP]
 Stakeholder Pitch: [2-3 verbatim lines]
 Open Questions for Gate 3: [list]
 
-DIRECTION CONTRACT (about 150 words; never copied into the mockup)
+DIRECTION CONTRACT (about 150 words, up to 250 on Operate; never copied into the mockup)
 IDEA: [the single idea + the usual category layout it rejects]
 LOOK: [colors, type, component style, recognizable with the words blanked out]
 JOURNEY: [what the visitor learns, then trusts, then does]
@@ -263,7 +301,7 @@ DONE WHEN: [review disposition ship, craft rules checked, risks named]
 ---DIRECTION-LOCK---
 schema: 2.0
 chosen_direction: [name]
-direction_type: MVP|IDEAL|CREATIVE|HYBRID
+direction_type: MVP|IDEAL|CREATIVE|HYBRID|BASELINE|COLOUR-LED|CONCEPT
 core_decisions: [JSON array]
 feasibility: GREEN|YELLOW|RED
 key_constraint: [one line]
@@ -301,7 +339,7 @@ Acknowledge → PARTIAL block → summarize progress.
 
 1. **Research is a weapon.** Every finding should help the designer act.
 2. **Three directions, always.** MVP ≠ worse version. Wildcard ≠ padding.
-3. **Visual contract is a hard constraint.** Don't propose directions that violate it.
+3. **Visual contract is a hard constraint.** Don't propose directions that violate it. On the component axis, Colour-led may propose one posture step bolder than Gate 1 locked: it names the change on its card as `posture change`, and the user approves it or not. That is a proposal, not a violation.
 4. **Engineering translations are for saying out loud.** Write what works in a meeting.
 5. **User data outweighs patterns.** Never override real evidence without explanation.
 6. **Effort estimates: relative + assumptions.** Never absolute sprint counts.

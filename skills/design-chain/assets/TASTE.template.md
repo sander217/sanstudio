@@ -6,7 +6,8 @@ description: |
   in your project root and edit. The session DESIGN.md overrides any token here.
   Craft rules (skills/design-lock/references/craft-rules.md) always apply on top.
 colors:
-  # Neutral surfaces. Avoid pure #000 and #fff.
+  # Neutral surfaces. Avoid pure #000; pure #fff only as a light surface,
+  # never as text.
   surface: "#FAFAF7"
   surface-dark: "#1A1C1E"
   on-surface: "#1A1C1E"
@@ -75,6 +76,18 @@ and what you consider a web pattern that must not appear in an app. Craft
 rules `CR-SPACE-001`, `CR-SPACE-002` and `UI-TAB-001` already guarantee
 gutters, 8px text insets and padded tab labels; write here only if your brand
 wants more room than that.
+
+Spacing numbers here apply to pages people read (landing pages, marketing
+sites, docs). Work surfaces (dashboards, tools, admin, and components such as
+a sidebar or a table) follow the craft profile `CR-OPERATE` instead; to set
+your own numbers for them, write them under `## Operate` below.
+
+## Operate
+
+Optional. Your preferences for product interfaces: the ground (white or a
+cool grey), row height, type steps, how group labels look, how the active item
+is shown, which color is spent on signal. Leave it out and the `CR-OPERATE`
+craft profile decides.
 
 ## Elevation & Depth
 

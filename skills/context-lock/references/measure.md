@@ -133,6 +133,51 @@ How to read it:
 Cross-origin stylesheets are skipped for `keyframes` and `vars`; the computed
 values above are still complete.
 
+## 1b. Component digest (product UI and component references)
+
+The page digest weights what carries a page. A sidebar, a table or a panel is
+carried by its rows, so for the contract's components-and-density block run
+this as well. It looks inside the first `aside` or navigation landmark (change
+the selector to the panel you are measuring) and tallies row heights, paddings,
+radii, type, the left insets, the group labels and every type size used.
+
+```js
+((sel = 'aside, nav, [role=navigation]') => {
+  const root = document.querySelector(sel) || document.body
+  const box = root.getBoundingClientRect(), cs = (el) => getComputedStyle(el)
+  const rows = [...root.querySelectorAll('a, button, [role=menuitem], [role=treeitem], li')]
+    .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 80 && r.height >= 16 && r.height <= 64 })
+  const tally = (list, f) => {
+    const m = {}; list.forEach((el) => { const k = f(el); if (k) m[k] = (m[k] || 0) + 1 })
+    return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6)
+  }
+  const texty = [...root.querySelectorAll('*')].filter((el) =>
+    [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+  const upper = texty.filter((el) => {
+    const t = el.textContent.trim()
+    return /[A-Za-z]{3}/.test(t) && (cs(el).textTransform === 'uppercase' || t === t.toUpperCase())
+  })
+  return {
+    panelWidth: Math.round(box.width),
+    rowHeights: tally(rows, (el) => Math.round(el.getBoundingClientRect().height) + 'px'),
+    rowPadding: tally(rows, (el) => `${cs(el).paddingTop} ${cs(el).paddingRight} ${cs(el).paddingBottom} ${cs(el).paddingLeft}`),
+    rowRadius: tally(rows, (el) => cs(el).borderRadius),
+    rowType: tally(rows, (el) => `${cs(el).fontSize} ${cs(el).fontWeight}`),
+    insets: tally(rows, (el) => Math.round(el.getBoundingClientRect().left - box.left) + 'px'),
+    groupLabels: upper.slice(0, 6).map((el) => ({
+      text: el.textContent.trim().slice(0, 24), size: cs(el).fontSize,
+      tracking: cs(el).letterSpacing, face: cs(el).fontFamily.split(',')[0]
+    })),
+    typeSteps: [...new Set(texty.map((el) => cs(el).fontSize))].sort((a, b) => parseFloat(a) - parseFloat(b))
+  }
+})()
+```
+
+From a screenshot, read the same values off the pixel grid in section 3: row
+height is the distance between the tops of two neighbouring rows, the inset is
+the distance from the panel edge to the first icon or letter, and the type
+steps are the distinct cap heights divided by 0.7.
+
 ## 2. Hover states
 
 For each entry in `actions`: screenshot its box plus about 24 px around it at

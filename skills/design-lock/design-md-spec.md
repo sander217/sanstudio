@@ -1,6 +1,6 @@
 # DESIGN.md Format (adapted for sanstudio)
 
-> Source: [google-labs-code/design.md](https://github.com/google-labs-code/design.md) — adapted for the 3-gate pipeline. Distilled essence, not the full spec.
+> Source: [google-labs-code/design.md](https://github.com/google-labs-code/design.md) . Adapted for the 3-gate pipeline. Distilled essence, not the full spec.
 
 DESIGN.md is the **shared visual-system language** between Gate 1, Gate 2, Gate 3.
 Gate 1 emits one. Gate 3 reads it. TASTE.md and craft-rules.md are shaped like one.
@@ -113,6 +113,7 @@ Use `##` headings. Sections optional but if present must appear in this order:
 | 6 | Shapes | Corner radius, geometric language |
 | 7 | Components | Per-component styling notes (atoms only — buttons, chips, lists, inputs) |
 | 8 | Do's and Don'ts | Practical guardrails |
+| 9 | Contract overrides (optional) | Craft rule ids a supplied reference overrides: rule id, measured value, source (see `craft-rules.md`, "How gates use this file") |
 
 Duplicate headings = error. Out-of-order sections = warning.
 
