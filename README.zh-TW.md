@@ -56,7 +56,7 @@ G3 的精修動詞：`ITERATE polish|bolder|quieter|distill|harden|clarify|types
 
 ## 哪些是鐵律，哪些是你的
 
-- `skills/design-lock/references/craft-rules.md` 是跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001`（chip 裡不放圓點）、`UI-STROKE-001`（card 不加框線）。每個品牌都適用。要例外必須你開口，並記進 `docs/decisions.md`。
+- `skills/design-lock/references/craft-rules.md` 是跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001`（chip 裡不放圓點）、`UI-STROKE-001`（card 不加框線）。每個品牌都適用。dashboard、工具、側欄這類工作介面有自己的一組（`CR-OPERATE`）：列高更緊、字級更小、分組標籤可以大寫加字距、數字欄對齊，取代編輯式的留白數字。你給的參考圖量出來的值優先於風格類規則，每一處衝突都會記下來。其他例外必須你開口，並記進 `docs/decisions.md`。
 - `TASTE.md` 是你的品牌。session 的 `DESIGN.md` 可以覆蓋它的 token，工藝規則蓋過兩者。
 
 ## 產出格式

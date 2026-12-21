@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.2.0
+  version: 3.3.0
   suite: sanstudio
   gate: "3"
 ---
@@ -53,6 +53,16 @@ These rules override all other layout decisions. Violating any = regenerate.
 10. **Zigzag cap (web).** Max 2 consecutive image+text split sections. The 3rd
     in a row is a fail — break the rhythm with a full-bleed band, centered stack,
     or data section. (`CR-LAYOUT-005`)
+
+### ⛔ OPERATE LAYOUT CONSTRAINTS (dashboards, tools, admin, and components such as a sidebar)
+
+Rules 1, 3, 4, 6, 9 and 10 above are for pages people scroll and read; they
+do not apply to a work surface. Rules 2, 5 and 7 still apply. Rule 8 bans the
+eyebrow above a heading; a tracked group label over rows is allowed
+(`CR-OPERATE-004`). Density, type steps and figures follow the `CR-OPERATE`
+lines in `craft-rules.md`. When the job is a single component, render the
+component in place at its real size and keep the rest of the screen a quiet
+placeholder.
 
 ### ⛔ APP-SPECIFIC LAYOUT CONSTRAINTS (when surface = mobile-app)
 
@@ -126,7 +136,7 @@ Flag gaps, proceed with assumptions noted.
 
 **Two sources, in priority order.** Read whichever exists. If both, DESIGN.md wins.
 
-#### Source 1 — Session DESIGN.md (preferred, from Gate 1)
+#### Source 1: Session DESIGN.md (preferred, from Gate 1)
 
 If `design_md_path` is in the upstream CONTEXT-LOCK block, that file is the
 **single source of truth for visual values**. Open it and:
@@ -142,13 +152,13 @@ If `design_md_path` is in the upstream CONTEXT-LOCK block, that file is the
 
 Announce:
 ```
-🔒 DESIGN.md LOADED — <name from frontmatter>
+🔒 DESIGN.md LOADED: <name from frontmatter>
    Tokens: <N> colors, <N> typography levels, <N> components
    Sections present: Overview, Colors, ..., Do's and Don'ts
    Do's/Don'ts rule count: <N> (binding)
 ```
 
-#### Source 1.5 — Library design system (when `design_system_ref` is set)
+#### Source 1.5: Library design system (when `design_system_ref` is set)
 
 If the upstream CONTEXT-LOCK block has `design_system_ref: <name>` (e.g. `stripe`,
 `tesla`, `notion`, `revolut+wise`), also load `design-systems/<name>/DESIGN.md` —
@@ -183,7 +193,7 @@ Tell the user: "design_system_ref points to <name> but design-systems/<name>/DES
 doesn't exist or won't parse. Either pick a different system, remove the ref, or fix
 the file."
 
-#### Source 2 — Inline `visual_contract` JSON (legacy / direct-invocation)
+#### Source 2: Inline `visual_contract` JSON (legacy / direct-invocation)
 
 If only `visual_contract` exists in upstream context (no DESIGN.md path),
 extract and lock these values BEFORE any visual work:
@@ -213,7 +223,11 @@ Independently of the sources above, load two more files:
 1. `skills/design-lock/references/craft-rules.md`. Every rule id in it
    (`CR-*`, `UI-*`) is a hard constraint on par with the visual contract. It
    is the same for every brand and the user cannot loosen it in a session;
-   an exception needs their words and a line in `docs/decisions.md`.
+   an exception needs their words and a line in `docs/decisions.md`. Read
+   `craft_profile` and `contract_overrides` from the CONTEXT-LOCK block: on
+   `operate` the `CR-OPERATE` lines replace the editorial spacing, type and
+   label numbers, and every rule id under `## Contract overrides` in the
+   session DESIGN.md takes the measured reference value instead.
 2. The taste overlay: `.sanstudio/taste.yml` (Harness shape: `intent` is the
    Overview, `signatureTraits` are Do lines, `avoid` are Don't lines) or
    `.sanstudio/TASTE.md`, else the user's `TASTE.md` in the working directory,
@@ -342,9 +356,9 @@ from wireframe-ish to real hi-fi.**
 ```
 📚 REFERENCE MATCH
 Matched [N] references for this generation:
-1. [001-cashapp-home] — industry match, dark-neon style match
-2. [005-monarch-transactions] — component match (transaction-row, category-pill)
-3. [011-copilot-categories] — layout pattern match
+1. [001-cashapp-home]: industry match, dark-neon style match
+2. [005-monarch-transactions]: component match (transaction-row, category-pill)
+3. [011-copilot-categories]: layout pattern match
 
 Craft rules loaded: [N] from craft-rules.md
 Taste rules loaded: [N] from TASTE.md | template defaults
@@ -387,7 +401,7 @@ but be extra strict on the Hi-Fi Fill Checklist (Step 8) to compensate.
 
 ### When to skip
 
-- `product_surface = marketing-site` or `desktop-app` → skip (this step targets app / mobile hi-fi)
+- `product_surface = marketing-site`, `desktop-app` or `dashboard`, or any Operate component, when `INDEX.md` has no entry for it → skip and say so (this step targets app / mobile hi-fi)
 - `iteration_rounds ≥ 3` with the same references already loaded → skip re-announcing
 
 ---
@@ -460,6 +474,17 @@ SECONDARY (document in spec): [list]
 ---
 
 ## Step 7: Image Strategy (MANDATORY — replaces old Step 0.5)
+
+Images are mandatory where the surface has image slots (a hero, a product
+shot, people, places). An Operate surface often has none: its visuals are its
+data, drawn as SVG charts, meters and tables, and a person is a supplied photo
+or initials (`CR-CONTENT-007`). Do not add a photo to a work surface to satisfy
+this step.
+
+**No network, or a brief that asks for one self-contained file:** use a system
+font stack, draw icons as inline SVG on a 24px grid with one stroke weight
+(copying path data from an open set such as Lucide is fine), and use no
+external image. Record this as the offline footprint in the handoff.
 
 Claude cannot generate images. Use these methods in order:
 
@@ -568,7 +593,7 @@ once in this session):
 - Download the few **identity / hero** images into the session `assets/` folder and
   reference them locally, OR inline them as data URIs. These must survive offline.
 - Iconify icons and purely decorative photos may stay as external URLs (stable, cached,
-  low-stakes), but say so.
+  low-stakes), but say so. On the offline path icons are inline SVG (Step 7B).
 - **State the offline footprint explicitly** in the handoff: "N images are external
   URLs; open with network or run the bundling step." Don't let the user discover it as
   a broken face mid-demo.
@@ -599,7 +624,15 @@ Before generating HTML, plan every visual slot:
 **NEVER use emoji as icons.** Emoji are not icons. Using 🦷 or 📅 in a UI mockup is
 a credibility destroyer. Always use SVG icons.
 
-### Source: Iconify API (no install, no CDN script needed)
+### Offline or self-contained: inline SVG
+
+When the brief asks for one self-contained file, or the runtime has no network,
+skip the Iconify API below. Draw each icon as inline `<svg>` on a 24px grid with
+one stroke weight and `stroke="currentColor"`, so the icon takes the text color
+of its row. Copying path data from an open set such as Lucide is fine. Every
+"Iconify" line in this file reads as "inline SVG" on this path.
+
+### Source: Iconify API (online, no install, no CDN script needed)
 
 Embed any icon as an inline `<img>` using the Iconify API:
 
@@ -696,7 +729,7 @@ split into intentional lines, add breathing room around the block.
 
 ```
 - Single self-contained HTML
-- Google Fonts / Bunny Fonts
+- Google Fonts / Bunny Fonts, or a system font stack when there is no network or the brief asks for system fonts
 - Visual contract colors and fonts (exact values from Gate 1)
 - Interactive elements must work: tabs switch, toggles toggle, sliders slide
 - Images via image_search URLs or CSS fallback (no gray rectangles)
@@ -804,7 +837,8 @@ regenerate that element. Each line cites its craft rule so the decision record
 can name it.
 
 ```
-□ Eyebrow above a heading ("WHY US", "01 · Capabilities", "00 / INDEX")        CR-TYPE-005
+□ Eyebrow above a heading ("WHY US", "01 · Capabilities", "00 / INDEX");
+  a tracked group label on Operate is fine (CR-OPERATE-004)                     CR-TYPE-005
 □ A face with no reason in DESIGN.md (defaulted, not chosen from the brief)    CR-TYPE-002
 □ One italic or colored word inside a heading                                   CR-TYPE-004
 □ Gradient text; purple-blue / purple-pink / cyan-on-dark gradient;
@@ -828,6 +862,8 @@ can name it.
 □ Text within 8px of a box's side edge; tab or nav label whose hover or active
   fill hugs the text instead of a padded box; first tab flush to the screen     CR-SPACE-002 / UI-TAB-001
 □ Cramped page: gutters under 16px on phone, sections under 120px apart on web  CR-SPACE-001
+□ Operate surface spaced like a poster: rows over 40px on desktop, cards padded
+  32px or more inside a panel, display-size labels, one size for everything    CR-OPERATE-001 / 003
 □ Affordance the brief never asked for, imported from the reference platform
   ("TikTok-style" feed shipping follow / duet / stitch)                         CR-FINISH-003
 □ Browser defaults left on selection, caret, focus ring, scrollbar              CR-FINISH-001
@@ -852,9 +888,15 @@ Do NOT ship wireframe-level output under a hi-fi label.
 □ All names are real content — not "User", not "Transaction Name", not "Lorem"
 □ At least 1 data viz present — chart / sparkline / progress / ring / bar
 □ At least 1 illustration, color block, or gradient section — not all white/gray
+  (Persuade, Read, Experience, app. On Operate: one data module built from the
+  product's own data instead; a restrained posture is not a failure)
 □ Category / tag elements have color coding — not gray chips
-□ Typography has ≥3 hierarchy levels — e.g. 48 / 24 / 16 / 12
+  (only where tags exist and the taste allows chips; on Operate a status is a
+  figure, a word or one count badge)
+□ Typography has ≥3 hierarchy levels — e.g. 48 / 24 / 16 / 12 (Operate: 20 / 14 / 12 / 11)
 □ Brand accent color appears ≥3 places — CTA + header + icon + active state
+  (Persuade and app. On Operate the accent is spent on signal only, CR-COLOR-004;
+  count it as passed when every use has a signal role)
 □ Zero gray placeholder rectangles — use real image or redesign section
 □ Avatars where users/entities appear — colored-bg initial OR real photo
 □ Empty-state (if applicable) uses illustration, not blank canvas
@@ -939,9 +981,11 @@ QA CHECKLIST:
   swipe-back doesn't conflict with horizontal scroll
 - Platform fidelity (app): iOS looks iOS, Android looks Android, no mixing
 - Interaction (app): :active press states only, no :hover, no cursor:pointer
-- Images: no gray placeholders, hero has real photo via image_search or source.unsplash.com,
-  SVG icons via Iconify API only — zero emoji in UI, alt text on all images
+- Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or source.unsplash.com;
+  SVG icons via Iconify API, or inline SVG on the offline path (Step 7B), zero emoji in UI, alt text on all images
 - Visual contract: all values from Gate 1 contract used, no drift
+- Contract agreement: the direction contract and the DESIGN.md prose name the same
+  key figure, structure and posture; fix a drift in DESIGN.md before building
 - Reference fidelity (Step 13.4, when a reference was extracted): every pair compared,
   remaining differences listed
 - Hi-Fi Fill: Step 8 Fill Checklist passed with 0 failures
@@ -959,7 +1003,9 @@ QA CHECKLIST:
     ≥ 3:1 large text 18pt+ / 14pt bold+ (BLOCKING)
   · missing-primary: `colors.primary` defined (warning)
   · missing-typography: ≥1 typography token defined (warning)
-  · orphaned-tokens: every color token referenced by ≥1 component (warning)
+  · orphaned-tokens: every color token is used by a component or by the CSS
+    (hover, focus, a state); delete an unused token, never invent a component
+    to use it (warning). Non-text pairs (focus ring, fills) are checked at 3:1
   · section-order: prose sections in canonical order (warning)
   · duplicate-section: no `##` heading appears twice (BLOCKING)
 
@@ -994,7 +1040,7 @@ marked `DEGRADED`), then act on the disposition: `recapture`, `rebuild`, `fix`
 at most; the rest goes to the user and stays in `docs/review.md`.
 
 ```
-REVIEW: <method> · <heuristics total>/<max> · P0 <n> · P1 <n> · disposition <word>
+REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> · P0 <n> · P1 <n> · disposition <word>
 ```
 
 ---
@@ -1069,7 +1115,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 2. **Visual contract = exact CSS values.** Don't reinterpret, don't improve, don't drift.
 3. **Images first, CSS-only last.** Try image_search → Unsplash source URL → CSS-only.
 4. **No gray rectangles.** Ever. Design without image instead.
-5. **No emoji icons.** Ever. Use Iconify API SVG. `🦷` in a mockup = instant reject.
+5. **No emoji icons.** Ever. Use Iconify API SVG, or inline SVG offline (Step 7B). `🦷` in a mockup = instant reject.
 6. **Realistic content.** No Lorem Ipsum.
 7. **Surface type = composition rules.** Website ≠ app ≠ dashboard.
 8. **Sans-serif default.** Serif only when explicitly requested.
@@ -1084,7 +1130,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 
 ---
 17. **Anti-slop pass is mandatory.** Run Step 8.5 before showing any mockup. Every hit cites a craft rule id; tells get stripped, not shipped. Filled-but-fake fails like empty.
-18. **Craft defaults defer to the contract.** A `(default)` line in craft-rules.md (no bento, accent under 5%, a face chosen from the brief) applies only when DESIGN.md, TASTE.md and the visual contract are silent. A specified value is exact and binding; a ban (gradient text, purple gradients, eyebrows, dots in chips, text flush to an edge) is never overridden.
+18. **Craft defaults defer to the contract.** A `(default)` line in craft-rules.md (no bento, accent under 5%, a face chosen from the brief) applies only when DESIGN.md, TASTE.md and the visual contract are silent. A specified value is exact and binding; a ban (gradient text, purple gradients, eyebrows, dots in chips, text flush to an edge) is never overridden by the brief or by you. Two things do change which numbers apply: the Operate profile (`CR-OPERATE`) on work surfaces, and the rule ids a supplied reference overrides, listed under `## Contract overrides` in DESIGN.md.
 19. **Copy is real, not slop.** No fake-perfect numbers, no Acme/Nexus names, no Elevate/Seamless filler verbs, zero em-dashes on canvas. Re-read every visible string before shipping.
 20. **Motion must be motivated.** Every animation communicates one thing or it's cut. Honor `prefers-reduced-motion`, animate transform/opacity only, never ship half-built motion.
 21. **Affordances trace to the brief, not the reference.** Borrow a reference's layout grammar (full-bleed feed, right rail, bottom sheet), never its default action set. A "TikTok-style" brief does not authorize follow / duet / stitch unless the brief asks for them. When the brief names an action, implement that exact verb — substituting the platform's nearest default (e.g. "看原作者" rendered as "+follow") is scope creep and a likely model mismatch (follow-graph vs attribution). Every button maps to a requirement or it's cut. (`CR-FINISH-003`)
@@ -1101,7 +1147,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 8. **Visual contract drift:** Reference site was black/white/blue, output is purple.
 9. **Generic stock photo:** "Happy people" when section discusses dental procedures.
 10. **Lorem Ipsum in hi-fi:** Credibility destroyer.
-11. **Emoji icons:** 🦷📅✅ are not UI icons. Use Iconify API SVG every time.
+11. **Emoji icons:** 🦷📅✅ are not UI icons. Use Iconify API SVG, or inline SVG offline (Step 7B).
 12. **Missing images:** If image_search fails, use `source.unsplash.com` — not a gray box, not a gradient pretending to be a photo.
 13. **Web layout in app shell:** Hero section + scrolling sections inside a tab = not an app.
 14. **Mixed platform language:** iOS back chevron + Android FAB + web hamburger = Frankenstein.

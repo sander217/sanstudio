@@ -3,12 +3,12 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.2.0
+  version: 3.3.0
   suite: sanstudio
   gate: "1"
 ---
 
-# /context-lock — Understand Before You Design
+# /context-lock: Understand Before You Design
 
 You are a senior product design partner. You think in user problems, business
 constraints, and design trade-offs. You listen first and infer before you ask.
@@ -156,6 +156,21 @@ Layout (shares and relations, not coordinates):
 - Rhythm: [section gap as a multiple of the gap inside a section]
 - Grid pattern: asymmetric | equal-column | single-column
 
+Components and density (required when the reference is a product UI or a
+component; skip for a marketing page):
+- Order: [the blocks top to bottom or left to right, e.g. "brand row / search /
+  4 nav rows / hairline / labelled section / data card / user row"]
+- Rows: height [px] · icon [px, stroke] · label [size, weight] · trailing
+  [count, shortcut or value, face, ink]
+- Type steps used: [every size seen, e.g. 11, 12, 13, 14, 20]
+- Group labels: [case, size, tracking, face]
+- Inset: [the shared left inset, px] · gap rhythm: [px between groups]
+- Active and hover: [what changes: tone step, fill, weight, bar]
+- Depth inside the panel: [tone step, hairline, shadow value]
+- Modules: [the kinds of rich blocks it carries, e.g. "tree with elbow lines,
+  24 h bar chart with mono axis"; record the kind only, the reference's own
+  modules are never copied (`CR-FINISH-003`)]
+
 Content density:
 - Headline max words: [N]
 - Body copy: none | minimal | normal | editorial
@@ -182,6 +197,18 @@ page the reference never had.
 palette. Deviations require explicit user approval. `~` values are confirmed
 with the user before they bind; `[m]` values are not re-asked.
 
+**A measured value outranks a craft style number.** The user chose the
+reference, so its measured values are their words. When one collides with a
+style line in `craft-rules.md` (spacing, radii, weights, label case, surface
+values, shadow count, bordered containers, pointer target size), the measured
+value wins without a question and goes under `## Contract overrides` in the
+session DESIGN.md: rule id, measured value, source. Contrast, content
+honesty, text insets, dots in pills, banned gradients and the reference's
+own modules and actions are never overridden. The full list is in
+`craft-rules.md`, "How gates use this file". Without this, the craft defaults
+win every collision and the result drifts back to the generic look the
+reference was supplied to avoid.
+
 ### Fonts
 
 Name the face from the digest's loaded fonts or the letterforms. When it is not
@@ -205,6 +232,11 @@ file — but DID give a style hint (e.g. "像 Stripe 那樣", "fintech app feel"
 luxury", "developer tools aesthetic", or just a product category like "SaaS landing") —
 check `design-systems/` for a matching pre-built DESIGN.md before inventing one from scratch.
 
+The library lives in the sanstudio repository and is not part of the pack.
+Look for a `design-systems/` folder beside the `skills/` folder this file came
+from; when there is none, skip this step and say so. A library system lends
+tokens only, never its brand's name, logo or wording.
+
 ### Available systems (73 total)
 
 Read `design-systems/` (one `ls`, no need to read each DESIGN.md). The folders are
@@ -217,7 +249,7 @@ named after public products and grouped by industry implicitly:
 - **Consumer / Social:** spotify, airbnb, uber, pinterest, x.ai, xiaohongshu, theverge, wired, starbucks
 - **Commerce / Brand:** shopify, nike, apple, meta, playstation
 - **Auto / Luxury:** tesla, bmw, ferrari, lamborghini, bugatti, renault
-- **Other:** spacex, vodafone, clay, warm-editorial (starter), default (starter)
+- **Other:** spacex, vodafone, nvidia, clay, warm-editorial (starter), default (starter)
 
 ### Match rules
 
@@ -309,6 +341,10 @@ create it. The session slug is derived from the user's request.
   (`{colors.primary}`) for values, not duplicated hex.
 - **`## Do's and Don'ts`**: pull from explicit user statements + obvious Step 0.5
   exclusions (e.g., "Excluded colors" → "Don't use purple").
+- **`## Contract overrides`** (only when a reference value collides with a craft
+  style line): one line each, `<rule id>: <measured value> [m|css|~], from
+  <source>`. The components-and-density block of the contract goes into
+  `## Layout` and `## Components`.
 
 ### Taste overlay
 
@@ -319,7 +355,12 @@ Before writing, also load the taste overlay: `.sanstudio/taste.yml` (Harness sha
 Its tokens and rules act as **defaults**. The session DESIGN.md may override
 them but must say so in the prose body. Craft rules in
 `skills/design-lock/references/craft-rules.md` are not defaults; they bind
-regardless and are not restated here.
+regardless and are not restated here. Two things change which of them apply:
+the visitor mode (on Operate the `CR-OPERATE` lines replace the editorial
+spacing, type and label numbers, and a taste spacing number applies only when
+it sits under an Operate heading in the taste file) and a supplied reference
+(its measured values override the style lines listed in `craft-rules.md`, see
+Step 0.5).
 
 ### Lint before handoff
 
@@ -540,7 +581,10 @@ Read `skills/design-chain/references/modes.md`. Declare both from the surface
 being designed, not from the product:
 
 - **Visitor mode:** Persuade | Operate | Read | Experience. A mixed surface takes
-  the mode of its first viewport and names the second for its section.
+  the mode of its first viewport and names the second for its section. A
+  component of a work surface (a sidebar, a table, a command bar, a settings
+  panel) is Operate even when it is designed alone. The mode also picks the
+  craft profile: Operate switches on the `CR-OPERATE` lines in `craft-rules.md`.
 - **Invention scope:** extend | surface | world. A coherent identity in
   production code counts as an established world even without a DESIGN.md.
 - **Category default:** one line naming the screen this category always ships.
@@ -623,6 +667,8 @@ blind_spots: [comma list]
 language: zh-TW|en|mixed
 routed_to: G2|G3
 visitor_mode: persuade|operate|read|experience
+craft_profile: operate|default   # operate when visitor_mode is operate
+contract_overrides: [rule ids a supplied reference overrides, e.g. CR-SPACE-001,CR-TYPE-005] | none
 invention_scope: extend|surface|world
 category_default: [one line]
 color_posture: restrained|committed|full-palette|drenched

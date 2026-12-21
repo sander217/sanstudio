@@ -122,7 +122,7 @@ Then propagate the chosen techniques into:
 
 ### About Visual Execution specs
 
-Each screen-level technique includes a `Visual Execution` block. This block translates the technique's UX principles into concrete CSS-level layout constraints. When generating HTML mockups in Gate 3, treat these specs as binding layout constraints — deviate only if the design system conflicts, and flag the deviation.
+Each screen-level technique includes a `Visual Execution` block. This block translates the technique's UX principles into concrete CSS-level layout constraints. When generating HTML mockups in Gate 3, treat these specs as binding layout constraints. Deviate only if the design system conflicts, and flag the deviation. `craft-rules.md`, the session DESIGN.md and the taste file outrank every spec here: a recipe line that contradicts a rule id (bordered cards, filter pills, count-up animation, decorative backgrounds, gradients without a recipe) is dropped, and the drop is noted.
 
 Format:
 - **Layout:** CSS layout pattern — grid columns, flex direction, section order
@@ -556,21 +556,24 @@ Format:
 
 #### Visual Execution
 
+On an Operate surface `CR-OPERATE` and the craft rules override every line
+below (`UI-STROKE-001`, `UI-PILL-001`, `CR-OPERATE-004`).
+
 - **Layout:** CSS Grid 12-column. KPI summary cards top row (span 3 each, 4 cards). Chart area middle row (span 6 each, 2 charts). Data table full-width bottom row. Optional filter bar above charts.
 - **Spacing:** 24px grid gap. 20px internal padding per card. 32px between major sections (KPI row -> charts -> table). 16px between filter bar and content.
 - **Typography weight:** KPI number 600/28-32px. KPI label 400/12px uppercase tracking 0.05em. KPI delta 500/13px. Chart title 600/14px. Table header 600/12px uppercase. Table body 400/13px.
 - **Color distribution:** 90% neutral (grays, white cards). Accent color ONLY on: positive/negative delta indicators (green/red), chart data series, selected filter state. No decorative accent on cards or section backgrounds.
-- **Component density:** 4 KPI cards visible without scroll. Charts show max 2 side by side. Table shows 8-10 rows before scroll. Filter bar uses pills/chips, not dropdowns.
+- **Component density:** 4 KPI cards visible without scroll. Charts show max 2 side by side. Table shows 8-10 rows before scroll. Filter bar uses a segmented control or a dropdown, never pills (`UI-PILL-001`).
 - **Key CSS pattern:**
   ```css
   .dashboard { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 24px; }
-  .kpi-card { grid-column: span 3; background: white; border: 1px solid var(--neutral-200); border-radius: 12px; padding: 20px; }
+  .kpi-card { grid-column: span 3; background: var(--surface-2); border-radius: 12px; padding: 20px; }
   .kpi-value { font-size: 30px; font-weight: 600; }
   .kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--neutral-500); margin-bottom: 4px; }
   .kpi-delta { font-size: 13px; font-weight: 500; }
   .kpi-delta.up { color: var(--green-600); }
   .kpi-delta.down { color: var(--red-600); }
-  .chart-panel { grid-column: span 6; background: white; border: 1px solid var(--neutral-200); border-radius: 12px; padding: 20px; }
+  .chart-panel { grid-column: span 6; background: var(--surface-2); border-radius: 12px; padding: 20px; }
   .data-table { grid-column: 1 / -1; }
   ```
 

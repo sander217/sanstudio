@@ -40,6 +40,12 @@ category default without its polish, not restraint. Read is frame-led: the
 frame may commit, the column stays calm. Persuade and Experience may take
 Committed or Drenched when the brief allows.
 
+**Craft profile.** Operate switches on the `CR-OPERATE` lines in
+`craft-rules.md`: rows of 28 to 40px, cards padded 12 to 20px inside a panel,
+interface type between 11 and 14px, tracked group labels and figure columns.
+Editorial spacing on a work surface does not read as calm; it reads as
+unfinished. A spacing number in the taste file follows the same split.
+
 **What the world may supply.** On Persuade and Experience the chosen world can
 structure the page. On Operate it contributes typography, color, density and a single signature move; page structure, navigation and controls stay those of the platform, and dressing a work screen up as a terminal or a cockpit is a costume (`CR-MODE-001`). On Read the world owns the frame
 (masthead, rail, section openers, how code and tables are set) and never the
@@ -47,7 +53,7 @@ reading order or the column.
 
 **What Gate 2 directions vary.**
 - Persuade: the world, and how the opening demonstrates the product.
-- Operate: the navigation pattern (sidebar, header tabs, command palette), how the screen splits into work zones, which data comes first, density, and where the signature move lives. Never the controls.
+- Operate: the navigation pattern (sidebar, header tabs, command palette), how the screen splits into work zones, which data comes first, density, and where the signature move lives. Never the controls. When the brief is one component, such as the sidebar itself, the directions use the component axis below instead.
 - Read: the wayfinding (sidebar tree, tabs, on-page contents), the grid of columns and margins, and how tightly reference material packs.
 - Experience: what leads, and how exploration unfolds.
 
@@ -125,13 +131,24 @@ user can pull a different candidate in by number.
 
 **The familiar version.** Below the three, one quiet line offers the category's usual answer, done well. The user may take it; you never recommend it or rank it against the three. If they choose it, ask which two or three products it should stand next to and hold it to their level of finish.
 
+**The component axis.** A single component (a sidebar, a table, a card) or a
+brief about finish rather than structure is the exception. Its three
+directions keep the job and the size and vary finish instead: Baseline (the
+familiar structure at the level of the category's best, which may be
+recommended), Colour-led (one main colour carries the surface) and Concept
+(one idea the category does not expect). See direction-lock, Step 3.
+
+**The first idea.** Whatever came to mind first for a direction came to every
+other model too. Name it and replace it. Briefs written for other agents carry
+no example directions, because examples get copied.
+
 ## Direction contract
 
 When the user locks a direction, Gate 2 writes six short blocks, about 150 words in all, into the direction brief and the `---DIRECTION-LOCK---` block.
 Gate 3 builds to it and the review checks each block was kept.
 
 - **IDEA:** the single idea this surface is built on, and the usual layout of its category that it rejects.
-- **LOOK:** colors, type and component style, described tightly enough that the page is recognizable with every word blanked out.
+- **LOOK:** colors, type and component style, described tightly enough that the page is recognizable with every word blanked out. Read the taste file before writing it: LOOK never contradicts `craft-rules.md`, the session DESIGN.md or the taste file's Do's and Don'ts. When those disagree with each other, craft rules win, then the session DESIGN.md (which overrides a taste line only by saying so), then the taste file.
 - **JOURNEY:** what the visitor learns, then comes to trust, then does.
 - **FIRST SCREEN:** the precise first-screen layout: each element, its size and position, and where the main action is.
 - **SIGNATURE MOVE:** the one product-specific device or interaction, named concretely ("delivery status drawn as a tide chart", "the monthly budget laid out like a receipt roll"). If the only trace of the idea is the color scheme, the move is missing.

@@ -10,6 +10,16 @@ session `DESIGN.md`, the visual contract or the user's words can earn it back,
 and then `docs/decisions.md` records the rule id and the reason. Lines are bans
 unless marked `(default)`.
 
+Most numbers here were tuned on pages people read: landing pages, marketing
+sites, docs. An interface people work in all day needs other numbers, so the
+visitor mode Gate 1 declares picks a profile. On an **Operate** surface
+(dashboards, tools, admin, editors, settings, and app components such as a
+sidebar, a table or a command bar) the `CR-OPERATE` lines replace the numbers
+they name in `CR-SPACE-001`, `CR-TYPE-003`, `CR-TYPE-005` and `UI-TAB-001`.
+Every other line holds on every surface. A spacing or density number in
+`TASTE.md` applies on Operate only when it sits under an Operate heading there;
+editorial numbers do not carry over.
+
 Sources: sanstudio's own manifesto, the five Design Harness UI rules, and the
 floors of impeccable (pbakaus) and hallmark (Together AI), distilled to what a
 reviewer can verify on a render.
@@ -30,14 +40,17 @@ reviewer can verify on a render.
   wall or award the brief did not give is never invented. A missing fact the
   page cannot do without becomes a visible labelled slot ("Venue to be
   announced", muted, dashed outline), at most two per page. Sample data inside
-  a product UI reads as a sample (round amounts, `example.com`), never as a
-  claim about the client.
+  a product UI is invented but plausible: organic figures that add up across
+  the screen, invented names, `example.com`. It never states a fact about the
+  client (their revenue, their customers, their results).
 - `CR-CONTENT-006` No div-built fake screenshots. A product preview is a real
   screenshot, a real mini component or photography, never styled rectangles
   pretending to be a dashboard, a task list or a terminal.
 - `CR-CONTENT-007` Illustration is real or absent. No sketch-style SVG scenes,
   no `feTurbulence` grain as art, no geometric mask faking a photo cut-out.
-  Crisp vector geometry (diagrams, shapes, linework) stays first class.
+  Crisp vector geometry (diagrams, shapes, linework) stays first class. In a
+  product UI a person appears as a supplied photo or as initials; a face or
+  figure drawn in SVG is illustration and fails this rule.
 
 ## Copy voice
 
@@ -69,7 +82,8 @@ reviewer can verify on a render.
   Roboto for system chrome regardless.
 - `CR-TYPE-003` Use no more than two typefaces, one for display and one for text (one family may cover both). A third face carries exactly one role (wordmark, headline
   figure or code). At most three weights across the page, picked as extremes
-  (300 beside 700, 400 beside 800), never 500 beside 600.
+  (300 beside 700, 400 beside 800), never 500 beside 600. On Operate the
+  weights follow roles instead (`CR-OPERATE-003`).
 - `CR-TYPE-004` Display: tracking between -0.02em and -0.04em on a
   regular-width face, never tighter than -0.04em; line-height 1.0 to 1.15. A
   heading is one weight, one style, one color: no single word set apart by
@@ -82,7 +96,8 @@ reviewer can verify on a render.
 - `CR-TYPE-005` No eyebrow. The small tracked-uppercase label above a heading
   ("WHY US", "HOW IT WORKS", "01 · Capabilities") is the single most reliable
   machine tell. The heading carries its own weight. Labels that name a real thing on the page are fine: a figure caption, a table header, a form label, a tab name, an author line, a unit after a number. Labels, chips, nav links and table heads are sentence
-  case and untracked.
+  case and untracked. On Operate a group label may be small tracked uppercase
+  (`CR-OPERATE-004`); the eyebrow above a heading stays banned everywhere.
 - `CR-TYPE-006` Monospace only for code, figures or measurement, never as a
   costume for "technical" `(default)`.
 
@@ -90,12 +105,17 @@ reviewer can verify on a render.
 
 - `CR-COLOR-001` At most three colors per screen: surface, primary, one accent.
   Semantic colors (success, danger, warning) do not count but stay restrained.
+  A color that only marks state (an alert, a value over its limit) is semantic
+  wherever it appears; the accent is the one color that marks interaction or
+  identity.
 - `CR-COLOR-002` Body text contrast is WCAG AA or better (4.5:1 for body; 3:1 for large text, icons, focus indicators and input borders). Low-contrast grey body text is a
   failure. Grey text never sits on a colored surface; tint secondary text from
   the surface or foreground hue.
-- `CR-COLOR-003` No pure `#000` or `#fff` as surface or text. Neutrals are
-  tinted toward the brand's anchor hue (OKLCH chroma 0.005 to 0.018), not
-  flat grey.
+- `CR-COLOR-003` No pure `#000` as surface or text, and no pure `#fff` as
+  text. Pure `#fff` is allowed as a light surface (a page, a panel, a card):
+  a clean white panel is a real choice. The rest of the neutral ladder
+  (canvas, secondary surfaces, hairlines, grey text) is tinted toward the
+  brand's anchor hue (OKLCH chroma 0.005 to 0.018), not flat grey.
 - `CR-COLOR-004` The accent is a signal, not a fill `(default)`. Under about 5%
   of any viewport: the main button, the current nav item, focus indicators, hovered links, and the one data series a chart is about. A declared posture in
   `DESIGN.md` (committed field, drenched surface) is the only way to spend
@@ -140,7 +160,9 @@ reviewer can verify on a render.
   once, and no more than two image-and-text splits run consecutively.
 - `CR-LAYOUT-006` Spacing is a scale (2, 4, 8, 12, 16, 24, 40, 64, 96, 144),
   tight inside a group, generous between groups, more space above a heading
-  than below it. At most three optical nudges off the scale per page.
+  than below it. At most three optical nudges off the scale per page. The
+  scale governs gaps, padding and margins; row heights, control heights and
+  icon sizes are sizes, not spacing. On Operate, 20 and 32 join the scale.
 
 ## Space
 
@@ -150,7 +172,8 @@ reviewer can verify on a render.
   padding on web and 16 to 20px in an app. Space is earned by mass: an empty
   looking page wants a bigger heading, a fuller section or a larger visual,
   never a smaller gap. Rhythm comes from contrast between tight and generous
-  intervals, not one value repeated until everything weighs the same.
+  intervals, not one value repeated until everything weighs the same. On
+  Operate the panel and card numbers come from `CR-OPERATE-001` instead.
 - `CR-SPACE-002` Nothing touches an edge. Text inside any filled, tinted,
   bordered or hoverable box sits at least 8px from the box's left and right
   edges and at least 4px from its top and bottom, before any optical nudge.
@@ -163,14 +186,54 @@ reviewer can verify on a render.
   background, active fill, focus ring and selected underline all span the
   padded item box, never the text's own width. The first and last item's text
   is never flush with the tab bar or screen edge: the bar carries its own
-  gutter (the screen gutter, at least 16px). Hit target is 44px tall even
-  when the painted item is shorter; expand it with a transparent inset, not by
-  stretching the label. Changing padding between states (hover, pressed,
+  gutter (the screen gutter, at least 16px). On touch the hit target is 44px
+  tall even when the painted item is shorter; expand it with a transparent
+  inset, not by stretching the label. A pointer-only desktop Operate surface
+  follows `CR-OPERATE-002`. Changing padding between states (hover, pressed,
   selected) is a failure; only color, weight and the indicator change.
 - `CR-FLOW-001` A sub-flow, modal or sheet returns to the screen it was opened
   from, with scroll position and state preserved. Redirecting elsewhere needs
   an explicit requirement and a note in the decision record. A modal is for a
   task that needs interruption or protected focus, nothing else.
+
+## Operate profile
+
+Applies where Gate 1 declares visitor mode Operate. These lines replace the
+numbers they name and loosen nothing else. A work surface held to editorial
+spacing does not look calm, it looks unfinished: rows too tall to scan,
+labels too large to rank, cards padded like posters.
+
+- `CR-OPERATE-001` Density. On a desktop pointer surface, list and nav rows
+  run 28 to 40px tall (32 to 36px is the usual range), one height per list.
+  Cards and wells inside a panel carry 12 to 20px of padding, and a panel's
+  sections share one left inset (12 to 16px) and one gap rhythm. In a
+  vertical nav the inset is measured to the painted row box and the label
+  sits at least 8px inside it; together they meet the gutter `UI-TAB-001`
+  asks of a bar. Replaces the
+  card padding and gutters in `CR-SPACE-001`. The 8px text inset
+  (`CR-SPACE-002`, `UI-TAB-001`) and the spacing scale (`CR-LAYOUT-006`) still
+  hold. In rows under 32px the label's top and bottom inset may drop to 6px;
+  the 8px left and right inset holds, and on Operate it replaces the 12px
+  web-nav figure in `UI-TAB-001`. Touch surfaces keep 44px targets.
+- `CR-OPERATE-002` Targets. On a pointer-only desktop surface, a row of 28px
+  or more meets the target size by its own height (WCAG 2.2 criterion 2.5.8
+  asks for 24px), so the transparent 44px inset in `UI-TAB-001` is not
+  needed. Anything a finger can reach keeps 44px.
+- `CR-OPERATE-003` Type. Five sizes at most. Interface text sits between 11
+  and 14px, with one larger size (about 20px) for the product name or the
+  figure the screen is about; the dense body floor in `CR-TYPE-004` (13px for
+  running text) still holds. Weights follow roles: regular for text, medium
+  for labels and the active item, semibold for titles. The extremes rule in
+  `CR-TYPE-003` applies to display type only.
+- `CR-OPERATE-004` Group labels. A label that names a group of rows, a panel
+  section or a table column may be 11 or 12px uppercase with 0.04 to 0.08em
+  tracking, in the UI face or the mono face. It names something on the
+  screen, so it is not an eyebrow. The tracked label above a heading stays
+  banned (`CR-TYPE-005`), and nav items stay sentence case.
+- `CR-OPERATE-005` Figures. Counts, shortcuts, timestamps, units and axis
+  labels use tabular figures or the mono face, sit in a quieter ink than the
+  label they belong to and share one right edge. This is measurement, which
+  `CR-TYPE-006` allows.
 
 ## Controls
 
@@ -287,8 +350,26 @@ reviewer can verify on a render.
 - A `(default)` line is earned back by the brief, `DESIGN.md`, `TASTE.md`, a
   `.sanstudio/` contract or the user's words, never by the model's own
   preference.
+- The profile follows the visitor mode in the CONTEXT-LOCK block. A mixed
+  surface uses the profile of each section's mode.
 - A ban is never earned back by the brief or the model. Only the user can
-  grant an exception: in their own words in the session, or by confirming at
+  grant an exception: in their own words in the session, by confirming at
   Gate 1 a contract value that collides with it (raised there as a contract
-  gap). Either way the exception is written in `docs/decisions.md` with the
-  rule id, the scope (this session, this brand) and the user's words.
+  gap), or by supplying a reference (next line). Either way the exception is
+  written in `docs/decisions.md` with the rule id, the scope (this session,
+  this brand) and the user's words.
+- A reference the user supplied (a screenshot or a URL) is their words for
+  the values Gate 1 measured from it. Where a measured value collides with
+  one of these style lines, the measured value wins without a question:
+  spacing and padding (`CR-SPACE-001`, `CR-OPERATE-001`), radii
+  (`CR-LAYOUT-004`), weights (`CR-TYPE-003`), label case and tracking
+  (`CR-TYPE-005`, but never an eyebrow above a heading), surface values
+  (`CR-COLOR-003`), the shadow count (`CR-COLOR-006`), bordered containers
+  (`UI-STROKE-001`) and the target size on pointer surfaces (`UI-TAB-001`).
+  Gate 1 lists each collision under `## Contract overrides` in the session
+  `DESIGN.md` with the rule id, the measured value and its source, so the
+  builder and the reviewer see it. A reference never overrides contrast
+  (`CR-COLOR-002`), content, copy and honesty (`CR-CONTENT`, `CR-COPY`,
+  `CR-TRUTH`), banned gradients and glow, text insets (`CR-SPACE-002`), dots
+  in pills (`UI-PILL-001`), the motion bans, or `CR-FINISH-003`: it lends its
+  visual grammar, never its modules, its content or its actions.

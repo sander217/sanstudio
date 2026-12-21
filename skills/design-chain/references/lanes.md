@@ -6,8 +6,8 @@ A lane is the depth of the chain. It decides which gates run and how heavy G0 is
 
 | Signal in the request or evidence | Lane |
 |---|---|
-| "tweak", "adjust", "polish", "make X bigger", one component named, ITERATE on a previous session | fast |
-| "redesign", "new screen", "new flow", "landing page", "onboarding", a screenshot plus "improve this" | standard |
+| "tweak", "adjust", "polish", "make X bigger", one component of an existing screen or contract, ITERATE on a previous session | fast |
+| "redesign", "new screen", "new flow", "landing page", "onboarding", a screenshot plus "improve this", one component of a product with no screens or visual authority yet | standard |
 | "new app", "design system", "whole product", "for the engineers", "production", "handoff", three or more screens named | major |
 
 When signals conflict, pick the heavier lane and say why in one line.

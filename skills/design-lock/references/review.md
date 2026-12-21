@@ -17,32 +17,59 @@ CRITIQUE request on an existing design and for `REVIEW` on demand.
 Open the HTML in whatever browser tool the agent has and capture the surface
 at the sizes it ships at:
 
-- Web: 1440 wide full page, and 390 wide full page.
+- Web: 1440 wide full page, and 390 wide full page. A desktop-only work
+  surface or component (Operate, no mobile entry in the brief) skips the 390
+  capture and says so. Headless Chrome will not size its window below about
+  500px: for a 390 capture, load the page in a 390px wide `iframe` inside a
+  wrapper page and capture the wrapper.
 - Mobile app: the declared device at its point size (390 x 844 by default),
   each key screen.
 - The user's own viewport, when the host reports it.
 - Every interactive state the brief names (open menu, error, empty), driven,
-  not imagined.
+  not imagined. Headless capture cannot click, so build each such state
+  behind a hash or a class (`#state=menu`, `?site=all`) and load the page
+  straight into it for its capture.
 
 Settle or disable entrance motion before capturing; an element hidden by
 animation timing reads as missing. Then open each capture once and check that it really shows the screen and state its filename says: no blank or black region, the right screen, fonts
 loaded, images loaded. An invalid capture is recaptured, never reviewed.
 
-No browser tool: review from source, record `evidence gap: no render`, and say
-so in the report header.
+No browser tool, but a local Chrome, Chromium or Edge binary: capture in
+headless mode. Give each capture a fresh profile in a temporary directory and
+read the file back to check it rendered:
+
+```
+"<chrome binary>" --headless=new --hide-scrollbars --no-first-run \
+  --user-data-dir="<temp dir>" --window-size=1440,900 \
+  --force-device-scale-factor=2 --virtual-time-budget=4000 \
+  --screenshot="<session>/review/<name>.png" "file://<absolute path to html>"
+```
+
+On macOS the binary is usually
+`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`; elsewhere try
+`google-chrome`, `chromium` or `msedge` on the path. This captures the page at
+rest only; states the brief names need a class that forces them in the HTML.
+
+No browser tool and no browser binary: review from source, record `evidence
+gap: no render`, and say so on the first line of the report. A visual surface
+reviewed without a render cannot be `ship`; the best disposition is `fix`,
+and the gate summary tells the user the mockup was never looked at.
 
 ## 2. Keep it independent
 
-When the agent has a subagent tool, spawn the reviewer with only:
+When the agent has a subagent tool, spawning the reviewer is required, for a
+single component as much as for a page; cost and size are not reasons to skip
+it. Spawn it with only:
 
 - the request, the CONTEXT-LOCK summary and the direction contract;
 - the paths to `craft-rules.md`, the taste file and any `.sanstudio/` contract;
 - the HTML path and the capture paths;
+- the reference captures, when Gate 1 extracted a reference;
 - the output contract below.
 
 Do not pass your reasoning, your self-assessment or the QA results; they anchor
-judgment. Without a subagent tool, finish the build first, then run the review
-as a separate pass and lead the report with:
+judgment. Only without a subagent tool, finish the build first, then run the
+review as a separate pass and lead the report with:
 
 ```
 DEGRADED: single-context review (<reason>)
@@ -60,6 +87,22 @@ with the evidence on the capture. Skip on `extend` scope.
 
 **Mode check.** The first-viewport duty and self-check for the visitor mode
 (`skills/design-chain/references/modes.md`). For Persuade, the recall test: what could someone describe the next day after seeing only the first screen?
+
+**Craft verdict.** The heuristics below measure usability, not finish: a
+screen can score 37 of 40 and still look like a template. Judge finish on its
+own, from the captures:
+
+- Put the capture beside the best product in its category you can name (and
+  beside the reference captures, when there are any) at the same scale. Could
+  a working designer tell within two seconds which one the model made? If so,
+  list what gives it away: type scale, row rhythm, alignment, tonal steps,
+  depth, density, how real the content is. Each item is a P1.
+- On Operate, check the profile was used: rows, insets, type steps and group
+  labels as `CR-OPERATE` sets them, not editorial spacing on a work surface.
+- When a reference was supplied, check `CR-FINISH-003` against it: its
+  modules, content and actions must not reappear. A copied module is a P1.
+
+Report the verdict as one word, `holds` or `gives away`, with the list.
 
 **Heuristics.** Score Nielsen's ten heuristics 0 to 4 (0 absent, 2 workable
 with friction, 4 genuinely excellent). On Persuade and Experience surfaces,
@@ -123,7 +166,12 @@ addresses it (`skills/design-chain/references/refine.md`).
 **Craft.** Rule ids from `craft-rules.md` that fail, and `.sanstudio/qa-policy.yml`
 gates that fail.
 
-**Disposition.** Exactly one: `ship`, `fix`, `rebuild` or `recapture`.
+**Disposition.** Exactly one: `ship`, `fix`, `rebuild` or `recapture`. A
+heuristics total never earns `ship` by itself: a visual surface ships only
+when it was rendered, the craft verdict `holds`, and no P0 or P1 is open.
+A failing craft rule id is at least P1, so it blocks `ship`, unless
+`docs/decisions.md` records the user's exception. A failing taste line may be
+P2.
 
 ## 4. Act on the disposition
 
@@ -165,7 +213,12 @@ independent context.
    6. states and timing: hover, press, focus, duration and easing
 4. **Stop** when, apart from the words, the two sides could be swapped. Where
    the mockup departs from the reference on purpose (the direction contract, a
-   craft rule, the user's words), leave it and name the reason.
+   craft rule, the user's words), leave it and name the reason. A craft rule
+   listed under `## Contract overrides` in the session DESIGN.md is not a
+   reason: the reference's value wins there.
+5. **Do not copy.** The comparison is about finish. If a module, label set or
+   action of the reference has appeared in the mockup, replace it with one
+   built from this product's own data (`CR-FINISH-003`).
 
 Write the pairs, what was fixed and what remains under `## Reference fidelity`
 in `docs/review.md`. No browser tool: compare the mockup's CSS with the
@@ -178,9 +231,11 @@ contract values instead and record `evidence gap: no render`.
 Method: independent subagent | DEGRADED: single-context (<reason>)
 Captures: <paths>   Evidence gaps: <list or none>
 Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>
+Craft: <holds|gives away>   Heuristics: <total>/<max>
 
 ## Specificity
 ## Promise check
+## Craft verdict
 ## Heuristics  (<total>/<max>)
 ## Personas
 ## Priority issues

@@ -7,14 +7,55 @@ description: |
   上架版不包含這份檔案，買家拿到的是 skills/design-chain/assets/TASTE.template.md。
   結構遵循 DESIGN.md 規範 (skills/design-lock/design-md-spec.md)。
   `colors` / `typography` 是跨專案 fallback；session 的 DESIGN.md 有指定就以它為主。
-  `## Typography picks
+  `## Do's and Don'ts` 一律附加到 session 的 binding rules（即使 session DESIGN.md 沒提，也生效）。
+colors:
+  # 中性底：淺色與深色各一個預設。淺色底用白 #FFFFFF；永不使用純 #000。
+  surface: "#FFFFFF"          # 白底（淺色預設）
+  surface-dark: "#1A1C1E"     # charcoal 底（深色預設）
+  on-surface: "#1A1C1E"       # 淺底上的文字＝炭黑，強對比
+  on-surface-dark: "#F4F4F2"  # 深底上的文字＝近白
+  # dominant（主色）與 accent（點綴）每個專案從 ## Colors 的 editorial ink 家族挑，不在這裡寫死。
+---
+
+> **partial DESIGN.md。** 每次 Gate 3 載入並把下列規則當 hard constraint。
+> 核心一句話：**簡約至上、每頁 ≤3 色、一個焦點、強對比、去裝飾。** 現代編輯感，不是花花綠綠的 SaaS 樣板。
+
+## Overview
+
+我做的東西以 **minimalist 為主軸**：敢留白、相信層級、去掉一切裝飾。介面是工具與內容的載體，不是調色盤。
+
+參照的美學是**現代編輯 / 版畫印刷**那種收斂的力道：一個中性底、一個主色油墨、頂多一個點綴，用**留白、字級落差、與單一焦點**製造張力,而不是靠很多顏色、很多卡片、很多 chip 去填滿。
+
+在沒有明確 session 規則時，Gate 3 的預設決策是：**先減再加**。每個畫面問三件事：這一屏的**唯一焦點**是什麼？能不能**再拿掉一個**元素？顏色**是不是超過三種**？任一答錯就收斂。
+
+## Colors
+
+**鐵則：每個畫面最多 3 種顏色 = 1 個中性底 + 1 個主色(dominant) + 最多 1 個點綴(accent)。** 常態是 2 色(底+主色)就夠。不花花綠綠、不彩虹、不霓虹。
+
+- **中性底(挑一個)：** white `#FFFFFF`（淺色預設）/ cool-gray `#F2F2EF` / warm-paper `#F5F1E8`；深色版 charcoal `#1A1C1E` / carbon `#242321`。**永不用純 `#000000`**；白 `#FFFFFF` 只當底，不當深底上的字。
+- **主色油墨(挑一個，現代編輯家族)：**
+  Cobalt `#2148B8` · Royal Blue `#2058D4` · Botanical Green `#008A4B` · Mint `#5EB783` · Terracotta `#C65F38` · Signal Red `#C83232` · Aubergine `#63365F` · Charcoal `#30343A`。
+- **點綴(可選，最多 1 個，覆蓋面積 < 15%，且要有明確角色：例如只用在數據正負、選中態，不當裝飾)。** 需要配對時從已知組合挑，不亂配：
+  Cobalt+Terracotta · Charcoal+Signal Red · Mint+Charcoal · Botanical Green+Oxblood `#8F3434` · Ultramarine `#263E99`+Safety Orange `#E55D2B`。
+- **對比是硬規(見 #6)：** 內文文字對底色 **WCAG AA ≥ 4.5:1**，大字(≥18pt / 14pt bold)**≥ 3:1**。主色若拿來當文字，也要在底色上過 4.5:1。**禁止低對比的灰字疊灰底。**
+- 主色出現 ≥3 處建立識別(CTA + 一處強調 + 選中/active)，但不因此變第二主色。產品介面照 `## Operate`，主色只給訊號。
+
+## Typography
+
+- **簡約優先、層級靠字級落差不靠顏色。** 至少 3 階(display / headline / body / label)；editorial 場景可放大到 display 是 body 的 5-12 倍，製造一個決定性的字級焦點。
+- **標題句尾不加任何標點**：無句號、逗號、破折號、middle-dot。句中標點可以(陳述用句號、並列用逗號)，就是**結尾不留符號**。
+- **文案不使用破折號**：全形 `—`、半形 en-dash `–`、`&mdash;`/`&ndash;` 一律不用。用逗號、句號、或改寫句子。範圍值用普通連字號(`2.5-3.5%`)。
+- 字體收斂：一個主要顯示字 + 一個功能字就夠，不混三種。禁止 gradient 字、外框字、drop-shadow 字、灌水 3D 字。
+- 中文標題偏重時：加行高、拆成有意的斷行、給區塊呼吸，不要一坨粗黑撞在一起。
+
+## Typography picks
 
 字體要從提示詞和整體風格選出來，不是模型順手拿的。Inter 可以用，產品 UI、工具類介面、品牌本來就用它的時候它常常就是對的答案；不行的是「沒想就用」。craft rule `CR-TYPE-002` 要求 DESIGN.md 寫一行為什麼選這個字。下面是我的起點清單，專案要換就換。
 
 - Display（編輯感、有骨架）：Instrument Serif、Fraunces、Gambetta、Clash Display、Hubot Sans。
 - Body（安靜、字距寬鬆）：Switzer、General Sans、Hanken Grotesk、IBM Plex Sans。
 - 數字和量測：Geist Mono 或 IBM Plex Mono，只給 code、數據、單位，不當「科技感」的戲服。
-- 一頁最多兩個家族、三個字重，字重取兩端（300 配 700、400 配 800）。
+- 一頁最多兩個家族、三個字重，字重取兩端（300 配 700、400 配 800）。產品介面的字重照角色走，見 `## Operate`。
 
 ## Gradient
 
@@ -38,47 +79,6 @@ gradient:
 ```
 
 用法口訣：一頁一條 sweep，深邊在外、光在中間、字永遠是近白。看起來要像夜裡車庫燈下的車漆，不像 SaaS 首頁的 mesh。
-
-## Do's and Don'ts` 一律附加到 session 的 binding rules（即使 session DESIGN.md 沒提，也生效）。
-colors:
-  # 中性底：淺色與深色各一個預設。永不使用純 #000 / #fff。
-  surface: "#FAFAF7"          # near-white 底（淺色預設）
-  surface-dark: "#1A1C1E"     # charcoal 底（深色預設）
-  on-surface: "#1A1C1E"       # 淺底上的文字＝炭黑，強對比
-  on-surface-dark: "#F4F4F2"  # 深底上的文字＝近白
-  # dominant（主色）與 accent（點綴）每個專案從 ## Colors 的 editorial ink 家族挑，不在這裡寫死。
----
-
-> **partial DESIGN.md。** 每次 Gate 3 載入並把下列規則當 hard constraint。
-> 核心一句話：**簡約至上、每頁 ≤3 色、一個焦點、強對比、去裝飾。** 現代編輯感，不是花花綠綠的 SaaS 樣板。
-
-## Overview
-
-我做的東西以 **minimalist 為主軸**：敢留白、相信層級、去掉一切裝飾。介面是工具與內容的載體，不是調色盤。
-
-參照的美學是**現代編輯 / 版畫印刷**那種收斂的力道：一個中性底、一個主色油墨、頂多一個點綴，用**留白、字級落差、與單一焦點**製造張力,而不是靠很多顏色、很多卡片、很多 chip 去填滿。
-
-在沒有明確 session 規則時，Gate 3 的預設決策是：**先減再加**。每個畫面問三件事：這一屏的**唯一焦點**是什麼？能不能**再拿掉一個**元素？顏色**是不是超過三種**？任一答錯就收斂。
-
-## Colors
-
-**鐵則：每個畫面最多 3 種顏色 = 1 個中性底 + 1 個主色(dominant) + 最多 1 個點綴(accent)。** 常態是 2 色(底+主色)就夠。不花花綠綠、不彩虹、不霓虹。
-
-- **中性底(挑一個)：** near-white `#FAFAF7` / cool-gray `#F2F2EF` / warm-paper `#F5F1E8`；深色版 charcoal `#1A1C1E` / carbon `#242321`。**永不用純 `#000000` 或 `#FFFFFF`**：純值殺掉深度。
-- **主色油墨(挑一個，現代編輯家族)：**
-  Cobalt `#2148B8` · Royal Blue `#2058D4` · Botanical Green `#008A4B` · Mint `#5EB783` · Terracotta `#C65F38` · Signal Red `#C83232` · Aubergine `#63365F` · Charcoal `#30343A`。
-- **點綴(可選，最多 1 個，覆蓋面積 < 15%，且要有明確角色：例如只用在數據正負、選中態，不當裝飾)。** 需要配對時從已知組合挑，不亂配：
-  Cobalt+Terracotta · Charcoal+Signal Red · Mint+Charcoal · Botanical Green+Oxblood `#8F3434` · Ultramarine `#263E99`+Safety Orange `#E55D2B`。
-- **對比是硬規(見 #6)：** 內文文字對底色 **WCAG AA ≥ 4.5:1**，大字(≥18pt / 14pt bold)**≥ 3:1**。主色若拿來當文字，也要在底色上過 4.5:1。**禁止低對比的灰字疊灰底。**
-- 主色出現 ≥3 處建立識別(CTA + 一處強調 + 選中/active)，但不因此變第二主色。
-
-## Typography
-
-- **簡約優先、層級靠字級落差不靠顏色。** 至少 3 階(display / headline / body / label)；editorial 場景可放大到 display 是 body 的 5-12 倍，製造一個決定性的字級焦點。
-- **標題句尾不加任何標點**：無句號、逗號、破折號、middle-dot。句中標點可以(陳述用句號、並列用逗號)，就是**結尾不留符號**。
-- **文案不使用破折號**：全形 `—`、半形 en-dash `–`、`&mdash;`/`&ndash;` 一律不用。用逗號、句號、或改寫句子。範圍值用普通連字號(`2.5-3.5%`)。
-- 字體收斂：一個主要顯示字 + 一個功能字就夠，不混三種。禁止 gradient 字、外框字、drop-shadow 字、灌水 3D 字。
-- 中文標題偏重時：加行高、拆成有意的斷行、給區塊呼吸，不要一坨粗黑撞在一起。
 
 ## Layout
 
@@ -109,6 +109,18 @@ colors:
 - **Chip 節制(見 Do's/Don'ts)。** 元件優先用**事實列(fact-row)、細規線標籤、字重/顏色強調、數字**表達，而不是一排彩色 chip。
 - 卡片不套卡片(no box-in-box)；能用 hairline + 留白分區就不加容器。
 
+## Operate
+
+產品介面用這一節，不用上面的編輯式數字：dashboard、工具、後台、設定頁，以及側欄、表格、command bar 這類元件。極簡和「一屏一個焦點」照樣成立，只是密度不同。工作介面套海報的間距，看起來不是從容，是沒做完。
+
+- 底用白 `#FFFFFF` 或冷灰，不用 warm-paper。中性色走冷調或中性，不往米黃偏。
+- 密度照 craft rule `CR-OPERATE-001`：桌面列高 28 到 40px（常用 32 到 36px），面板裡的卡片內距 12 到 20px，各區塊共用同一條左側內距。
+- 字級：介面字 11 到 14px，最多五階；一個約 20px 的大字留給產品名，或這個畫面在講的那個數字。字重照角色走（一般、medium、semibold），不受「取兩端」限制。
+- 分組標籤可以用 11 到 12px 大寫加字距，也可以用 mono。標題上方的 eyebrow 照樣禁止。
+- 數字、快捷鍵、時間戳用 tabular figures 或 mono，比所屬標籤淡一階，右緣對齊。
+- 層次靠色階，不靠色相：底、面板、浮起的面、hairline、三階文字。主色只花在訊號上：選中、狀態、警示數量、圖表裡那條主角的線。
+- 畫面上要有只有這個產品才有的東西，用它自己的資料做，數字要對得上。只有一排連結的側欄是類別預設，不是設計。
+
 ## Do's and Don'ts
 
 **必填核心。** 寫具體、寫處方式、能直接當 lint rule。
@@ -121,10 +133,10 @@ colors:
 - Do 字級 ≥3 階，用字級落差建層級，不用顏色建層級。
 - Do 一屏一個焦點，先減再加；能拿掉的元素就拿掉。
 - Do 用留白、hairline、fact-row、字重強調 **取代 chip 與卡片堆疊**。
-- Do 留白要夠：手機 gutter ≥16px、桌面 container gutter ≥64px、web section 間距 120 到 176px、card 內距 web 32 到 40px、app 16 到 20px。頁面看起來空，是標題或內容太小，不是間距太大（`CR-SPACE-001`）。
+- Do 留白要夠（行銷頁、內容頁；產品介面看 `## Operate`）：手機 gutter ≥16px、桌面 container gutter ≥64px、web section 間距 120 到 176px、card 內距 web 32 到 40px、app 16 到 20px。頁面看起來空，是標題或內容太小，不是間距太大（`CR-SPACE-001`）。
 - Do 任何有底色、框線或 hover 狀態的盒子，文字離左右邊至少 8px、上下至少 4px（`CR-SPACE-002`）。
 - Do tab / segment / nav 的字四邊至少 8px padding，hover 和 active 的底色、底線、focus ring 都畫在含 padding 的格子上，不是貼著文字；第一個 tab 的字不能貼螢幕邊，bar 自己要有 gutter；各狀態 padding 不變，只變顏色、字重和指示線（`UI-TAB-001`）。
-- Do brand 主色出現 ≥3 處(CTA + 強調 + active)，但不變成第二主色。
+- Do brand 主色出現 ≥3 處(CTA + 強調 + active)，但不變成第二主色。產品介面例外：主色只花在訊號上，見 `## Operate`。
 - Do 流程出口回入口：從哪個畫面進的 sub-flow / modal / sheet，完成或取消後回到那個畫面（保留 scroll 與狀態）。要導去別處必須是規格明確要求，並註明例外。
 
 ### Don't
@@ -133,12 +145,12 @@ colors:
 - **Don't 標題句尾加標點**：結尾不留句號/逗號/破折號/middle-dot。句中可以。
 - **Don't 用 bento layout（除非被明確要求）**：預設不對稱 / 單欄 / 編輯式。
 - **Don't 花花綠綠**：超過 3 色、彩虹點綴、霓虹、AI 紫漸層、無角色的第二點綴色 = 失敗。漸層只有上面 `## Gradient` 宣告的 williams-blue 一種，其他一律不用。
-- **Don't 純黑純白**：用 off-white / charcoal，保留深度。
+- **Don't 純黑**：深色用 charcoal，保留深度。淺色底用白 `#FFFFFF`，不要米白。
 - **Don't 過度使用 chip**：chip 只給「真的可枚舉的 tag / filter」，每屏至多 1 群，且不當裝飾。灰底灰字 chip、一排彩色 chip 當資訊 = 失敗；改用 fact-row / 細規線標籤 / 字重色彩強調。
 - Don't 灰色 placeholder：任何畫面有 `#E5E5E5` / `#D1D1D1` 空方塊 = 失敗。用真內容或不放。
-- Don't emoji 當 icon：🦷 📅 ✅ 在 UI 裡 = 即時 reject。用 Iconify SVG。
+- Don't emoji 當 icon：🦷 📅 ✅ 在 UI 裡 = 即時 reject。用 Iconify SVG，離線或單一檔案時用 inline SVG。
 - Don't 全字一個級別：所有 17pt 沒階層 = wireframe。
-- **Don't 字體沒選就用**：任何字體（包括 Inter）出現在 DESIGN.md 裡都要有一行理由，對得上提示詞和風格。同一個字體跨不相干的案子一直出現 = 沒選。選字見 `## Typography picks`。
+- **Don't 字體沒選就用**：任何字體（包括 Inter）出現在 DESIGN.md 裡都要有一行理由，對得上提示詞和風格。同一個字體跨不相干的案子一直出現 = 沒選。選字見 `## Typography picks`。產品介面（`## Operate`）用系統字體堆疊是正當選擇，寫一行理由即可。
 - **Don't 標題上方放 eyebrow**：「WHY US」「01 · 功能」那種小字 tracked 大寫標籤一律不用，標題自己撐。
 - Don't web pattern in app：hero section、80-120px section gap、50/50 split 在 phone frame 裡 = wrong surface。
 - **Don't 流程結束後把人丟到別處**：完成或取消一個 sub-flow 後跳首頁 / tab 根 / 無關頁 = 失敗，除非被明確要求。
@@ -155,7 +167,7 @@ colors:
 - 價格階層至少 2 層字級(原價 / 特價)。
 
 #### Wellness / Productivity
-- 更大留白、更低視覺密度；主色更收斂(單色 + 中性)。
+- 行銷頁和內容頁更大留白、更低視覺密度（工具介面本身照 `## Operate`）；主色更收斂(單色 + 中性)。
 
 #### Social / Content
 - 內容(圖 / 影片)是主角，chrome 讓路；顏色交給內容，介面維持中性 + 單一主色。
@@ -170,6 +182,6 @@ colors:
 - 低對比灰字(#9CA3AF 疊白底當內文)。
 - 所有 card 都加陰影的 elevation overload；box-in-box-in-box。
 - 文案裡的破折號、標題尾巴的句號。
-- 純黑 `#000` / 純白 `#fff` 當底或字。
+- 純黑 `#000` 當底或字；純白 `#fff` 當字。
 - AI 紫漸層、霓虹光暈、無理由的第二點綴色。
 - 做完一件事被丟回首頁，得自己再滑回原本的位置。

@@ -57,7 +57,7 @@ Refine verbs give scoped passes at Gate 3: `ITERATE polish|bolder|quieter|distil
 
 ## What binds and what is yours
 
-- `skills/design-lock/references/craft-rules.md` holds brand-independent rules with ids, for example `UI-PILL-001` (no dots inside chips) and `UI-STROKE-001` (no bordered cards). They apply to every brand. Exceptions need your words and are recorded in `docs/decisions.md`.
+- `skills/design-lock/references/craft-rules.md` holds brand-independent rules with ids, for example `UI-PILL-001` (no dots inside chips) and `UI-STROKE-001` (no bordered cards). They apply to every brand. Work surfaces such as dashboards, tools and sidebars get their own profile (`CR-OPERATE`): denser rows, small type steps, tracked group labels and figure columns instead of editorial spacing. A reference you supply outranks the style numbers, and every collision is recorded. Other exceptions need your words and are recorded in `docs/decisions.md`.
 - `TASTE.md` is your brand. The session `DESIGN.md` can override its tokens; craft rules override both.
 
 ## Output format
