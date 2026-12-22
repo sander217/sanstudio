@@ -114,6 +114,7 @@ Use `##` headings. Sections optional but if present must appear in this order:
 | 7 | Components | Per-component styling notes (atoms only — buttons, chips, lists, inputs) |
 | 8 | Do's and Don'ts | Practical guardrails |
 | 9 | Contract overrides (optional) | Craft rule ids a supplied reference overrides: rule id, measured value, source (see `craft-rules.md`, "How gates use this file") |
+| 10 | Session rules | The scenario and the craft defaults Gate 1 changed for it: rule id, default answer, session answer, scenario fact (see `craft-rules.md` and context-lock Step 6.6) |
 
 Duplicate headings = error. Out-of-order sections = warning.
 
@@ -172,7 +173,8 @@ needs new tokens — propose adding them, don't silently invent.
 ### craft-rules.md and TASTE.md
 
 Two overlays sit on top of every session DESIGN.md. `skills/design-lock/references/craft-rules.md`
-holds brand-independent, checkable rules with ids; they bind in every session. The user's
+holds brand-independent, checkable rules with ids: floors that hold in every session, and
+defaults that `## Session rules` can change for the session's scenario. The user's
 `TASTE.md` (working directory, template at `skills/design-chain/assets/TASTE.template.md`) is a
 partial DESIGN.md: Overview and Do's and Don'ts at minimum, optionally `colors`/`typography`
 defaults that fill gaps Gate 1 left open.

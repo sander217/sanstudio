@@ -28,7 +28,8 @@ Rules 1, 3, 4, 6, 9 and 10 (web surface file) are for pages people scroll and re
 do not apply to a work surface. Rules 2, 5 and 7 still apply. Rule 8 bans the
 eyebrow above a heading; a tracked group label over rows is allowed
 (`CR-OPERATE-004`). Density, type steps and figures follow the `CR-OPERATE`
-lines in `craft-rules.md`. When the job is a single component, render the
+lines in `craft-rules.md`, at the session's values where `## Session rules`
+changed them. When the job is a single component, render the
 component in place at its real size and keep the rest of the screen a quiet
 placeholder.
 
@@ -45,7 +46,8 @@ original; only its place changed.
   not a failure.
 - **Category / tag color coding.** On Operate a status is a figure, a word or
   one count badge.
-- **Typography hierarchy levels.** Operate: 20 / 14 / 12 / 11.
+- **Typography hierarchy levels.** Operate: 20 / 14 / 12 / 11, or the sizes
+  `## Session rules` sets.
 - **Brand accent in ≥3 places.** On Operate the accent is spent on signal,
   CR-COLOR-004, and one declared shell surface, a rail or a header, may carry
   it too; count it as passed when every other use has a signal role.

@@ -9,7 +9,7 @@ Works in Claude Code and any agent that loads `SKILL.md` folders. Ships no scrip
 | Gate | Skill | Answers | Artifact |
 |---|---|---|---|
 | G0 | research-synthesis | Why does the user want this, what does the evidence support, what is unknown | `research/report.md` |
-| G1 | context-lock | Who it is for, which surface, which colors and fonts | `DESIGN.md` |
+| G1 | context-lock | Who it is for, which surface, which colors and fonts, which rules fit the scenario | `DESIGN.md` |
 | G2 | direction-lock | Three ways to solve it, each tied to a finding | `html/directions/` |
 | G3 | design-lock | What the chosen way looks like, real content, lint passed | `html/`, `review/` |
 | G4 | production-lock | What engineering needs to build it | `docs/` |
@@ -57,8 +57,8 @@ Refine verbs give scoped passes at Gate 3: `ITERATE polish|bolder|quieter|distil
 
 ## What binds and what is yours
 
-- `skills/design-lock/references/craft-rules.md` holds brand-independent rules with ids, for example `UI-PILL-001` (no dots inside chips) and `UI-STROKE-001` (no bordered cards). They apply to every brand. Work surfaces such as dashboards, tools and sidebars get their own profile (`CR-OPERATE`): denser rows, small type steps, tracked group labels and figure columns instead of editorial spacing. A reference you supply outranks the style numbers, and every collision is recorded. Icons keep the category's familiar pictures (`UI-ICON-002`), and a `## Showcase` section in your taste file decides how finished captures are presented. Other exceptions need your words and are recorded in `docs/decisions.md`.
-- `TASTE.md` is your brand. The session `DESIGN.md` can override its tokens; craft rules override both.
+- `skills/design-lock/references/craft-rules.md` holds brand-independent rules with ids, for example `UI-PILL-001` (no dots inside chips) and `UI-STROKE-001` (no bordered cards). A few are floors that hold for every brand and every scenario (contrast, real content, touch targets). The rest are defaults: Gate 1 fits them to the scenario (a phone read while walking, a screen read from five metres, an app for unsteady hands) and lists each change, with the fact that forces it, under `## Session rules` in the session `DESIGN.md` for you to approve. Work surfaces such as dashboards, tools and sidebars get their own profile (`CR-OPERATE`): denser rows, small type steps, tracked group labels and figure columns instead of editorial spacing. A reference you supply outranks the style numbers, and every collision is recorded. Icons keep the category's familiar pictures (`UI-ICON-002`), and a `## Showcase` section in your taste file decides how finished captures are presented. Other exceptions need your words and are recorded in `docs/decisions.md`.
+- `TASTE.md` is your brand. The session `DESIGN.md` can override its tokens; craft floors override both.
 
 ## Output format
 

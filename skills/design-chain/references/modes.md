@@ -44,7 +44,10 @@ Committed or Drenched when the brief allows.
 `craft-rules.md`: rows of 28 to 40px, cards padded 12 to 20px inside a panel,
 interface type between 11 and 14px, tracked group labels and figure columns.
 Editorial spacing on a work surface does not read as calm; it reads as
-unfinished. A spacing number in the taste file follows the same split.
+unfinished. A spacing number in the taste file follows the same split. These
+are starting numbers, tuned on desktop tools worked with a pointer: when the
+scenario is something else (a phone in one hand, a wall display, an app for
+low vision), Gate 1 changes them under `## Session rules`.
 
 **What the world may supply.** On Persuade and Experience the chosen world can
 structure the page. On Operate it contributes typography, color, density and a single signature move; page structure, navigation and controls stay those of the platform, and dressing a work screen up as a terminal or a cockpit is a costume (`CR-MODE-001`). On Read the world owns the frame
