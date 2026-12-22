@@ -8,7 +8,8 @@ core are not repeated here.
 
 A mobile app or an Operate surface has its own surface file. Such a run
 opens this file only for "Image Strategy" below, when the core sends it
-there.
+there. The image plan, the icon plan and the rule on what SVG is for are in
+the core (Steps 8 and 9).
 
 ---
 
@@ -57,7 +58,7 @@ Rule 7 is in the core.
 
 ---
 
-## Image Strategy: methods and plan (core Step 8)
+## Image Strategy: methods (core Step 8)
 
 Claude cannot generate images. Use these methods in order:
 
@@ -149,11 +150,6 @@ without imagery (CTA, footer, stats).
 **NEVER use a gray placeholder rectangle.** If you can't get an image, design
 the section to work without one.
 
-### SVG is for icons and data viz ONLY
-
-Never use SVG for hero visuals, people, environments, product depictions,
-decorative illustrations, or anything that should be a photograph.
-
 ### Prototype durability — external-URL risk
 
 A self-contained HTML prototype that pulls its **identity images** (faces, avatars,
@@ -174,27 +170,6 @@ once in this session):
 This is about the artifact's robustness, not the product. In the shipped product these
 images are real user/CDN content, so the risk transforms into a storage/CDN concern, not
 a broken-link one.
-
-### Section Image Plan
-
-Before generating HTML, plan every visual slot:
-
-```
-📸 IMAGE PLAN
-
-| Section | Image Subject | Method | Query |
-|---------|---------------|--------|-------|
-| Hero | [specific scene] | image_search | [query] |
-| Features | SVG icons | — | — |
-| Social proof | none | — | — |
-| CTA | CSS gradient | — | — |
-```
-
-### Icon plan (add to Image Plan table)
-
-```
-| Feature card | checkmark, search, calendar | Iconify lucide set | color matches accent |
-```
 
 ---
 
@@ -223,17 +198,6 @@ Final CTA: mirror hero energy
 
 ---
 
-## QA: web line (core Step 17)
-
-Run this line with the core QA checklist.
-
-```
-- Layout (web): no annotations on the page, hero ≤5 elements, no unjustified grids,
-  section gaps ≥64px, no 50/50 splits
-```
-
----
-
 ## Anti-Patterns: web entries (core, end of file)
 
 These continue the core list under their original numbers.
@@ -241,8 +205,6 @@ These continue the core list under their original numbers.
 2. **50/50 split hero:** The most common AI layout default. Always generic.
 4. **Viewport stuffing:** Everything above the fold. Real products scroll.
 7. **Collage hero:** Full-bleed + overlay + cards + panels + badges. Pick ONE.
-9. **Generic stock photo:** "Happy people" when section discusses dental procedures.
-12. **Missing images:** If image_search fails, use `source.unsplash.com` — not a gray box, not a gradient pretending to be a photo.
 23. **Hero chrome slop:** Version labels (`V0.6`, `BETA`), section-number eyebrows (`00 / INDEX`), decoration text strips (`BRAND. MOTION. SPATIAL.`), fake locale/weather strips. The Step 11 Anti-Slop Pass exists to catch these.
 24. **Eyebrow labels:** Any uppercase-tracking label above a heading on a web page, unless the DESIGN.md explicitly allows them (then more than ceil(sections / 3)). The most-violated stylistic tell. Count them mechanically.
 25. **Layout-family repetition:** Same section layout twice in a row, or 3+ consecutive image+text splits. An 8-section page using <4 layout families reads as a template.

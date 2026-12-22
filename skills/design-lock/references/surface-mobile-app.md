@@ -3,13 +3,11 @@
 Read this with `skills/design-lock/SKILL.md` (the core) when Gate 1 declared
 `product_surface: mobile-app`. Read `skills/design-lock/mobile-app-patterns.md`
 too, before any app HTML: it holds the components, the CSS and the phone
-frame, and nothing from it is repeated here. Every section names the core
-step it belongs to, and step numbers are the core's. Rules stated in the
-core are not repeated here.
+frame. Every section names the core step it belongs to, and step numbers are
+the core's. Rules stated in the core are not repeated here.
 
-When the app's visitor mode is Operate, also read the Hi-Fi Fill lines under
-"Checklist variants" in `skills/design-lock/references/surface-operate.md`.
-The app layout lines in this file still apply.
+When the app's visitor mode is Operate, read
+`skills/design-lock/references/surface-operate.md` as well.
 
 ---
 

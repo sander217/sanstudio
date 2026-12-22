@@ -25,16 +25,15 @@ first match.
 
 | Gate 1 declared | Read with this file |
 |---|---|
-| `product_surface: mobile-app` | `skills/design-lock/references/surface-mobile-app.md` and `skills/design-lock/mobile-app-patterns.md` |
+| `product_surface: mobile-app` | `skills/design-lock/references/surface-mobile-app.md` and `skills/design-lock/mobile-app-patterns.md`; when `visitor_mode` is `operate`, `skills/design-lock/references/surface-operate.md` as well |
 | `visitor_mode: operate`, or `product_surface: desktop-app` or `dashboard` (a tool, an admin screen, a component such as a sidebar) | `skills/design-lock/references/surface-operate.md` |
 | anything else: a marketing site, landing page or product website in Persuade, Read or Experience | `skills/design-lock/references/surface-web.md` |
 
-Do not open the other two files. The exceptions are named in place: a
-section pointer in this file (the reference procedure in Step 3, the image
-methods in Step 8), and a mobile app whose visitor mode is Operate, which
-also reads the Hi-Fi Fill variants in the Operate file. On direct invocation
-with no CONTEXT-LOCK block, declare the surface in the Surface-Fit Check
-(Step 0) and pick the file from that.
+Do not open the other files. The only exceptions are the two section
+pointers named in place in this file: the reference procedure in Step 3 and
+the image methods in Step 8. On direct invocation with no CONTEXT-LOCK
+block, declare the surface in the Surface-Fit Check (Step 0) and pick the
+file from that.
 
 ---
 
@@ -46,6 +45,8 @@ The ten rules keep their numbers across files. Rules 2, 5 and 7 are here.
 The other seven are web rules and sit in the web surface file. A mobile app
 replaces rule 2 with the A rules in its surface file. An Operate surface
 reads the paragraph in its surface file for which rules apply.
+
+Rule 1 is in the web surface file.
 
 2. **No equal-weight grid unless items are genuinely equal.** Pricing plans = grid OK.
    "About + Features + Team" = NOT a grid. Use asymmetric or vertical stack.
@@ -59,6 +60,8 @@ Rule 6 is in the web surface file.
 
 7. **Asymmetry is confidence.** Every screen must have ONE clear visual winner —
    the element that is obviously most important.
+
+Rules 8, 9 and 10 are in the web surface file.
 
 ---
 
@@ -283,6 +286,7 @@ The procedure (load order, the announce block, trace comments and the
 fallback when the index is empty) is in `skills/design-lock/references/surface-mobile-app.md`
 under "Reference Lookup". A mobile app run already has that file open. A run
 on another surface opens that section only when this step is not skipped.
+The index the skip test reads is `skills/design-lock/references/INDEX.md`.
 
 ### When to skip
 
@@ -361,12 +365,33 @@ font stack, draw icons as inline SVG on a 24px grid with one stroke weight
 (copying path data from an open set such as Lucide is fine), and use no
 external image. Record this as the offline footprint in the handoff.
 
-When the surface does have image slots, the rest of this step is in
+When the surface does have image slots, the image methods are in
 `skills/design-lock/references/surface-web.md` under "Image Strategy": the
-three methods in order, logo walls, fake screenshots, prototype durability
-and the image plan with its icon row. A web run already has that file open.
-A mobile app adds the app sizes in `skills/design-lock/mobile-app-patterns.md`
-§9. An Operate surface with a photo slot opens that one section.
+three methods in order, logo walls, fake screenshots and prototype
+durability. A web run already has that file open. A mobile app or an Operate
+surface with an image slot opens that one section, and a mobile app also
+takes the app sizes in `skills/design-lock/mobile-app-patterns.md` §9. The
+two blocks below apply on every surface.
+
+### SVG is for icons and data viz ONLY
+
+Never use SVG for hero visuals, people, environments, product depictions,
+decorative illustrations, or anything that should be a photograph.
+
+### Section Image Plan
+
+Before generating HTML, plan every visual slot:
+
+```
+📸 IMAGE PLAN
+
+| Section | Image Subject | Method | Query |
+|---------|---------------|--------|-------|
+| Hero | [specific scene] | image_search | [query] |
+| Features | SVG icons | — | — |
+| Social proof | none | — | — |
+| CTA | CSS gradient | — | — |
+```
 
 ---
 
@@ -427,6 +452,12 @@ Embed any icon as an inline `<img>` using the Iconify API:
 - Color parameter: `?color=%23[hex without #]` — e.g. white = `%23ffffff`, gray-700 = `%23374151`
 - Size: always set explicit `width` and `height` attributes
 - The API returns a styled SVG — it renders in all browsers without any script
+
+### Icon plan (add to Image Plan table)
+
+```
+| Feature card | checkmark, search, calendar | Iconify lucide set | color matches accent |
+```
 
 ---
 
@@ -672,7 +703,9 @@ QA CHECKLIST:
 - Components: identical across screens
 - States: primary hi-fi'd, secondary in spec
 - Interactive: all elements functional
-- Layout and surface lines: the QA lines in your surface file (web, app or Operate)
+- Layout (web): no annotations on the page, hero ≤5 elements, no unjustified grids,
+  section gaps ≥64px, no 50/50 splits (Operate: `CR-OPERATE` spacing instead)
+- Mobile app: the app lines of this checklist are in the mobile surface file
 - Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or source.unsplash.com;
   SVG icons via Iconify API, or inline SVG on the offline path (Step 9), zero emoji in UI, alt text on all images
 - Visual contract: all values from Gate 1 contract used, no drift
@@ -862,16 +895,18 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 
 ## Anti-Patterns
 
-The list keeps its original numbers. The web entries (2, 4, 7, 9, 12, 23,
-24, 25, 27, 28) and the app entries (13 to 19) are in the surface files.
+The list keeps its original numbers. The web entries (2, 4, 7, 23, 24, 25,
+27, 28) and the app entries (13 to 19) are in the surface files.
 
 1. **Bento box:** Equal-weight grid with no hierarchy. The #1 failure mode.
 3. **Annotation contamination:** Design rationale visible in the mockup.
 5. **Gray placeholder:** Never. CSS-only is intentional; gray box is lazy.
 6. **Surface mismatch:** Marketing site rendered as app, or vice versa.
 8. **Visual contract drift:** Reference site was black/white/blue, output is purple.
+9. **Generic stock photo:** "Happy people" when section discusses dental procedures.
 10. **Lorem Ipsum in hi-fi:** Credibility destroyer.
 11. **Emoji icons:** 🦷📅✅ are not UI icons. Use Iconify API SVG, or inline SVG offline (Step 9).
+12. **Missing images:** If image_search fails, use `source.unsplash.com` — not a gray box, not a gradient pretending to be a photo.
 20. **Wireframe disguised as hi-fi:** `$0.00` balances, `"User Name"` placeholders, gray category chips, empty charts, no illustrations, no color blocks. The Hi-Fi Fill Checklist exists to catch this — treat every failure as a regenerate trigger, not a warning to ignore.
 21. **Inaccessible color pair:** Component `backgroundColor` × `textColor` with WCAG AA contrast under 4.5:1 (normal text). Even if it looks "design-y," it fails users with low vision. The DESIGN.md `contrast-ratio` lint catches this — never override.
 22. **Token invention without declaration:** Inline-styling with a hex/font that isn't in the DESIGN.md token map. If you need it, propose adding it as a token (e.g. `colors.warning`) and have the user confirm — don't silently expand the palette.
