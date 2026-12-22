@@ -1,7 +1,7 @@
 # Reference Index
 
 Gate 3 載入此檔以查詢參考素材。每加一張截圖、就在這裡新增條目。
-Gate 3 的 `Step 2.5: Reference Lookup` 會依 industry + style_tags + component 撈 2–3 張最相近的。
+Gate 3 的 `Step 3: Reference Lookup` 會依 industry + style_tags + component 撈 2-3 張最相近的。
 
 ---
 

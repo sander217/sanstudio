@@ -24,9 +24,12 @@ skills/
 │   ├── mobile-app-patterns.md
 │   ├── svg-patterns.md
 │   └── references/
-│       ├── craft-rules.md     # Binding, brand-independent rules with ids (UI-PILL-001, UI-STROKE-001, ...)
-│       ├── review.md          # Fresh-eyes review: captures, independent reviewer, heuristics, personas, P0-P3
-│       ├── INDEX.md           # Curated reference library lookup
+│       ├── surface-web.md         # Web and marketing pages: hero rules, image methods, logo walls, section rhythm
+│       ├── surface-mobile-app.md  # Mobile app: A rules, device table, reference lookup, app QA lines
+│       ├── surface-operate.md     # Operate work surfaces: which layout rules apply, checklist variants
+│       ├── craft-rules.md         # Binding, brand-independent rules with ids (UI-PILL-001, UI-STROKE-001, ...)
+│       ├── review.md              # Fresh-eyes review: captures, independent reviewer, heuristics, personas, P0-P3
+│       ├── INDEX.md               # Curated reference library lookup
 │       └── mobile-app-examples/
 └── production-lock/           # Gate 4: state matrix, component spec, handoff, readiness scorecard
 ```
@@ -54,12 +57,12 @@ After every gate the chain prints the handoff block and waits for `APPROVE`, `IT
 
 ### Skill loading rule
 
-Read only the current gate's SKILL.md when entering it. Gate 3 also reads `design-md-spec.md`, `craft-rules.md`, `INDEX.md` and the matched reference `.md` files, plus the session `DESIGN.md` and the user's `TASTE.md`. Do not pre-read downstream gates. The previous gate's output is already in the conversation.
+Read only the current gate's SKILL.md when entering it. Gate 3's `SKILL.md` is the core: read it plus the one surface file that matches what Gate 1 declared (`references/surface-web.md`, `surface-mobile-app.md` or `surface-operate.md`), never all three. Gate 3 also reads `design-md-spec.md`, `craft-rules.md`, `INDEX.md` and the matched reference `.md` files, plus the session `DESIGN.md` and the user's `TASTE.md`. Do not pre-read downstream gates. The previous gate's output is already in the conversation.
 
 ## Two overlays on every session
 
-- `skills/design-lock/references/craft-rules.md` binds for every brand. Rules have ids so QA and the decision record can cite them. An exception needs the user's words and a line in `docs/decisions.md`. On Operate surfaces (dashboards, tools, components) its `CR-OPERATE` profile replaces the editorial spacing, type and label numbers, and a reference the user supplies outranks its style lines, each collision listed under `## Contract overrides` in the session `DESIGN.md`.
-- `TASTE.md` in the working directory is the user's. In this repo it is Sander's. Buyers get `skills/design-chain/assets/TASTE.template.md` and copy it to their project. Session `DESIGN.md` overrides taste tokens; craft rules override both.
+- `skills/design-lock/references/craft-rules.md` binds for every brand. Rules have ids so QA and the decision record can cite them. An exception needs the user's words and a line in `docs/decisions.md`. On Operate surfaces (dashboards, tools, components) its `CR-OPERATE` profile replaces the editorial spacing, type and label numbers, and a reference the user supplies outranks its style lines, each collision listed under `## Contract overrides` in the session `DESIGN.md`. Icons and other symbols read by convention keep the category's familiar pictures (`UI-ICON-002`); Gate 2's rut and first-idea rules do not apply to them.
+- `TASTE.md` in the working directory is the user's. Its `## Showcase` section, when present, decides how Gate 3 presents a finished capture (Sander's asks for an abstract backdrop); the backdrop never enters the mockup. In this repo it is Sander's. Buyers get `skills/design-chain/assets/TASTE.template.md` and copy it to their project. Session `DESIGN.md` overrides taste tokens; craft rules override both.
 
 ## Output
 

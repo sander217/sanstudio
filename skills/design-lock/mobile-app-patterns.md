@@ -1,7 +1,7 @@
 # Mobile App Design Patterns
 
 Gate 3 reads this file when `product_surface = mobile-app`.
-Load condition: Step 0 detects app surface → read this file alongside SKILL.md.
+Load condition: Step 0 detects app surface → read this file alongside SKILL.md and `references/surface-mobile-app.md`.
 
 ---
 

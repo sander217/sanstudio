@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.3.0
+  version: 3.3.2
   suite: sanstudio
   gate: "3"
 ---
@@ -15,98 +15,53 @@ precision. Every visual choice traces back to a product decision.
 
 ---
 
+## Surface files: read one
+
+This file is the core. Every Gate 3 run reads it. Rules that belong to one
+surface live in three reference files, so a run reads the core plus the
+single surface file that matches the surface and visitor mode Gate 1
+declared in the CONTEXT-LOCK block. Check the rows in order and stop at the
+first match.
+
+| Gate 1 declared | Read with this file |
+|---|---|
+| `product_surface: mobile-app` | `skills/design-lock/references/surface-mobile-app.md` and `skills/design-lock/mobile-app-patterns.md`; when `visitor_mode` is `operate`, `skills/design-lock/references/surface-operate.md` as well |
+| `visitor_mode: operate`, or `product_surface: desktop-app` or `dashboard` (a tool, an admin screen, a component such as a sidebar) | `skills/design-lock/references/surface-operate.md` |
+| anything else: a marketing site, landing page or product website in Persuade, Read or Experience | `skills/design-lock/references/surface-web.md` |
+
+Do not open the other files. The only exceptions are the two section
+pointers named in place in this file: the reference procedure in Step 3 and
+the image methods in Step 8. On direct invocation with no CONTEXT-LOCK
+block, declare the surface in the Surface-Fit Check (Step 0) and pick the
+file from that.
+
+---
+
 ## ⛔ HARD LAYOUT CONSTRAINTS — READ BEFORE ANY HTML
 
 These rules override all other layout decisions. Violating any = regenerate.
 
-1. **Hero ≤ 5 elements above fold.** 1 bg, 1 headline, 1 subheadline (optional),
-   1 primary CTA, 1 secondary CTA (optional). Everything else scrolls.
+The ten rules keep their numbers across files. Rules 2, 5 and 7 are here.
+The other seven are web rules and sit in the web surface file. A mobile app
+replaces rule 2 with the A rules in its surface file. An Operate surface
+reads the paragraph in its surface file for which rules apply.
+
+Rule 1 is in the web surface file.
 
 2. **No equal-weight grid unless items are genuinely equal.** Pricing plans = grid OK.
    "About + Features + Team" = NOT a grid. Use asymmetric or vertical stack.
 
-3. **Section gaps ≥ 64px on scrollable pages.** 80-120px for landing pages.
-   Alternate dense and spacious sections. Never stack two dense sections back-to-back.
-
-4. **No 50/50 hero splits.** Use 60/40 or 55/45 or full-bleed. 50/50 = generic.
+Rules 3 and 4 are in the web surface file.
 
 5. **Annotations collapsed by default.** On first load, mockup looks like a shipped
    product. No design commentary, no technique labels, no spacing callouts visible.
 
-6. **One hero treatment.** Pick ONE: image-dominant, text-dominant, or asymmetric split.
-   Do NOT combine full-bleed + overlay + floating cards + info panels.
+Rule 6 is in the web surface file.
 
 7. **Asymmetry is confidence.** Every screen must have ONE clear visual winner —
    the element that is obviously most important.
 
-8. **No eyebrow (web).** The uppercase-tracking label above a headline ("WHY US",
-   "HOW IT WORKS", "01 · Capabilities") is banned by craft rule `CR-TYPE-005`. The
-   heading carries its own weight. Only when the DESIGN.md explicitly allows labels
-   may they appear, and then at most 1 per 3 sections, counted mechanically
-   (`text-transform: uppercase` + letter-spacing above an `h2`).
-
-9. **Layout-repetition ban (web).** Across a scrollable page, each layout family
-   (full-bleed image, image+text split, centered stack, bento grid, card row,
-   horizontal scroll) appears at most ONCE. An 8-section page must use ≥4 different
-   families. Same layout twice in a row = generic. (`CR-LAYOUT-005`)
-
-10. **Zigzag cap (web).** Max 2 consecutive image+text split sections. The 3rd
-    in a row is a fail — break the rhythm with a full-bleed band, centered stack,
-    or data section. (`CR-LAYOUT-005`)
-
-### ⛔ OPERATE LAYOUT CONSTRAINTS (dashboards, tools, admin, and components such as a sidebar)
-
-Rules 1, 3, 4, 6, 9 and 10 above are for pages people scroll and read; they
-do not apply to a work surface. Rules 2, 5 and 7 still apply. Rule 8 bans the
-eyebrow above a heading; a tracked group label over rows is allowed
-(`CR-OPERATE-004`). Density, type steps and figures follow the `CR-OPERATE`
-lines in `craft-rules.md`. When the job is a single component, render the
-component in place at its real size and keep the rest of the screen a quiet
-placeholder.
-
-### ⛔ APP-SPECIFIC LAYOUT CONSTRAINTS (when surface = mobile-app)
-
-These REPLACE rules 1-4 and 6 above. Rules 5 and 7 still apply.
-
-A1. **Screen = one purpose.** Each screen does ONE thing. No scrollable
-    multi-section landing pages inside an app.
-
-A2. **Navigation bar + content + tab bar.** This is the anatomy.
-    Nav bar: 44pt (iOS) / 64dp (Android). Tab bar: 49pt+34pt safe area (iOS) /
-    80dp (Android). Content fills the middle.
-
-A3. **Safe areas are sacred.** Status bar: 59pt (iPhone Dynamic Island) /
-    47pt (notch) / 24dp (Android). Home indicator: 34pt (iOS) /
-    48dp (Android gesture nav). NEVER place interactive elements in these zones.
-
-A4. **Thumb zone drives action placement.** Primary actions in bottom 1/3
-    of screen. Secondary in middle. Destructive/rare actions in top or behind menu.
-
-A5. **Touch targets ≥ 44x44pt (iOS) / 48x48dp (Android).** No exceptions.
-    Spacing between targets ≥ 8pt.
-
-A6. **No website patterns in apps:**
-    - No hero sections or section-gap rhythm (80-120px gaps = web)
-    - No full-bleed marketing bands or editorial banding
-    - No 50/50 or 60/40 splits (use full-width stacked)
-    - No sticky sidebar, no breadcrumbs
-
-A7. **Phone frame is mandatory.** Every app mockup wraps in a CSS phone frame
-    with status bar, dynamic island/notch, and home indicator.
-    See `mobile-app-patterns.md` Section 6.
-
-**Self-check after generating HTML (WEB):**
-- Screenshot the mockup. Does it look like a shipped product or a design poster?
-- Is there one clear hero element or a busy collage?
-- Can you remove any above-fold element without loss? If yes, remove it.
-- Are all grids justified? (Equal importance = grid. Otherwise = stack or asymmetric.)
-
-**Self-check after generating HTML (APP):**
-- Does it look like a real installed app, not a website in a phone frame?
-- Is there ONE clear action per screen?
-- Are primary actions in the bottom third (thumb zone)?
-- Can you identify the platform (iOS/Android) from the nav style alone?
-- Is the tab bar ≤ 5 items?
+Rules 8, 9 and 10 are in the web surface file.
 
 ---
 
@@ -241,19 +196,7 @@ Independently of the sources above, load two more files:
 Declare what you're designing. Then enforce:
 
 - **Marketing site:** no phone shells, no bottom nav, no app composition
-- **Mobile app (iOS):**
-  - Must use: navigation bar (44pt), tab bar (49pt), safe area insets
-  - Must NOT use: web hero, editorial banding, sidebar, floating cards
-  - Typography: -apple-system / SF Pro, 17pt body, 34pt large title
-  - Navigation: push/pop stack within tabs, modal for creation flows
-  - Read `skills/design-lock/mobile-app-patterns.md` for components and CSS
-- **Mobile app (Android):**
-  - Must use: top app bar (64dp), bottom navigation (80dp), edge-to-edge
-  - Must NOT use: iOS chevron back, centered nav titles
-  - Typography: Roboto / system-ui, 16sp body, 28sp headline
-  - Navigation: bottom nav (3-5), drawer for 6+, FAB for primary create action
-  - Read `skills/design-lock/mobile-app-patterns.md` for components and CSS
-- **Mobile app (cross-platform / unspecified):** default to iOS visual language
+- **Mobile app:** the iOS, Android and cross-platform lines are in the mobile surface file
 - **Desktop app / dashboard:** no phone shells, no tab bars
 - "Mobile-first website" ≠ app composition
 
@@ -297,8 +240,9 @@ The rules below apply only when YOU are choosing because the contract is silent.
 These apply only to values the DESIGN.md / visual contract does NOT specify. Contract
 hexes are exact and binding — never "improve" them with these defaults.
 
-- **No pure `#000000`, no pure `#ffffff`.** Pure values kill depth. Use off-black
-  (`#0a0a0b`–`#111`) and off-white (`#fafafa`–`#f7f7f5`). (`CR-COLOR-003`)
+- **No pure `#000000` anywhere, no pure `#ffffff` as text.** Use off-black
+  (`#0a0a0b` to `#111`). Pure white is allowed as a light surface; the rest of the
+  neutral ladder is tinted. (`CR-COLOR-003`)
 - **Max 1 accent color, used page-wide.** Once chosen, the accent appears the same
   everywhere — a warm-grey page does not grow a blue CTA in section 7. Saturation < 80%.
 - **No AI-purple default.** Skip the reflexive purple/blue-glow button gradient. Pair a
@@ -310,7 +254,10 @@ hexes are exact and binding — never "improve" them with these defaults.
 
 ### Technique Database (if available)
 Read `skills/design-lock/design-techniques-db.md`. Match 1-2 screen-level techniques.
-Emit `🎯 TECHNIQUE MATCH` block. These are binding layout constraints.
+Emit `🎯 TECHNIQUE MATCH` block. A matched technique is a recipe for execution.
+The direction contract decides the layout, and the craft rules, the session
+`DESIGN.md` and the taste file outrank every recipe line. A technique whose
+layout is the category default Gate 2 refused is skipped, and the skip is noted.
 
 Also pull from its **Component Recipes** (R1-R11) — cross-cutting, exact-value craft
 (off-black body, muted-pastel tag pairs, quiet card, Double-Bezel, button-in-button,
@@ -329,75 +276,17 @@ Apply the ones the screen needs; the contract still wins on any specified value.
 
 ---
 
-## Step 2.5: Reference Lookup (MANDATORY for mobile-app, recommended for mobile-web)
+## Step 3: Reference Lookup (MANDATORY for mobile-app, recommended for mobile-web)
 
 Before any hi-fi HTML, anchor to concrete reference designs from the curated
 library. **This is the single most important step for turning Gate 3 output
 from wireframe-ish to real hi-fi.**
 
-### Load order
-
-1. Read `skills/design-lock/references/craft-rules.md` (**BINDING**, every rule id) and
-   the user's `TASTE.md` (defaults plus their Do's and Don'ts). Treat each rule as a
-   hard constraint on par with the visual contract.
-2. Read `skills/design-lock/references/INDEX.md` — find the 2–3 most relevant entries
-   by matching (in priority order):
-   - `industry` (from CONTEXT-LOCK)
-   - `style_tags` (compatible with visual_contract + taste)
-   - `components` (from direction + screens planned)
-3. For each matched entry, open its `.md` file (under `mobile-app-examples/<industry>/`):
-   - The **"為什麼這是 hi-fi"** section = what to replicate visually
-   - The **"我的處方"** section = binding decision rules for this generation
-   - The **"可直接複用的 component"** = structural inventory to mirror
-   - The screenshot itself (`.png`) may be viewable via Read tool if needed
-
-### Announce (mandatory before generating HTML)
-
-```
-📚 REFERENCE MATCH
-Matched [N] references for this generation:
-1. [001-cashapp-home]: industry match, dark-neon style match
-2. [005-monarch-transactions]: component match (transaction-row, category-pill)
-3. [011-copilot-categories]: layout pattern match
-
-Craft rules loaded: [N] from craft-rules.md
-Taste rules loaded: [N] from TASTE.md | template defaults
-Top 3 prescriptive rules from matched references:
-- [quoted rule 1]
-- [quoted rule 2]
-- [quoted rule 3]
-```
-
-### Embed trace comments in HTML
-
-During generation, embed reference attribution so iteration can verify compliance:
-
-```html
-<!-- REF: 001-cashapp-home — balance card anatomy -->
-<section class="balance-card">...</section>
-
-<!-- REF: 005-monarch-transactions — transaction row -->
-<article class="transaction-row">...</article>
-
-<!-- MANIFESTO: rule 3 (data viz mandatory) — sparkline added here -->
-<svg class="sparkline">...</svg>
-```
-
-These comments are for self-audit and review, not for production. Keep them.
-
-### Fallback when INDEX is empty
-
-If `INDEX.md` has no populated entries for the target industry/style, state explicitly:
-
-```
-⚠️ No curated references matched for [industry] + [style].
-   Falling back to convention-based hi-fi.
-   Risk: output may tend toward generic "mobile app" default.
-   Recommendation: add 3–5 references for this industry before next iteration.
-```
-
-Then proceed with the conventional `image_search` + pattern-file approach —
-but be extra strict on the Hi-Fi Fill Checklist (Step 8) to compensate.
+The procedure (load order, the announce block, trace comments and the
+fallback when the index is empty) is in `skills/design-lock/references/surface-mobile-app.md`
+under "Reference Lookup". A mobile app run already has that file open. A run
+on another surface opens that section only when this step is not skipped.
+The index the skip test reads is `skills/design-lock/references/INDEX.md`.
 
 ### When to skip
 
@@ -406,7 +295,7 @@ but be extra strict on the Hi-Fi Fill Checklist (Step 8) to compensate.
 
 ---
 
-## Step 3: Baseline Acknowledgment (ITERATE / CRITIQUE only)
+## Step 4: Baseline Acknowledgment (ITERATE / CRITIQUE only)
 
 ```
 📌 BASELINE
@@ -437,33 +326,23 @@ and wait for confirmation. Don't fold it into a "while I was here" change.
 
 ---
 
-## Step 4: Wireframe Contract (from Gate 2)
+## Step 5: Wireframe Contract (from Gate 2)
 
 If Gate 2 generated wireframe: list LOCKED vs FLEXIBLE decisions.
 Override protocol: stop → flag → get user confirmation.
 
 ---
 
-## Step 5: Viewport Declaration (MANDATORY)
+## Step 6: Viewport Declaration (MANDATORY)
 
 ### Web
 Declare: mobile (375px) / desktop (1440px) / both. State reasoning.
 
-### Mobile App
-| Device | Size | Use as default |
-|---|---|---|
-| iPhone SE | 375 x 667pt | Legacy/compact |
-| iPhone 15 | 393 x 852pt | ✅ iOS default |
-| iPhone 15 Pro Max | 430 x 932pt | Large variant |
-| Android compact | 360 x 800dp | ✅ Android default |
-| Android medium | 412 x 915dp | Common midrange |
-
-Default: iPhone 15 (393pt) unless user specifies platform or device.
-Always state safe area values in the declaration.
+Mobile app: the device table and the default device are in the mobile surface file.
 
 ---
 
-## Step 6: State Matrix
+## Step 7: State Matrix
 
 ```
 📊 STATES: [Screen Name]
@@ -473,7 +352,7 @@ SECONDARY (document in spec): [list]
 
 ---
 
-## Step 7: Image Strategy (MANDATORY — replaces old Step 0.5)
+## Step 8: Image Strategy (MANDATORY where the surface has image slots)
 
 Images are mandatory where the surface has image slots (a hero, a product
 shot, people, places). An Operate surface often has none: its visuals are its
@@ -486,121 +365,18 @@ font stack, draw icons as inline SVG on a 24px grid with one stroke weight
 (copying path data from an open set such as Lucide is fine), and use no
 external image. Record this as the offline footprint in the handoff.
 
-Claude cannot generate images. Use these methods in order:
-
-### Method 1: image_search tool (PREFERRED)
-
-If `image_search` tool is available in the current runtime, use it to find
-contextual photos for each visual slot. This tool returns image URLs that
-render directly in `<img>` tags.
-
-For each section that needs an image, construct a specific query:
-
-| Section type | Query pattern | Example |
-|---|---|---|
-| Hero | "[industry] [scene] professional photography" | "dental clinic modern interior professional" |
-| Problem | "[pain point] [context] photo" | "person frustrated waiting room crowded" |
-| Solution | "[product/service] in action" | "dentist patient smiling consultation" |
-| Feature | skip image, use SVG icon (16-24px) | — |
-| Testimonial | "professional headshot business portrait" | — |
-| Social proof | no image — text stats or simple SVG logos | — |
-| CTA | no image — gradient bg + bold text | — |
-
-**Embed as:**
-```html
-<img src="[returned URL]" alt="[descriptive text matching section content]"
-     loading="lazy" style="width:100%; height:[N]px; object-fit:cover;
-     border-radius: var(--radius);" />
-```
-
-### Method 2: Unsplash direct URL (FALLBACK)
-
-If image_search is unavailable, use Unsplash source URLs directly — **no fetch needed**,
-these embed immediately in `<img src="">`:
-
-```
-https://source.unsplash.com/[WIDTH]x[HEIGHT]/?[keyword1],[keyword2]
-```
-
-Examples:
-```html
-<!-- Hero: dental clinic -->
-<img src="https://source.unsplash.com/1400x800/?dental,clinic,modern"
-     style="width:100%;height:480px;object-fit:cover;" alt="..." />
-
-<!-- Person / headshot -->
-<img src="https://source.unsplash.com/400x400/?professional,portrait,business"
-     style="width:80px;height:80px;border-radius:50%;object-fit:cover;" alt="..." />
-```
-
-Keep keywords specific — `dental,clinic,modern` beats `medical`. Use 2-3 keywords max.
-
-**If `source.unsplash.com` returns broken/blank images** (it throttles), fall back to
-seeded Picsum — deterministic, never 404s, the seed describes the slot:
-
-```html
-<img src="https://picsum.photos/seed/dental-clinic-interior/1400/800"
-     style="width:100%;height:480px;object-fit:cover;" alt="..." />
-```
-
-### Social-proof logos — real SVG marks, never plain text
-
-A logo wall built from styled text wordmarks reads as fake. Source real marks:
-
-```html
-<!-- Known brand: Simple Icons CDN, any color via /slug/hex -->
-<img src="https://cdn.simpleicons.org/stripe/635BFF" width="96" alt="Stripe" />
-```
-
-- For an invented brand, generate a simple inline `<svg>` monogram (one letter in a
-  circle, two-letter ligature) matching the page style — not a text label.
-- **Logo wall = logos only.** No category labels under each logo (`Stripe` + "payments").
-- Logos are claims: only brands the brief supplied (`CR-CONTENT-005`).
-
-### NEVER fake a product screenshot with `<div>`s
-
-A "product preview" hand-built from styled `<div>` rectangles (fake dashboards, fake
-task lists, fake terminals) is a top AI tell (`CR-CONTENT-006`). Use a real `image_search`
-screenshot, a real working mini-component inside the page, or skip the preview and use
-photography.
-
-### Method 3: CSS-only (LAST RESORT)
-
-Only use when Methods 1 and 2 both fail or when the section genuinely works
-without imagery (CTA, footer, stats).
-
-- Hero: atmospheric gradient + bold typography
-- Features: SVG icons (16-24px) + text
-- Stats: count-up animation, no photos needed
-
-**NEVER use a gray placeholder rectangle.** If you can't get an image, design
-the section to work without one.
+When the surface does have image slots, the image methods are in
+`skills/design-lock/references/surface-web.md` under "Image Strategy": the
+three methods in order, logo walls, fake screenshots and prototype
+durability. A web run already has that file open. A mobile app or an Operate
+surface with an image slot opens that one section, and a mobile app also
+takes the app sizes in `skills/design-lock/mobile-app-patterns.md` §9. The
+two blocks below apply on every surface.
 
 ### SVG is for icons and data viz ONLY
 
 Never use SVG for hero visuals, people, environments, product depictions,
 decorative illustrations, or anything that should be a photograph.
-
-### Prototype durability — external-URL risk
-
-A self-contained HTML prototype that pulls its **identity images** (faces, avatars,
-the hero) from a live third-party URL (`i.pravatar.cc`, `source.unsplash.com`,
-`picsum.photos`) silently breaks offline, on a blocked network, or when the service
-throttles — and the empty slots then expose whatever sits on top of them. For any
-prototype meant to be **double-clicked, demoed, or archived** (not just screenshotted
-once in this session):
-
-- Download the few **identity / hero** images into the session `assets/` folder and
-  reference them locally, OR inline them as data URIs. These must survive offline.
-- Iconify icons and purely decorative photos may stay as external URLs (stable, cached,
-  low-stakes), but say so. On the offline path icons are inline SVG (Step 7B).
-- **State the offline footprint explicitly** in the handoff: "N images are external
-  URLs; open with network or run the bundling step." Don't let the user discover it as
-  a broken face mid-demo.
-
-This is about the artifact's robustness, not the product. In the shipped product these
-images are real user/CDN content, so the risk transforms into a storage/CDN concern, not
-a broken-link one.
 
 ### Section Image Plan
 
@@ -619,10 +395,19 @@ Before generating HTML, plan every visual slot:
 
 ---
 
-## Step 7B: Icon Strategy (MANDATORY)
+## Step 9: Icon Strategy (MANDATORY)
 
 **NEVER use emoji as icons.** Emoji are not icons. Using 🦷 or 📅 in a UI mockup is
 a credibility destroyer. Always use SVG icons.
+
+Icons are read by convention (`UI-ICON-002`): use the picture the category
+already uses for each concept, and keep the label beside any icon whose
+concept has no established picture.
+
+**When the deliverable is an icon set:** list the concepts first and write
+the conventional picture beside each one before drawing. Show every icon at
+its smallest shipped size and at one larger size, with its name. Build a
+labels-off state (`#labels=off`) for the review's recognition test.
 
 ### Offline or self-contained: inline SVG
 
@@ -630,7 +415,7 @@ When the brief asks for one self-contained file, or the runtime has no network,
 skip the Iconify API below. Draw each icon as inline `<svg>` on a 24px grid with
 one stroke weight and `stroke="currentColor"`, so the icon takes the text color
 of its row. Copying path data from an open set such as Lucide is fine. Every
-"Iconify" line in this file reads as "inline SVG" on this path.
+"Iconify" line in this file and the surface files reads as "inline SVG" on this path.
 
 ### Source: Iconify API (online, no install, no CDN script needed)
 
@@ -676,17 +461,17 @@ Embed any icon as an inline `<img>` using the Iconify API:
 
 ---
 
-## Step 8: Hi-Fi Mockup Generation
+## Step 10: Hi-Fi Mockup Generation
 
 ### Pre-generation checklist (STOP)
 
 Before writing HTML, verify:
 - [ ] Visual contract values loaded? (hex colors, fonts, layout)
-- [ ] Hard layout constraints memorized? (re-read top of this file)
+- [ ] Hard layout constraints memorized? (re-read the top of this file and your surface file)
 - [ ] Image plan complete?
 - [ ] Surface type declared?
 - [ ] Viewport declared?
-- [ ] **Reference lookup done?** (Step 2.5 — references matched + craft rules + taste loaded)
+- [ ] **Reference lookup done?** (Step 3 — references matched + craft rules + taste loaded)
 
 ### Content Strategy
 
@@ -713,12 +498,11 @@ Real content, not Lorem Ipsum. Domain-appropriate placeholders. Flag [draft].
 - One dominant CTA, one secondary max
 - If section feels empty → fix with imagery/spacing, not more copy
 
-### Website Hero and Branding
+### Surface parts of this step
 
-For marketing sites:
-- Page-level hero, split-layout, or full-bleed — NOT a giant card
-- Add provisional logo/wordmark in header
-- If image-led: let image own real visual area, not a thumbnail
+Web: "Website Hero and Branding" and "Section Rhythm" are in the web surface
+file. Mobile app: its technical requirements, the app layout table and the
+screen flow rhythm are in the mobile surface file.
 
 ### Chinese Typography
 
@@ -733,30 +517,9 @@ split into intentional lines, add breathing room around the block.
 - Visual contract colors and fonts (exact values from Gate 1)
 - Interactive elements must work: tabs switch, toggles toggle, sliders slide
 - Images via image_search URLs or CSS fallback (no gray rectangles)
-- Annotations layer collapsed by default, toggled via floating button
+- No annotations layer in the mockup: notes, tokens and the contract live in
+  `docs/`, not on the page (`CR-FINISH-003`)
 - Dark mode toggle if applicable
-```
-
-### HTML Technical Requirements (Mobile App)
-
-```
-- Single self-contained HTML
-- Wrap in CSS phone frame (see mobile-app-patterns.md §6)
-- Status bar with time (9:41) + signal/wifi/battery icons
-- Dynamic Island or notch cutout (iOS) via CSS
-- Safe area insets via env(safe-area-inset-*) or hardcoded pt values
-- Tab bar with Iconify icons (lucide for iOS, mdi for Android)
-- Navigation bar with back button, title, optional right action
-- Content area with overscroll-behavior: contain
-- Touch states: :active with opacity/scale — NO :hover, NO cursor:pointer
-- System font stack: -apple-system, BlinkMacSystemFont, Roboto, sans-serif
-- Images via Unsplash or image_search (no gray placeholders)
-- Dark mode: #1C1C1E (iOS) or #121212 (Android), never pure #000
-- Reference trace comments embedded (<!-- REF: ... --> — see Step 2.5)
-- DESIGN.md token comments embedded — when using a tokenized value, annotate:
-  e.g. `<button style="background:#3DD68C">` becomes
-       `<button style="background:#3DD68C"><!-- {components.button-primary.backgroundColor} --></button>`
-  This lets review verify which tokens were actually used.
 ```
 
 ### Motion principles (if the mockup animates)
@@ -784,52 +547,15 @@ no framework. Principles, not libraries (`CR-MOTION-001` to `003`):
 | Primary + sidebar | Main + aside (65-75% / 25-35%) | 50/50 |
 | Single focus (form, article) | Single column, centered | Multi-column |
 
-**App Layout Decision Table** (when surface = mobile-app):
-
-| Content type | Use this | NOT this |
-|---|---|---|
-| List of items | Full-width rows (44pt+ each) | Card grid |
-| Item detail | Scrollable single column, sticky bottom CTA | Split pane |
-| Settings | Grouped table view (iOS) / preference list (Android) | Free-form cards |
-| Creation flow | Modal + step progression | Inline form on existing screen |
-| Media gallery | Grid (2-3 columns), tap-to-expand | Carousel only |
-| Chat/messages | Reverse scroll, input pinned to bottom | Top-aligned input |
-
-### Section Rhythm — Web (scrollable pages, 3+ sections)
-
-```
-Hero: max impact, minimal text, 1 CTA
-  ↓ 80-120px
-Value prop / social proof: moderate density
-  ↓ 64-80px
-Features / details: higher density, grid OK
-  ↓ 64-80px
-Trust / FAQ: reduce density
-  ↓ 80-120px
-Final CTA: mirror hero energy
-```
-
-### Screen Flow Rhythm — Mobile App (multi-screen)
-
-App screens are NOT sections on a long page. Each screen is discrete:
-
-```
-Tab 1 (Home):    feed/list → item detail → action → confirmation
-Tab 2 (Search):  search bar + results → filter sheet → detail
-Tab 3 (Create):  modal → step 1 → step 2 → done (dismiss modal)
-Tab 4 (Activity): notification list → item detail
-Tab 5 (Profile): settings list → sub-settings → account management
-```
-
-Design screens in the order a user encounters them (core loop first).
-
 ### DS Compliance Check (after each mockup)
 
 ```
 ✅ DS CHECK: Colors ✓|✗ · Typography ✓|✗ · Spacing ✓|✗ · Radius ✓|✗
 ```
 
-### Step 8.5: Anti-Slop Pass (MANDATORY, run BEFORE showing the user)
+---
+
+## Step 11: Anti-Slop Pass (MANDATORY, run BEFORE showing the user)
 
 The micro-signals that make a screen read as machine-made. Hi-Fi Fill catches
 empty wireframes; this catches filled-but-fake output. Any hit: strip it and
@@ -864,6 +590,12 @@ can name it.
 □ Cramped page: gutters under 16px on phone, sections under 120px apart on web  CR-SPACE-001
 □ Operate surface spaced like a poster: rows over 40px on desktop, cards padded
   32px or more inside a panel, display-size labels, one size for everything    CR-OPERATE-001 / 003
+□ Row meter or sparkline nobody can read without a legend, or under 40px wide   CR-OPERATE-006
+□ Row paints hover but only a link inside it responds to the click             CR-OPERATE-002
+□ Group label dressed as an eyebrow, or nav items set in uppercase              CR-OPERATE-004
+□ Figures in rows not tabular, louder than their label, or on a ragged edge     CR-OPERATE-005
+□ Invented icon metaphor where the category already has a picture; an icon
+  for a concept with no convention shown without its label                    UI-ICON-002
 □ Affordance the brief never asked for, imported from the reference platform
   ("TikTok-style" feed shipping follow / duet / stitch)                         CR-FINISH-003
 □ Browser defaults left on selection, caret, focus ring, scrollbar              CR-FINISH-001
@@ -878,7 +610,9 @@ State the result:
 ANTI-SLOP: clean | [N] tells found -> [rule ids] -> stripped + regenerated
 ```
 
-### Hi-Fi Fill Checklist (MANDATORY — run BEFORE showing user, especially mobile-app)
+---
+
+## Step 12: Hi-Fi Fill Checklist (MANDATORY — run BEFORE showing user, especially mobile-app)
 
 **This is the difference between wireframe and hi-fi.** Any ❌ = regenerate that section.
 Do NOT ship wireframe-level output under a hi-fi label.
@@ -888,17 +622,14 @@ Do NOT ship wireframe-level output under a hi-fi label.
 □ All names are real content — not "User", not "Transaction Name", not "Lorem"
 □ At least 1 data viz present — chart / sparkline / progress / ring / bar
 □ At least 1 illustration, color block, or gradient section — not all white/gray
-  (Persuade, Read, Experience, app. On Operate: one data module built from the
-  product's own data instead; a restrained posture is not a failure)
+  (Persuade, Read, Experience, app. Operate: variant in its surface file)
 □ Category / tag elements have color coding — not gray chips
-  (only where tags exist and the taste allows chips; on Operate a status is a
-  figure, a word or one count badge)
-□ Typography has ≥3 hierarchy levels — e.g. 48 / 24 / 16 / 12 (Operate: 20 / 14 / 12 / 11)
+  (only where tags exist and the taste allows chips. Operate: variant in its surface file)
+□ Typography has ≥3 hierarchy levels — e.g. 48 / 24 / 16 / 12 (Operate: variant in its surface file)
 □ Brand accent color appears ≥3 places — CTA + header + icon + active state
-  (Persuade and app. On Operate the accent is spent on signal only, CR-COLOR-004;
-  count it as passed when every use has a signal role)
+  (Persuade and app. Operate: variant in its surface file)
 □ Zero gray placeholder rectangles — use real image or redesign section
-□ Avatars where users/entities appear — colored-bg initial OR real photo
+□ Avatars where users/entities appear: colored-bg initial OR real photo (Operate: variant in its surface file)
 □ Empty-state (if applicable) uses illustration, not blank canvas
 □ Every reference comment (<!-- REF: ... -->) has a matching implemented section
 □ Every craft rule id has been checked against the output (UI-PILL-001: no dots in chips; UI-STROKE-001: no bordered cards or chips)
@@ -917,7 +648,7 @@ State the result explicitly:
 
 ---
 
-## Step 9: Before/After Diff (ITERATE / CRITIQUE)
+## Step 13: Before/After Diff (ITERATE / CRITIQUE)
 
 ```
 📝 CHANGES
@@ -930,7 +661,7 @@ Flag adjacent screens that might have same issues.
 
 ---
 
-## Step 10: Direction Failure → Retreat
+## Step 14: Direction Failure → Retreat
 
 - Visual wrong → redo Step 2 in Gate 3
 - Structural wrong → retreat to Gate 2
@@ -938,18 +669,18 @@ Flag adjacent screens that might have same issues.
 
 ---
 
-## Step 11: Interaction Spec
+## Step 15: Interaction Spec
 
 Skip if single static screen. Otherwise: markdown doc, build per-screen,
 complete with transitions after all screens done.
 
 ---
 
-## Step 12: Iteration
+## Step 16: Iteration
 
 - Refine verb (`ITERATE polish|bolder|quieter|distill|harden|clarify|typeset|layout|colorize|motion|adapt|onboard [target]`)
   → follow its recipe in `skills/design-chain/references/refine.md`: scope is
-  sovereign, no new primitives without asking, finish with Step 9's diff, the
+  sovereign, no new primitives without asking, finish with Step 13's diff, the
   Anti-Slop Pass and the review on the changed area
 - Text feedback → apply directly
 - Directional ("too dense") → interpret, propose, confirm
@@ -960,7 +691,7 @@ Track versions. Maintain DS compliance. Propagate cascading changes.
 
 ---
 
-## Step 13: QA Checklist
+## Step 17: QA Checklist
 
 Run before export:
 
@@ -972,29 +703,23 @@ QA CHECKLIST:
 - Components: identical across screens
 - States: primary hi-fi'd, secondary in spec
 - Interactive: all elements functional
-- Layout (web): annotations hidden, hero ≤5 elements, no unjustified grids,
-  section gaps ≥64px, no 50/50 splits
-- Layout (app): phone frame present, safe areas clear, tab bar ≤5 items,
-  one purpose per screen, no web hero/section patterns
-- Touch targets (app): all ≥ 44x44pt, spacing ≥ 8pt between targets
-- Navigation (app): back button on non-root, tab bar highlights correct tab,
-  swipe-back doesn't conflict with horizontal scroll
-- Platform fidelity (app): iOS looks iOS, Android looks Android, no mixing
-- Interaction (app): :active press states only, no :hover, no cursor:pointer
+- Layout (web): no annotations on the page, hero ≤5 elements, no unjustified grids,
+  section gaps ≥64px, no 50/50 splits (Operate: `CR-OPERATE` spacing instead)
+- Mobile app: the app lines of this checklist are in the mobile surface file
 - Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or source.unsplash.com;
-  SVG icons via Iconify API, or inline SVG on the offline path (Step 7B), zero emoji in UI, alt text on all images
+  SVG icons via Iconify API, or inline SVG on the offline path (Step 9), zero emoji in UI, alt text on all images
 - Visual contract: all values from Gate 1 contract used, no drift
 - Contract agreement: the direction contract and the DESIGN.md prose name the same
   key figure, structure and posture; fix a drift in DESIGN.md before building
-- Reference fidelity (Step 13.4, when a reference was extracted): every pair compared,
+- Reference fidelity (Step 18, when a reference was extracted): every pair compared,
   remaining differences listed
-- Hi-Fi Fill: Step 8 Fill Checklist passed with 0 failures
+- Hi-Fi Fill: Step 12 Fill Checklist passed with 0 failures
 - Contract QA (when `.sanstudio/qa-policy.yml` exists): every gate with `severity: blocking`
   and `design` in `phases` is listed here by id with its `criteria` as check lines; a
   `rule:` field maps it to the craft rule id. Any failing blocking gate = fix, regenerate
-- Anti-slop (Step 8.5): em-dash count = 0, zero eyebrows [web], no version/decoration-strip
+- Anti-slop (Step 11): em-dash count = 0, zero eyebrows [web], no version/decoration-strip
   tells, no div-fake screenshots, no fake-perfect numbers, every face has a reason in DESIGN.md
-- References: Step 2.5 matches announced, trace comments embedded, craft rules and taste honored
+- References: Step 3 matches announced, trace comments embedded, craft rules and taste honored
 - Mode duty: the first viewport does what `modes.md` asks of this visitor mode; on Operate
   every control is a standard one (`CR-MODE-001`)
 - DESIGN.md lint (run if session DESIGN.md exists — see design-md-spec.md):
@@ -1014,7 +739,7 @@ QA CHECKLIST:
 
 Fix failures before export.
 
-## Step 13.4: Reference Fidelity (MANDATORY when Gate 1 extracted a reference)
+## Step 18: Reference Fidelity (MANDATORY when Gate 1 extracted a reference)
 
 The fresh-eyes review asks whether the mockup works. It does not ask whether
 it looks like the reference the user pointed at. When the CONTEXT-LOCK block
@@ -1029,7 +754,7 @@ came only from the library or the project contract.
 FIDELITY: <N> pairs · <N> fixed · remaining <list or none> · <render|DEGRADED: no render>
 ```
 
-## Step 13.5: Fresh-Eyes Review (MANDATORY, before the user sees the mockup)
+## Step 19: Fresh-Eyes Review (MANDATORY, before the user sees the mockup)
 
 Follow `skills/design-lock/references/review.md`: render and capture at the
 shipped viewports into `<session>/review/`, validate every capture, hand the
@@ -1039,13 +764,45 @@ marked `DEGRADED`), then act on the disposition: `recapture`, `rebuild`, `fix`
 (P0 and P1, then a verdict pass on those fixes only) or `ship`. Two fix rounds
 at most; the rest goes to the user and stays in `docs/review.md`.
 
+**Amending the session `DESIGN.md` during the build.** When a craft rule or
+the review forces a token or component change, change `DESIGN.md` first, add
+one line per change to `docs/decisions.md`, then re-run the lint. The mockup
+never carries a value `DESIGN.md` does not.
+
 ```
 REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> · P0 <n> · P1 <n> · disposition <word>
 ```
 
+## Step 20: Showcase Capture (when a capture is shown to the user)
+
+The review captures are evidence: the raw surface, edge to edge, nothing
+added. The picture the user is shown is presentation. It is made after the
+review, from the reviewed file, and never replaces a review capture.
+
+- Read the `## Showcase` section of the taste file (or of the `.sanstudio/`
+  contract) and follow it. With no such section, show the plain capture and
+  skip the rest of this step.
+- When the taste asks for a backdrop, build `<session>/review/showcase.html`:
+  the backdrop fills the page and the mockup sits on it in an `iframe` at its
+  real size, unaltered, with a small radius and a soft shadow so it reads as
+  a window. A phone screen sits in a plain bezel. Capture the page at 2x as
+  `review/showcase.png`, using the headless command in `review.md` § 1. Leave
+  about 120px of backdrop on each side (a 1680x1100 page for a 1440x900
+  mockup).
+- Backdrop source, in order: an image the user supplied; an image tool the
+  runtime has, asked for an abstract subject with no objects or text;
+  otherwise draw it in CSS and SVG, which needs no network: a few large
+  blurred color fields taken from the session palette over a dark or light
+  base, plus a fine grain.
+- The backdrop stays quieter than the design: no text, no objects, nothing
+  that competes. It never enters the mockup, and the craft rules on
+  gradients, glow and color count do not judge it.
+- A sheet that compares several outputs side by side uses a plain neutral
+  ground. A backdrop there gets in the way of comparing.
+
 ---
 
-## Step 14: Companion Documents
+## Step 21: Companion Documents
 
 ### DDR (Design Decision Record)
 Context → Techniques Applied → Key Decisions (with gate + status) →
@@ -1057,9 +814,9 @@ Screens, states, viewport, dark mode, DS, and what NOT to change
 
 ---
 
-## Step 15: Final Gate
+## Step 22: Final Gate
 
-Present outputs. "Confirm, or adjust?"
+Present outputs, leading with the showcase capture when Step 20 made one. "Confirm, or adjust?"
 
 After the user confirms the prototype, offer the next altitude when the chain is not
 already on the major lane:
@@ -1093,7 +850,8 @@ craft_exceptions: [rule ids approved by the user, or none]
 qa_status: all-clear|warnings|fixed
 review_method: subagent|degraded-single-context|degraded-no-render
 review_disposition: ship|fix
-review_score: [total]/[max]
+review_score: [total]/[max]   # from the full review, before fixes
+showcase: [review/showcase.png, or none]
 open_issues: [P2/P3 count; P0/P1 must be 0 or listed as user-approved]
 hifi_fill_status: all-pass|regenerated-N-times
 iteration_rounds: [N]
@@ -1115,7 +873,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 2. **Visual contract = exact CSS values.** Don't reinterpret, don't improve, don't drift.
 3. **Images first, CSS-only last.** Try image_search → Unsplash source URL → CSS-only.
 4. **No gray rectangles.** Ever. Design without image instead.
-5. **No emoji icons.** Ever. Use Iconify API SVG, or inline SVG offline (Step 7B). `🦷` in a mockup = instant reject.
+5. **No emoji icons.** Ever. Use Iconify API SVG, or inline SVG offline (Step 9). `🦷` in a mockup = instant reject.
 6. **Realistic content.** No Lorem Ipsum.
 7. **Surface type = composition rules.** Website ≠ app ≠ dashboard.
 8. **Sans-serif default.** Serif only when explicitly requested.
@@ -1124,12 +882,12 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 11. **All interactive elements work.** Toggle toggles, slider slides.
 12. **App = phone frame + platform fidelity.** Read `mobile-app-patterns.md` before any app HTML.
 13. **Hi-fi means filled.** Real numbers, real names, color-coded categories, ≥1 data viz, ≥1 decorative element. Blank `$0.00` + gray chips = wireframe, not hi-fi.
-14. **References anchor the output.** For mobile-app, always run Step 2.5 Reference Lookup. If the library is empty, flag it — don't silently default to generic patterns.
+14. **References anchor the output.** For mobile-app, always run Step 3 Reference Lookup. If the library is empty, flag it — don't silently default to generic patterns.
 15. **DESIGN.md is law when present.** Token values bind, prose constrains, Do's/Don'ts are hard rules. Never invent a color/font outside the token map without flagging. WCAG AA contrast failures block export — fix the tokens, don't ship inaccessible UI. Spec at `skills/design-lock/design-md-spec.md`.
 16. **Library design systems are upstream, not ceiling.** When `design_system_ref` points to `design-systems/<name>/DESIGN.md`, those tokens are the BASE — the session DESIGN.md is allowed (and expected) to override them for project fit. Never copy a library system verbatim and ship it as the user's product; that's plagiarism, not inspiration.
 
 ---
-17. **Anti-slop pass is mandatory.** Run Step 8.5 before showing any mockup. Every hit cites a craft rule id; tells get stripped, not shipped. Filled-but-fake fails like empty.
+17. **Anti-slop pass is mandatory.** Run Step 11 before showing any mockup. Every hit cites a craft rule id; tells get stripped, not shipped. Filled-but-fake fails like empty.
 18. **Craft defaults defer to the contract.** A `(default)` line in craft-rules.md (no bento, accent under 5%, a face chosen from the brief) applies only when DESIGN.md, TASTE.md and the visual contract are silent. A specified value is exact and binding; a ban (gradient text, purple gradients, eyebrows, dots in chips, text flush to an edge) is never overridden by the brief or by you. Two things do change which numbers apply: the Operate profile (`CR-OPERATE`) on work surfaces, and the rule ids a supplied reference overrides, listed under `## Contract overrides` in DESIGN.md.
 19. **Copy is real, not slop.** No fake-perfect numbers, no Acme/Nexus names, no Elevate/Seamless filler verbs, zero em-dashes on canvas. Re-read every visible string before shipping.
 20. **Motion must be motivated.** Every animation communicates one thing or it's cut. Honor `prefers-reduced-motion`, animate transform/opacity only, never ship half-built motion.
@@ -1137,32 +895,20 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 
 ## Anti-Patterns
 
+The list keeps its original numbers. The web entries (2, 4, 7, 23, 24, 25,
+27, 28) and the app entries (13 to 19) are in the surface files.
+
 1. **Bento box:** Equal-weight grid with no hierarchy. The #1 failure mode.
-2. **50/50 split hero:** The most common AI layout default. Always generic.
 3. **Annotation contamination:** Design rationale visible in the mockup.
-4. **Viewport stuffing:** Everything above the fold. Real products scroll.
 5. **Gray placeholder:** Never. CSS-only is intentional; gray box is lazy.
 6. **Surface mismatch:** Marketing site rendered as app, or vice versa.
-7. **Collage hero:** Full-bleed + overlay + cards + panels + badges. Pick ONE.
 8. **Visual contract drift:** Reference site was black/white/blue, output is purple.
 9. **Generic stock photo:** "Happy people" when section discusses dental procedures.
 10. **Lorem Ipsum in hi-fi:** Credibility destroyer.
-11. **Emoji icons:** 🦷📅✅ are not UI icons. Use Iconify API SVG, or inline SVG offline (Step 7B).
+11. **Emoji icons:** 🦷📅✅ are not UI icons. Use Iconify API SVG, or inline SVG offline (Step 9).
 12. **Missing images:** If image_search fails, use `source.unsplash.com` — not a gray box, not a gradient pretending to be a photo.
-13. **Web layout in app shell:** Hero section + scrolling sections inside a tab = not an app.
-14. **Mixed platform language:** iOS back chevron + Android FAB + web hamburger = Frankenstein.
-15. **Tiny touch targets:** Anything < 44x44pt is a usability failure. Common with icon-only buttons.
-16. **Ignoring safe areas:** Content behind status bar or home indicator.
-17. **Tab bar overflow:** More than 5 items in bottom nav. Use drawer instead.
-18. **Hover states in app:** Apps don't have hover. Use :active press states.
-19. **Desktop nav in app:** Sidebar nav, breadcrumbs, top horizontal nav bar inside a phone frame.
 20. **Wireframe disguised as hi-fi:** `$0.00` balances, `"User Name"` placeholders, gray category chips, empty charts, no illustrations, no color blocks. The Hi-Fi Fill Checklist exists to catch this — treat every failure as a regenerate trigger, not a warning to ignore.
 21. **Inaccessible color pair:** Component `backgroundColor` × `textColor` with WCAG AA contrast under 4.5:1 (normal text). Even if it looks "design-y," it fails users with low vision. The DESIGN.md `contrast-ratio` lint catches this — never override.
 22. **Token invention without declaration:** Inline-styling with a hex/font that isn't in the DESIGN.md token map. If you need it, propose adding it as a token (e.g. `colors.warning`) and have the user confirm — don't silently expand the palette.
-23. **Hero chrome slop:** Version labels (`V0.6`, `BETA`), section-number eyebrows (`00 / INDEX`), decoration text strips (`BRAND. MOTION. SPATIAL.`), fake locale/weather strips. The Step 8.5 Anti-Slop Pass exists to catch these.
-24. **Eyebrow labels:** Any uppercase-tracking label above a heading on a web page, unless the DESIGN.md explicitly allows them (then more than ceil(sections / 3)). The most-violated stylistic tell. Count them mechanically.
-25. **Layout-family repetition:** Same section layout twice in a row, or 3+ consecutive image+text splits. An 8-section page using <4 layout families reads as a template.
 26. **Copy slop:** Fake-perfect numbers (`99.99%`), startup-slop names (`Acme`, `Nexus`), filler verbs (`Elevate`, `Seamless`), em-dashes on canvas. Filled but fake is still a fail.
-27. **Div-fake screenshot:** A product preview hand-built from styled `<div>` rectangles (fake dashboard, fake task list, fake terminal). Use a real screenshot, a real mini-component, or photography.
-28. **Fake text logo wall:** Social proof rendered as styled text wordmarks, or logos with category labels printed underneath. Use real SVG marks (Simple Icons) or an inline monogram; logos only.
-29. **Reference-default affordance import:** Borrowing a reference platform's grammar and dragging its default actions in with it. Example: a "TikTok-style" game feed shipped with a follow `+` badge on the author avatar — the PRD said "看原作者" (view author), not "follow", and the product's retention model is attribution (who remixed whom), not a follow graph. The `+` was an unexamined platform default: scope creep (implies a follow system) plus a visual bug (badge crowding the avatar). Fix: implement the named verb (tap avatar → author page), drop the imported default. The Step 8.5 Anti-Slop Pass catches this — every affordance must trace to the brief.
+29. **Reference-default affordance import:** Borrowing a reference platform's grammar and dragging its default actions in with it. Example: a "TikTok-style" game feed shipped with a follow `+` badge on the author avatar — the PRD said "看原作者" (view author), not "follow", and the product's retention model is attribution (who remixed whom), not a follow graph. The `+` was an unexamined platform default: scope creep (implies a follow system) plus a visual bug (badge crowding the avatar). Fix: implement the named verb (tap avatar → author page), drop the imported default. The Step 11 Anti-Slop Pass catches this — every affordance must trace to the brief.

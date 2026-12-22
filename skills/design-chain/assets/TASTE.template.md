@@ -89,6 +89,13 @@ cool grey), row height, type steps, how group labels look, how the active item
 is shown, which color is spent on signal. Leave it out and the `CR-OPERATE`
 craft profile decides.
 
+## Showcase
+
+Optional. How a finished capture is shown to you: plain, or on a backdrop
+(an abstract image, soft color fields from the palette), and what stays
+plain (a sheet comparing several outputs). Leave it out and captures are
+shown plain. The backdrop is presentation and never enters the mockup.
+
 ## Elevation & Depth
 
 Shadows or none, how containers separate (surface difference, hairline, space).

@@ -3,7 +3,7 @@ name: design-chain
 description: One entry point for the whole sanstudio design pipeline. Turns a design request plus evidence into research, a locked visual contract, meaningfully different directions, a hi-fi mockup and, when asked, a production design package, pausing for your decision at every gate.
 when_to_use: Use when the user wants to design, redesign, critique or iterate on any interface (website, landing page, mobile app, dashboard, component or flow) and has not named a single gate. Triggers include "design this", "redesign", "make a mockup", "I need a landing page", "help me design", "幫我設計", "設計一個", "改一下這個 UI", a UI screenshot, a Figma link or a reference URL. Do not use for a one-line copy fix or a question that needs no design artifact.
 metadata:
-  version: 3.3.0
+  version: 3.3.2
   suite: sanstudio
   role: orchestrator
 ---
@@ -89,7 +89,7 @@ Invoke `direction-lock`. It first names the rut (the category default and its pr
 
 ### G3 Design lock
 
-Invoke `design-lock` for the chosen direction (fast lane: the single inferred direction). It loads `DESIGN.md`, the craft rules, the user's taste and the reference library, produces hi-fi HTML with real content, runs the Anti-Slop Pass, Hi-Fi Fill Checklist and `DESIGN.md` lint, then a **fresh-eyes review** from rendered captures by a context that did not build it (`skills/design-lock/references/review.md`), and acts on its disposition before the user sees anything.
+Invoke `design-lock` for the chosen direction (fast lane: the single inferred direction). It loads `DESIGN.md`, the craft rules, the user's taste, the one surface file that matches the declared surface (web, mobile app or Operate) and the reference library, produces hi-fi HTML with real content, runs the Anti-Slop Pass, Hi-Fi Fill Checklist and `DESIGN.md` lint, then a **fresh-eyes review** from rendered captures by a context that did not build it (`skills/design-lock/references/review.md`), and acts on its disposition before the user sees anything.
 
 ### G4 Production lock, major only
 
@@ -125,6 +125,7 @@ At the end of the lane, list what exists and where:
 | Captures and review (G3) | `review/`, `docs/review.md` |
 | Production package (G4) | `docs/` |
 | Decision record | `docs/decisions.md` |
+| Handoff blocks | printed in the chat; a run with nobody at the gates also appends them to `docs/handoffs.md` |
 
 Then state remaining risks and evidence gaps in two or three lines. Do not describe the mockup as production code. Production code lives in the user's product repository, which this chain never writes.
 
