@@ -24,9 +24,12 @@ skills/
 │   ├── mobile-app-patterns.md
 │   ├── svg-patterns.md
 │   └── references/
-│       ├── craft-rules.md     # Binding, brand-independent rules with ids (UI-PILL-001, UI-STROKE-001, ...)
-│       ├── review.md          # Fresh-eyes review: captures, independent reviewer, heuristics, personas, P0-P3
-│       ├── INDEX.md           # Curated reference library lookup
+│       ├── surface-web.md         # Web and marketing pages: hero rules, image methods, logo walls, section rhythm
+│       ├── surface-mobile-app.md  # Mobile app: A rules, device table, reference lookup, app QA lines
+│       ├── surface-operate.md     # Operate work surfaces: which layout rules apply, checklist variants
+│       ├── craft-rules.md         # Binding, brand-independent rules with ids (UI-PILL-001, UI-STROKE-001, ...)
+│       ├── review.md              # Fresh-eyes review: captures, independent reviewer, heuristics, personas, P0-P3
+│       ├── INDEX.md               # Curated reference library lookup
 │       └── mobile-app-examples/
 └── production-lock/           # Gate 4: state matrix, component spec, handoff, readiness scorecard
 ```
@@ -54,7 +57,7 @@ After every gate the chain prints the handoff block and waits for `APPROVE`, `IT
 
 ### Skill loading rule
 
-Read only the current gate's SKILL.md when entering it. Gate 3 also reads `design-md-spec.md`, `craft-rules.md`, `INDEX.md` and the matched reference `.md` files, plus the session `DESIGN.md` and the user's `TASTE.md`. Do not pre-read downstream gates. The previous gate's output is already in the conversation.
+Read only the current gate's SKILL.md when entering it. Gate 3's `SKILL.md` is the core: read it plus the one surface file that matches what Gate 1 declared (`references/surface-web.md`, `surface-mobile-app.md` or `surface-operate.md`), never all three. Gate 3 also reads `design-md-spec.md`, `craft-rules.md`, `INDEX.md` and the matched reference `.md` files, plus the session `DESIGN.md` and the user's `TASTE.md`. Do not pre-read downstream gates. The previous gate's output is already in the conversation.
 
 ## Two overlays on every session
 

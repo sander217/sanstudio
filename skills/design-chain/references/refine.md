@@ -27,7 +27,7 @@ read as a steer for the next round.
 3. **Content stays true.** Existing claims, names and numbers are part of the
    scope. Ask before changing a factual line.
 4. **Refinement preserves.** When the problem is the concept rather than the finish, tell the user and offer `BACK G2` instead of slipping a redesign into a refinement.
-5. **Show the diff.** Every verb ends with Step 9's before and after, then the
+5. **Show the diff.** Every verb ends with Step 13's before and after, then the
    Anti-Slop Pass and the review on the changed area.
 6. Record the verb, target and note verbatim in `docs/decisions.md`.
 

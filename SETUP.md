@@ -134,7 +134,7 @@ tab bar 不要動，iOS 優先。
 
 ### G3 hi-fi
 
-`design-lock` 載入 `DESIGN.md`、`craft-rules.md`、你的 `TASTE.md`、reference library，做出 hi-fi HTML：手機框、真金額、真商家名、SVG icon、真圖。生完先跑 Anti-Slop Pass、Hi-Fi Fill Checklist 和 lint：對比度、灰色 placeholder、chip 有沒有圓點、card 有沒有框線。然後是 **fresh-eyes review**：用瀏覽器在實際尺寸截圖（沒有瀏覽器工具就用本機 Chrome 的 headless 模式），交給一個沒參與製作的 subagent 審，給出具體性判斷、工藝判斷（跟這個類別最好的產品並排比，看不看得出是模型做的）、Nielsen 十項分數、兩三個人物走查、P0 到 P3 問題和 ship / fix / rebuild / recapture 的結論。Nielsen 分數高不代表可以 ship，工藝判斷要過、而且真的截過圖。P0、P1 會在你看到之前先修掉，剩下的寫進 `docs/review.md`。agent 沒有 subagent 時會標明 DEGRADED，不會假裝獨立。
+`design-lock` 載入 `DESIGN.md`、`craft-rules.md`、你的 `TASTE.md`、reference library，再加上對應這次 surface 的那一份規則檔（網頁、手機 app、Operate 工作介面三選一），做出 hi-fi HTML：手機框、真金額、真商家名、SVG icon、真圖。生完先跑 Anti-Slop Pass、Hi-Fi Fill Checklist 和 lint：對比度、灰色 placeholder、chip 有沒有圓點、card 有沒有框線。然後是 **fresh-eyes review**：用瀏覽器在實際尺寸截圖（沒有瀏覽器工具就用本機 Chrome 的 headless 模式），交給一個沒參與製作的 subagent 審，給出具體性判斷、工藝判斷（跟這個類別最好的產品並排比，看不看得出是模型做的）、Nielsen 十項分數、兩三個人物走查、P0 到 P3 問題和 ship / fix / rebuild / recapture 的結論。Nielsen 分數高不代表可以 ship，工藝判斷要過、而且真的截過圖。P0、P1 會在你看到之前先修掉，剩下的寫進 `docs/review.md`。agent 沒有 subagent 時會標明 DEGRADED，不會假裝獨立。
 
 ### G4 設計包，只在 major
 

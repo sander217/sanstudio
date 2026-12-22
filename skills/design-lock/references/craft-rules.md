@@ -357,10 +357,10 @@ labels too large to rank, cards padded like posters.
 
 ## How gates use this file
 
-- These rules judge the mockup. A showcase backdrop (design-lock Step 13.6)
+- These rules judge the mockup. A showcase backdrop (design-lock Step 20)
   is presentation behind a capture, so the gradient, glow and color-count
   lines do not apply to it, and it never enters the mockup.
-- Gate 3 loads it in Step 2.5, runs the Anti-Slop Pass (Step 8.5) against the
+- Gate 3 loads it in Step 0, runs the Anti-Slop Pass (Step 11) against the
   `CR-COPY`, `CR-TYPE-005`, `CR-COLOR-005`, `CR-LAYOUT-005`, `CR-SPACE-002`,
   `UI-TAB-001` and `CR-FINISH` lines, and checks every id in the final QA
   checklist. Report the count of
