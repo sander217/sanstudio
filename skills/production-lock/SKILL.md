@@ -3,7 +3,7 @@ name: production-lock
 description: Gate 4 of sanstudio. Hardens a validated Gate 3 prototype into a complete, buildable design package with full state and screen coverage, responsive matrix, component spec, final copy, interaction and accessibility specs and a dev handoff. Reports an honest readiness scorecard and never claims the design is auto-shippable.
 when_to_use: Invoked by design-chain on the major lane after design-lock is approved. Use directly only when the user asks for a production package, dev handoff, state matrix or component spec by name and a DESIGN-LOCK block already exists. Emits a PRODUCTION-LOCK handoff block.
 metadata:
-  version: 3.3.2
+  version: 3.4.0
   suite: sanstudio
   gate: "4"
 ---
@@ -54,7 +54,8 @@ Match the user's language. Design terms in English.
   `criteria`; product-phase gates are reported as "needs runtime evidence", never passed
   from a mockup. `.sanstudio/EXPERIENCE.md` journeys are the screen inventory's spine.
 - Read `skills/design-lock/references/craft-rules.md` and the user's `TASTE.md`.
-  Gate 4 checks every rule id per state: every pill state for `UI-PILL-001`,
+  Gate 4 checks every rule id per state, at the session's values (`## Session
+  rules` in the session `DESIGN.md`): every pill state for `UI-PILL-001`,
   every container for `UI-STROKE-001`, every header variant for `UI-NAV-001`,
   every breakpoint entry for `UI-RESP-001`.
 - Inventory exactly what Gate 3 produced: which screens, which states (Gate 3

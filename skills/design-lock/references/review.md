@@ -69,8 +69,9 @@ single component as much as for a page; cost and size are not reasons to skip
 it. Spawn it with only:
 
 - the request, the CONTEXT-LOCK summary and the direction contract;
-- the paths to `craft-rules.md`, the taste file, any `.sanstudio/` contract,
-  `modes.md` and `refine.md`;
+- the paths to `craft-rules.md`, the surface file Gate 3 loaded, the taste
+  file, any `.sanstudio/` contract, `modes.md` and `refine.md`;
+- the session `DESIGN.md`, for the contract and its `## Session rules`;
 - `docs/decisions.md`, so a recorded departure from the contract is not
   reported as drift;
 - the HTML path and the capture paths;
@@ -98,6 +99,18 @@ with the evidence on the capture. Skip on `extend` scope.
 **Mode check.** The first-viewport duty and self-check for the visitor mode
 (`skills/design-chain/references/modes.md`). For Persuade, the recall test: what could someone describe the next day after seeing only the first screen?
 
+**Session rules.** Read `## Session rules` in the session `DESIGN.md` before
+judging anything else. A changed rule is judged at its session answer; floors
+and every unlisted rule are judged as written. The changes are judged too:
+does the scenario fact force the change, and does the result still serve the
+rule's intent? A change with no scenario fact, a floor that was changed, or a
+change that only makes the screen more ordinary is a P1. Then make the check
+no fixed rule can: read the capture the way the scenario says it is read (at
+that distance, for that long, with that input) and say whether the one
+question is answered. A surface read from far away gets one more capture,
+scaled to its apparent size at that distance. Check that the states the
+`Unattended` and `A slip costs` lines name were designed.
+
 **Craft verdict.** The heuristics below measure usability, not finish: a
 screen can score 37 of 40 and still look like a template. Judge finish on its
 own, from the captures:
@@ -108,7 +121,8 @@ own, from the captures:
   list what gives it away: type scale, row rhythm, alignment, tonal steps,
   depth, density, how real the content is. Each item is a P1.
 - On Operate, check the profile was used: rows, insets, type steps and group
-  labels as `CR-OPERATE` sets them, not editorial spacing on a work surface.
+  labels as `CR-OPERATE` or the session rules set them, not editorial spacing
+  on a work surface.
 - When a reference was supplied, check `CR-FINISH-003` against it: its
   modules, content and actions must not reappear. A copied module is a P1.
 - On Operate, read every meter, sparkline or timeline drawn inside a row
@@ -190,7 +204,8 @@ heuristics total never earns `ship` by itself: a visual surface ships only
 when it was rendered, the craft verdict `holds`, and no P0 or P1 is open.
 Heuristics are scored once, in the full review. A verdict pass rules on the
 fixes and does not rescore, so a report may read "24/40, then ship".
-A failing craft rule id is at least P1, so it blocks `ship`, unless
+A craft rule id that fails at its session answer is at least P1, so it blocks
+`ship`, unless
 `docs/decisions.md` records the user's exception. A failing taste line may be
 P2.
 

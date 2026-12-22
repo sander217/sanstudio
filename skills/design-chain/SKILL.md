@@ -3,7 +3,7 @@ name: design-chain
 description: One entry point for the whole sanstudio design pipeline. Turns a design request plus evidence into research, a locked visual contract, meaningfully different directions, a hi-fi mockup and, when asked, a production design package, pausing for your decision at every gate.
 when_to_use: Use when the user wants to design, redesign, critique or iterate on any interface (website, landing page, mobile app, dashboard, component or flow) and has not named a single gate. Triggers include "design this", "redesign", "make a mockup", "I need a landing page", "help me design", "幫我設計", "設計一個", "改一下這個 UI", a UI screenshot, a Figma link or a reference URL. Do not use for a one-line copy fix or a question that needs no design artifact.
 metadata:
-  version: 3.3.2
+  version: 3.4.0
   suite: sanstudio
   role: orchestrator
 ---
@@ -71,7 +71,7 @@ G1 also sets two classifications every later gate reads, defined in [references/
 
 ## 2. Run the gates
 
-Read only the current gate's SKILL.md when you enter it. The previous gate's output is already in the conversation. Each gate ends with its handoff block, then you stop and wait (section 3).
+Read only the current gate's SKILL.md when you enter it; the files read ahead are the two Gate 1 needs from design-lock: `design-md-spec.md` to write `DESIGN.md` and `craft-rules.md` to write the session rules. The previous gate's output is already in the conversation. Each gate ends with its handoff block, then you stop and wait (section 3).
 
 ### G0 Research, always
 
@@ -81,7 +81,7 @@ If the user passes `research: provided` with their own findings, run Evaluate on
 
 ### G1 Context lock
 
-Invoke `context-lock` with the research lock. Its key insight must cite at least one research finding by id. It emits the session `DESIGN.md` and the `---CONTEXT-LOCK---` block. Its `routed_to` is advisory; the lane decides.
+Invoke `context-lock` with the research lock. Its key insight must cite at least one research finding by id. It emits the session `DESIGN.md`, with the scenario and the session rules (the craft defaults it changed for that scenario, each with the fact that forces it), and the `---CONTEXT-LOCK---` block. Its `routed_to` is advisory; the lane decides.
 
 ### G2 Direction lock, standard and major
 
@@ -134,7 +134,7 @@ Then state remaining risks and evidence gaps in two or three lines. Do not descr
 1. Research before context. G0 runs on every lane. A chain that skips it is wrong.
 2. One stop per gate. The user decides; you do not pre-approve.
 3. Lanes go up, never silently down.
-4. Craft rules bind; taste is the user's. Load `skills/design-lock/references/craft-rules.md` as hard constraints. Load the user's `TASTE.md` as defaults they own.
+4. Craft floors bind, craft defaults fit the scenario, taste is the user's. The floors in `skills/design-lock/references/craft-rules.md` are hard constraints. Its other lines are defaults: Gate 1 keeps or changes each for the session's scenario and writes the changes, each with its scenario fact, under `## Session rules` in the session `DESIGN.md`. Load the user's `TASTE.md` as defaults they own.
 4a. A project contract is exact. Values in `.sanstudio/DESIGN.md` and gates in `.sanstudio/qa-policy.yml` are used verbatim; the chain adds overrides on top and never edits the contract files. A contract value that collides with a craft ban is raised at G1 as a contract gap for the user to decide.
 5. Evidence gaps are recorded, not papered over.
 5a. The builder does not grade its own work. G3's review runs from rendered captures in a separate context when the agent can spawn one, and says DEGRADED when it cannot.

@@ -53,7 +53,7 @@ cp ~/.claude/skills/design-chain/assets/TASTE.template.md ./TASTE.md
 
 打開 `TASTE.md`，填你的品牌：surface 顏色、主色、字體、三到五條 Do 和 Don't、你討厭的東西。不填也能跑，鏈路會用模板預設值，並提醒你一次。
 
-這份是你的。session 的 `DESIGN.md` 可以覆蓋它的 token，但 `craft-rules.md` 的工藝規則蓋過兩者。
+這份是你的。session 的 `DESIGN.md` 可以覆蓋它的 token，但 `craft-rules.md` 的底線蓋過兩者。
 
 ### 4. 確認載入
 
@@ -123,10 +123,11 @@ tab bar 不要動，iOS 優先。
 
 `direction-lock` 看兩三個競品，給三個方向的 wireframe。三個必須在資訊架構、互動或構圖上不同，只換顏色不算。每個方向寫它回答哪條發現、解什麼、代價是什麼，最後推薦一個。
 
-### G1 也會決定兩件事
+### G1 也會決定三件事
 
 - **Visitor mode**：這個畫面的人要完成什麼。Persuade（被說服然後行動，landing、pricing）、Operate（完成工作，app、dashboard、設定）、Read（讀懂，文件、報告）、Experience（沉浸在作品裡，作品集、展示）。模式決定字體怎麼選、顏色敢不敢放、第一屏要做什麼。Operate 畫面用 Inter 這類工作字體是對的答案，Persuade 才需要有個性的字。
 - **Invention scope**：能發明多少。`extend` 在既有畫面裡加東西，不跑方向；`surface` 在既有品牌裡做新頁面，只變結構；`world` 新品牌或改版，世界觀和結構都能變。原則是「精修保留，改版替換」，不會半套地把要換掉的舊樣子再打磨一次。
+- **情境和這個案子的規則**：誰在看、什麼裝置和輸入、多遠、一次看多久、周圍環境、沒人操作時會變什麼、按錯的代價。`craft-rules.md` 裡只有少數是底線，其餘是預設值，G1 依這個情境沿用或調整，每一條改動連同理由寫在 `DESIGN.md` 的 `## Session rules`，最多八條。桌機上整天用的工具通常一條都不用改；邊走邊看的手機、五公尺外的牆上螢幕、給視力和手都不穩的人用的 app 會改。你在 G1 停下來時核可或修正它，G3 和審查照這份來判。
 
 ### G2 怎麼避免千篇一律
 
@@ -212,7 +213,7 @@ mockup 是提案預覽，不是產品程式碼。鏈路永遠不寫你的產品 
 
 兩層規則疊在每個 session 上：
 
-- `skills/design-lock/references/craft-rules.md`：跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001` chip 任何狀態不放圓點、`UI-STROKE-001` card 和 chip 不用框線當邊界、`CR-COLOR-001` 每屏至多三色、`CR-CONTENT-001` 只用真內容。所有品牌都適用。Operate 畫面（dashboard、工具、側欄這類元件）改用 `CR-OPERATE` 那一組密度、字級和標籤規則。你給參考圖時，量出來的值優先於風格類規則，衝突列在 session `DESIGN.md` 的 `## Contract overrides`。Icon 沿用類別慣例的畫法（`UI-ICON-002`），列裡的小圖要不靠圖例就看得懂（`CR-OPERATE-006`）。taste 檔可以加 `## Showcase` 一節，指定成品截圖的展示方式，例如放在抽象背景上。要其他例外必須你開口說，鏈路會把規則編號記進 `docs/decisions.md`。
+- `skills/design-lock/references/craft-rules.md`：跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001` chip 任何狀態不放圓點、`UI-STROKE-001` card 和 chip 不用框線當邊界、`CR-COLOR-001` 每屏至多三色、`CR-CONTENT-001` 只用真內容。少數是底線，所有品牌、所有情境都適用；其餘是預設值，Gate 1 依情境調整，改動連同理由列在 session `DESIGN.md` 的 `## Session rules`。Operate 畫面（dashboard、工具、側欄這類元件）改用 `CR-OPERATE` 那一組密度、字級和標籤規則。你給參考圖時，量出來的值優先於風格類規則，衝突列在 session `DESIGN.md` 的 `## Contract overrides`。Icon 沿用類別慣例的畫法（`UI-ICON-002`），列裡的小圖要不靠圖例就看得懂（`CR-OPERATE-006`）。taste 檔可以加 `## Showcase` 一節，指定成品截圖的展示方式，例如放在抽象背景上。要其他例外必須你開口說，鏈路會把規則編號記進 `docs/decisions.md`。
 - `TASTE.md`：你的品牌。可以比鐵律更嚴，不能更鬆。
 
 想加自己的規則，寫進 `TASTE.md` 的 `## Do's and Don'ts`，一行一條，寫得像 lint rule：「Don't 用陰影分隔 card，用底色差」比「我喜歡乾淨」有用。

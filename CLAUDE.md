@@ -15,7 +15,7 @@ skills/
 │   ├── references/contracts.md # .sanstudio/ project contract folder
 │   └── assets/                # TASTE.template.md, PRODUCT.template.md
 ├── research-synthesis/        # Gate 0: why, evidence, gaps. Runs on every lane
-├── context-lock/              # Gate 1: who, what, visual contract, session DESIGN.md
+├── context-lock/              # Gate 1: who, what, visual contract, session DESIGN.md, session rules
 │   └── references/measure.md  # browser snippets that measure a reference URL or screenshot
 ├── direction-lock/            # Gate 2: three directions tied to findings
 ├── design-lock/               # Gate 3: hi-fi HTML, lint, QA, fresh-eyes review
@@ -57,12 +57,12 @@ After every gate the chain prints the handoff block and waits for `APPROVE`, `IT
 
 ### Skill loading rule
 
-Read only the current gate's SKILL.md when entering it. Gate 3's `SKILL.md` is the core: read it plus the one surface file that matches what Gate 1 declared (`references/surface-web.md`, `surface-mobile-app.md` or `surface-operate.md`), never all three. Gate 3 also reads `design-md-spec.md`, `craft-rules.md`, `INDEX.md` and the matched reference `.md` files, plus the session `DESIGN.md` and the user's `TASTE.md`. Do not pre-read downstream gates. The previous gate's output is already in the conversation.
+Read only the current gate's SKILL.md when entering it. Gate 3's `SKILL.md` is the core: read it plus the one surface file that matches what Gate 1 declared (`references/surface-web.md`, `surface-mobile-app.md` or `surface-operate.md`), never all three. Gate 3 also reads `design-md-spec.md`, `craft-rules.md`, `INDEX.md` and the matched reference `.md` files, plus the session `DESIGN.md` and the user's `TASTE.md`. Do not pre-read downstream gates; the files read ahead are the two Gate 1 needs from design-lock: `design-md-spec.md` to write `DESIGN.md` and `craft-rules.md` to write the session rules. The previous gate's output is already in the conversation.
 
 ## Two overlays on every session
 
-- `skills/design-lock/references/craft-rules.md` binds for every brand. Rules have ids so QA and the decision record can cite them. An exception needs the user's words and a line in `docs/decisions.md`. On Operate surfaces (dashboards, tools, components) its `CR-OPERATE` profile replaces the editorial spacing, type and label numbers, and a reference the user supplies outranks its style lines, each collision listed under `## Contract overrides` in the session `DESIGN.md`. Icons and other symbols read by convention keep the category's familiar pictures (`UI-ICON-002`); Gate 2's rut and first-idea rules do not apply to them.
-- `TASTE.md` in the working directory is the user's. Its `## Showcase` section, when present, decides how Gate 3 presents a finished capture (Sander's asks for an abstract backdrop); the backdrop never enters the mockup. In this repo it is Sander's. Buyers get `skills/design-chain/assets/TASTE.template.md` and copy it to their project. Session `DESIGN.md` overrides taste tokens; craft rules override both.
+- `skills/design-lock/references/craft-rules.md` is a library of floors and defaults, with ids so QA and the decision record can cite them. Floors (contrast, real content, touch targets and the other lines its opening lists) hold for every brand and scenario; an exception needs the user's words and a line in `docs/decisions.md`. Every other line is a default: Gate 1 keeps or changes it for the session's scenario (who is looking, device, distance, how long one look lasts, surroundings) and lists each change with the fact that forces it under `## Session rules` in the session `DESIGN.md`. Gate 3 and the review judge at those values. On Operate surfaces (dashboards, tools, components) its `CR-OPERATE` profile replaces the editorial spacing, type and label numbers, and a reference the user supplies outranks its style lines, each collision listed under `## Contract overrides` in the session `DESIGN.md`. Icons and other symbols read by convention keep the category's familiar pictures (`UI-ICON-002`); Gate 2's rut and first-idea rules do not apply to them.
+- `TASTE.md` in the working directory is the user's. Its `## Showcase` section, when present, decides how Gate 3 presents a finished capture (Sander's asks for an abstract backdrop); the backdrop never enters the mockup. In this repo it is Sander's. Buyers get `skills/design-chain/assets/TASTE.template.md` and copy it to their project. Session `DESIGN.md` overrides taste tokens; craft floors override both.
 
 ## Output
 

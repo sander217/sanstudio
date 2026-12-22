@@ -65,13 +65,13 @@ CONTRACT LOADED  .sanstudio/  brand: atlas  product: atlas-web
 
 ## Precedence
 
-1. Craft rules (`skills/design-lock/references/craft-rules.md`): bans hold; a `(default)` line yields to the contract.
+1. Craft rules (`skills/design-lock/references/craft-rules.md`): floors hold; every other line is a default that `## Session rules` can change for the scenario, and a `(default)` line also yields to the contract.
 2. `.sanstudio/DESIGN.md` and `qa-policy.yml`: the brand's exact values and gates.
 3. `.sanstudio/taste` and accepted memory: defaults and prior decisions.
 4. Session `DESIGN.md` overrides written by Gate 1 for this request.
 5. The user's words in this session.
 
-A contract value that collides with a craft **ban** (a gradient without a recipe, a dot inside a pill, text flush to an edge) is flagged at G1 as a contract gap, not silently obeyed and not silently fixed. The user decides and the decision is recorded.
+A contract value that collides with a craft line not marked `(default)` (a gradient without a recipe, a dot inside a pill, a bordered card) is flagged at G1 as a contract gap, not silently obeyed and not silently fixed. The user decides and the decision is recorded.
 
 ## Bringing in a Design Harness contract pack
 

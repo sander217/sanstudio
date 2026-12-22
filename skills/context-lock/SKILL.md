@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.3.2
+  version: 3.4.0
   suite: sanstudio
   gate: "1"
 ---
@@ -345,6 +345,8 @@ create it. The session slug is derived from the user's request.
   style line): one line each, `<rule id>: <measured value> [m|css|~], from
   <source>`. The components-and-density block of the contract goes into
   `## Layout` and `## Components`.
+- **`## Session rules`**: written in Step 6.6, once the surface and the
+  visitor mode are declared.
 
 ### Taste overlay
 
@@ -354,13 +356,13 @@ Before writing, also load the taste overlay: `.sanstudio/taste.yml` (Harness sha
 `skills/design-chain/assets/TASTE.template.md`.
 Its tokens and rules act as **defaults**. The session DESIGN.md may override
 them but must say so in the prose body. Craft rules in
-`skills/design-lock/references/craft-rules.md` are not defaults; they bind
-regardless and are not restated here. Two things change which of them apply:
-the visitor mode (on Operate the `CR-OPERATE` lines replace the editorial
-spacing, type and label numbers, and a taste spacing number applies only when
-it sits under an Operate heading in the taste file) and a supplied reference
-(its measured values override the style lines listed in `craft-rules.md`, see
-Step 0.5).
+`skills/design-lock/references/craft-rules.md` are not restated here. Three
+things set which of their numbers apply: the visitor mode (on Operate the
+`CR-OPERATE` lines replace the editorial spacing, type and label numbers, and
+a taste spacing number applies only when it sits under an Operate heading in
+the taste file), a supplied reference (its measured values override the style
+lines listed in `craft-rules.md`, see Step 0.5) and the session rules Step
+6.6 writes from the scenario.
 
 ### Lint before handoff
 
@@ -584,7 +586,8 @@ being designed, not from the product:
   the mode of its first viewport and names the second for its section. A
   component of a work surface (a sidebar, a table, a command bar, a settings
   panel) is Operate even when it is designed alone. The mode also picks the
-  craft profile: Operate switches on the `CR-OPERATE` lines in `craft-rules.md`.
+  craft profile: Operate switches on the `CR-OPERATE` lines in `craft-rules.md`,
+  the starting numbers Step 6.6 adjusts to the scenario.
 - **Invention scope:** extend | surface | world. A coherent identity in
   production code counts as an established world even without a DESIGN.md.
 - **Category default:** one line naming the screen this category always ships.
@@ -593,6 +596,61 @@ being designed, not from the product:
   mode and the brief (`CR-COLOR-004`).
 
 State them in the Context Summary as inferences the user can correct.
+
+## Step 6.6: Scenario and Session Rules (MANDATORY)
+
+No one set of numbers fits every design, so each session sets its own. Read
+the opening section and the rule list of
+`skills/design-lock/references/craft-rules.md` now.
+
+1. **Scenario.** Infer these from the brief and state them as inferences the
+   user can correct: who is looking; the device and input; the viewing
+   distance; how long one look lasts; the light and surroundings; what
+   changes while nobody touches the screen (stale data, an empty day, the
+   last day, a value past its range); what a slip costs this person (a wrong
+   tap, a double tap, no way back). Add the one question this surface answers
+   for that person in that moment.
+2. **Session rules.** Append this section to the session `DESIGN.md`, after
+   `## Contract overrides` when there is one, then re-run the lint:
+
+```markdown
+## Session rules
+Scenario: [who] · [device, input] · [distance] · [one look lasts] · [light, surroundings]
+Unattended: [what changes while nobody touches it] | nothing
+A slip costs: [what a wrong or repeated tap does to this person]
+The one question: [what this surface answers]
+Kept: [the 3 to 5 rule ids this design leans on most, each with its value]
+Changed:
+- [rule id]: [default answer] -> [session answer] ([scenario fact])
+```
+
+- At most eight changed lines at Gate 1. Each keeps the rule's intent and names a
+  scenario fact. A change with no scenario fact is the model's preference:
+  drop it.
+- A craft rule and the taste line that repeats it are one line:
+  `CR-OPERATE-003 (and taste, Operate type)`. A taste line changed on its own
+  is marked `taste`.
+- A floor is never a `Changed` line. It holds as written, and one with
+  nothing on the screen to judge passes without a mention. A session that
+  goes past a floor (7:1 text, a 72px target) says so under `Kept`. A default
+  with nothing to judge is not listed either.
+- A rule id sits under `Kept` or under `Changed`, never both.
+- A type size change usually moves `CR-TYPE-004` with it (line height,
+  tracking, measure). Say which of those move.
+- When the scenario is the one the defaults were tuned on (a page read at a
+  desk, a desktop tool worked with a pointer), the section is the scenario
+  lines and `Changed: none`. That is a correct answer, not a missed step. A
+  touch surface in Operate mode is never that scenario: the `CR-OPERATE`
+  numbers are desktop numbers, so set its type and row answers here.
+- Lines in the surface files, the patterns file and the technique recipes
+  that Gate 3 loads are defaults too. Gate 1 does not read them: where one
+  collides with a session rule the session rule wins, and Gate 3 adds a
+  `Changed` line for any other it has to move, marked `(added at Gate 3)`.
+  Those do not count toward the eight, and the DESIGN-LOCK block names them
+  so the user sees what changed after the Gate 1 stop.
+
+State the scenario and the changed lines in the Context Summary. The user
+approves or corrects them at the Gate 1 stop.
 
 ## Step 7: Context Summary
 
@@ -669,6 +727,8 @@ routed_to: G2|G3
 visitor_mode: persuade|operate|read|experience
 craft_profile: operate|default   # operate when visitor_mode is operate
 contract_overrides: [rule ids a supplied reference overrides, e.g. CR-SPACE-001,CR-TYPE-005] | none
+scenario: [who · device, input · distance · one look lasts · light, surroundings]
+session_rules: [rule ids changed for the scenario, e.g. CR-OPERATE-001,CR-OPERATE-003] | none
 invention_scope: extend|surface|world
 category_default: [one line]
 color_posture: restrained|committed|full-palette|drenched

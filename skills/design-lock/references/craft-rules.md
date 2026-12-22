@@ -1,24 +1,61 @@
 # Craft rules
 
-Binding on every Gate 3 and Gate 4 run, for every brand. These are checkable
-rules, not taste. The user's `TASTE.md` sits on top of them and may be stricter,
-never looser. Each rule has an id so QA and the decision record can cite it.
+A library, not one checklist. No single set of numbers fits every design: a
+tool worked at a desk all day, a phone read while walking, a screen read from
+across a room and an app for unsteady hands each need their own answers. So
+every session sets its rules from its scenario at Gate 1 (`## Session rules`
+in the session `DESIGN.md`), and Gate 3, Gate 4 and the review judge the work
+at that session's values. Each rule has an id so the session rules, QA and
+the decision record can cite it.
 
-Two kinds of line live here. A **ban** holds no matter what the brief says. A
-**default-refusal** names a habit models fall into when nobody decided; the
-session `DESIGN.md`, the visual contract or the user's words can earn it back,
-and then `docs/decisions.md` records the rule id and the reason. Lines are bans
-unless marked `(default)`.
+Two kinds of line live here.
 
-Most numbers here were tuned on pages people read: landing pages, marketing
-sites, docs. An interface people work in all day needs other numbers, so the
-visitor mode Gate 1 declares picks a profile. On an **Operate** surface
-(dashboards, tools, admin, editors, settings, and app components such as a
-sidebar, a table or a command bar) the `CR-OPERATE` lines replace the numbers
-they name in `CR-SPACE-001`, `CR-TYPE-003`, `CR-TYPE-005` and `UI-TAB-001`.
-Every other line holds on every surface. A spacing or density number in
-`TASTE.md` applies on Operate only when it sits under an Operate heading there;
-editorial numbers do not carry over.
+A **floor** holds in every scenario and is checked as written:
+
+- contrast (`CR-COLOR-002`);
+- content, copy and honesty (every `CR-CONTENT`, `CR-COPY` and `CR-TRUTH`
+  line);
+- text insets (`CR-SPACE-002`);
+- a 44px target wherever a finger lands (the touch lines of `UI-TAB-001` and
+  `CR-OPERATE-002`);
+- affordances that trace to the brief (`CR-FINISH-003`);
+- icons read by convention (`UI-ICON-002`);
+- the banned gradients and glow (`CR-COLOR-005`, `CR-COLOR-006`);
+- the motion bans and the reduced-motion fallback (`CR-MOTION-002`,
+  `CR-MOTION-003`);
+- no dots in pills (`UI-PILL-001`).
+
+A floor is a minimum. A session may go past it (a larger target, more
+contrast) and notes that under `Kept` with its value; it is never a `Changed`
+line. Going under it needs the user's own words. A floor with nothing on the
+screen to judge passes.
+
+Every other line is a **default**: an intent, plus the answer that fits the
+scenario it was tuned on. Most were tuned on pages read at arm's length at a
+desk; the `CR-OPERATE` lines were tuned on desktop tools worked with a pointer
+for hours. Gate 1 keeps each default or changes it. A change keeps the rule's
+intent, gives a new answer and names the scenario fact that forces it: who is
+looking, the device and input, the viewing distance, how long one look lasts,
+the light and surroundings. "Rows 64px: one thumb, walking" is a change.
+"Larger type because it looks better" is the model's preference and is
+refused. Where a default says "never", "at most" or "failure", read that as
+its answer for the scenario it was tuned on. When the session's scenario is
+that one, the default stands: changing a default to look different is not a
+reason.
+
+A line marked `(default)` names a habit models fall into when nobody decided.
+The visual contract, the taste file or the user's words can also earn it
+back, and then `docs/decisions.md` records the rule id and the reason.
+
+The visitor mode Gate 1 declares picks the starting profile. On an
+**Operate** surface (dashboards, tools, admin, editors, settings, and app
+components such as a sidebar, a table or a command bar) the `CR-OPERATE` lines
+replace the numbers they name in `CR-SPACE-001`, `CR-TYPE-003`, `CR-TYPE-005`
+and `UI-TAB-001`. The session rules adjust from that start. The user's
+`TASTE.md` sits on top as before, and a spacing or density number in it
+applies on Operate only when it sits under an Operate heading there. A
+session rule may change a taste line for a scenario fact in the same way,
+and each such change is listed so the user sees it.
 
 Sources: sanstudio's own manifesto, the five Design Harness UI rules, and the
 floors of impeccable (pbakaus) and hallmark (Together AI), distilled to what a
@@ -363,7 +400,7 @@ labels too large to rank, cards padded like posters.
 - Gate 3 loads it in Step 0, runs the Anti-Slop Pass (Step 11) against the
   `CR-COPY`, `CR-TYPE-005`, `CR-COLOR-005`, `CR-LAYOUT-005`, `CR-SPACE-002`,
   `UI-TAB-001` and `CR-FINISH` lines, and checks every id in the final QA
-  checklist. Report the count of
+  checklist, each at this session's value. Report the count of
   rules checked and any exceptions the user approved.
 - Gate 4 inherits the same rules and adds state-level checks (every state of a
   pill, every header variant, every breakpoint entry).
@@ -372,12 +409,17 @@ labels too large to rank, cards padded like posters.
   preference.
 - The profile follows the visitor mode in the CONTEXT-LOCK block. A mixed
   surface uses the profile of each section's mode.
-- A ban is never earned back by the brief or the model. Only the user can
-  grant an exception: in their own words in the session, by confirming at
-  Gate 1 a contract value that collides with it (raised there as a contract
-  gap), or by supplying a reference (next line). Either way the exception is
-  written in `docs/decisions.md` with the rule id, the scope (this session,
-  this brand) and the user's words.
+- Gate 1 sets the session's rules. It reads this file, writes the scenario
+  and `## Session rules` in the session `DESIGN.md` (context-lock Step 6.6),
+  and the user approves or corrects them at the Gate 1 stop. A default changed
+  there is checked at its session answer everywhere downstream. Lines in a
+  surface file, the patterns file or a technique recipe are defaults too:
+  where one collides with a session rule, the session rule wins.
+- A floor is never changed by the scenario, the brief or the model. Only the
+  user can grant an exception: in their own words in the session, or by
+  confirming at Gate 1 a contract value that collides with it (raised there
+  as a contract gap). The exception is written in `docs/decisions.md` with
+  the rule id, the scope (this session, this brand) and the user's words.
 - A reference the user supplied (a screenshot or a URL) is their words for
   the values Gate 1 measured from it. Where a measured value collides with
   one of these style lines, the measured value wins without a question:

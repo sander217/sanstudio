@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.3.2
+  version: 3.4.0
   suite: sanstudio
   gate: "3"
 ---
@@ -40,6 +40,8 @@ file from that.
 ## ⛔ HARD LAYOUT CONSTRAINTS — READ BEFORE ANY HTML
 
 These rules override all other layout decisions. Violating any = regenerate.
+A rule the session changed under `## Session rules` is read at its session
+answer.
 
 The ten rules keep their numbers across files. Rules 2, 5 and 7 are here.
 The other seven are web rules and sit in the web surface file. A mobile app
@@ -175,14 +177,22 @@ ask — do not silently deviate.
 
 Independently of the sources above, load two more files:
 
-1. `skills/design-lock/references/craft-rules.md`. Every rule id in it
-   (`CR-*`, `UI-*`) is a hard constraint on par with the visual contract. It
-   is the same for every brand and the user cannot loosen it in a session;
-   an exception needs their words and a line in `docs/decisions.md`. Read
-   `craft_profile` and `contract_overrides` from the CONTEXT-LOCK block: on
-   `operate` the `CR-OPERATE` lines replace the editorial spacing, type and
-   label numbers, and every rule id under `## Contract overrides` in the
-   session DESIGN.md takes the measured reference value instead.
+1. `skills/design-lock/references/craft-rules.md`. Its floors are hard
+   constraints on par with the visual contract; an exception needs the user's
+   words and a line in `docs/decisions.md`. Every other rule id (`CR-*`,
+   `UI-*`) is built and checked at the answer this session set. Read
+   `craft_profile`, `contract_overrides` and `session_rules` from the
+   CONTEXT-LOCK block: on `operate` the `CR-OPERATE` lines replace the
+   editorial spacing, type and label numbers, every rule id under
+   `## Contract overrides` in the session DESIGN.md takes the measured
+   reference value, and every rule id under `## Session rules` takes its
+   session answer. A rule listed in neither holds as written. The lines of
+   the surface file, the Hi-Fi Fill and Anti-Slop lists, the patterns file
+   and a technique recipe are defaults in the same sense: where one collides
+   with a session rule, the session rule wins. If the build shows that a
+   default Gate 1 kept is wrong for the scenario, add its `Changed` line with
+   the scenario fact, marked `(added at Gate 3)` (see "Amending the session
+   `DESIGN.md`"), instead of bending it silently.
 2. The taste overlay: `.sanstudio/taste.yml` (Harness shape: `intent` is the
    Overview, `signatureTraits` are Do lines, `avoid` are Don't lines) or
    `.sanstudio/TASTE.md`, else the user's `TASTE.md` in the working directory,
@@ -349,6 +359,9 @@ Mobile app: the device table and the default device are in the mobile surface fi
 PRIMARY (will generate hi-fi): Default, [others]
 SECONDARY (document in spec): [list]
 ```
+
+The states the `Unattended` and `A slip costs` lines of `## Session rules`
+name belong in this matrix: build the ones that change what the screen says.
 
 ---
 
@@ -560,7 +573,8 @@ no framework. Principles, not libraries (`CR-MOTION-001` to `003`):
 The micro-signals that make a screen read as machine-made. Hi-Fi Fill catches
 empty wireframes; this catches filled-but-fake output. Any hit: strip it and
 regenerate that element. Each line cites its craft rule so the decision record
-can name it.
+can name it. A line whose rule id sits under `## Session rules` is read at its
+session answer.
 
 ```
 □ Eyebrow above a heading ("WHY US", "01 · Capabilities", "00 / INDEX");
@@ -632,7 +646,7 @@ Do NOT ship wireframe-level output under a hi-fi label.
 □ Avatars where users/entities appear: colored-bg initial OR real photo (Operate: variant in its surface file)
 □ Empty-state (if applicable) uses illustration, not blank canvas
 □ Every reference comment (<!-- REF: ... -->) has a matching implemented section
-□ Every craft rule id has been checked against the output (UI-PILL-001: no dots in chips; UI-STROKE-001: no bordered cards or chips)
+□ Every craft rule id has been checked against the output at this session's values (UI-PILL-001: no dots in chips; UI-STROKE-001: no bordered cards or chips)
 □ Every TASTE.md Do/Don't has been checked against the output
 ```
 
@@ -704,7 +718,7 @@ QA CHECKLIST:
 - States: primary hi-fi'd, secondary in spec
 - Interactive: all elements functional
 - Layout (web): no annotations on the page, hero ≤5 elements, no unjustified grids,
-  section gaps ≥64px, no 50/50 splits (Operate: `CR-OPERATE` spacing instead)
+  section gaps ≥64px, no 50/50 splits (Operate: `CR-OPERATE` or session spacing instead)
 - Mobile app: the app lines of this checklist are in the mobile surface file
 - Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or source.unsplash.com;
   SVG icons via Iconify API, or inline SVG on the offline path (Step 9), zero emoji in UI, alt text on all images
@@ -767,7 +781,10 @@ at most; the rest goes to the user and stays in `docs/review.md`.
 **Amending the session `DESIGN.md` during the build.** When a craft rule or
 the review forces a token or component change, change `DESIGN.md` first, add
 one line per change to `docs/decisions.md`, then re-run the lint. The mockup
-never carries a value `DESIGN.md` does not.
+never carries a value `DESIGN.md` does not. A default the build has to move
+for the scenario goes the same way: its `Changed` line and scenario fact are
+written under `## Session rules` first, marked `(added at Gate 3)` and listed
+in the DESIGN-LOCK block.
 
 ```
 REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> · P0 <n> · P1 <n> · disposition <word>
@@ -847,6 +864,7 @@ references_used: [list of reference IDs, or "none-available"]
 craft_rules_checked: [N]
 taste_rules_applied: [N or "template-defaults"]
 craft_exceptions: [rule ids approved by the user, or none]
+session_rules_added: [rule ids Gate 3 added under Session rules after the Gate 1 stop, or none]
 qa_status: all-clear|warnings|fixed
 review_method: subagent|degraded-single-context|degraded-no-render
 review_disposition: ship|fix
@@ -888,7 +906,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 
 ---
 17. **Anti-slop pass is mandatory.** Run Step 11 before showing any mockup. Every hit cites a craft rule id; tells get stripped, not shipped. Filled-but-fake fails like empty.
-18. **Craft defaults defer to the contract.** A `(default)` line in craft-rules.md (no bento, accent under 5%, a face chosen from the brief) applies only when DESIGN.md, TASTE.md and the visual contract are silent. A specified value is exact and binding; a ban (gradient text, purple gradients, eyebrows, dots in chips, text flush to an edge) is never overridden by the brief or by you. Two things do change which numbers apply: the Operate profile (`CR-OPERATE`) on work surfaces, and the rule ids a supplied reference overrides, listed under `## Contract overrides` in DESIGN.md.
+18. **Craft defaults defer to the contract.** A `(default)` line in craft-rules.md (no bento, accent under 5%, a face chosen from the brief) applies only when DESIGN.md, TASTE.md and the visual contract are silent. A specified value is exact and binding; a floor (gradient text, purple gradients, dots in chips, text flush to an edge, contrast) is never overridden by the brief or by you. Three things do change which numbers apply: the Operate profile (`CR-OPERATE`) on work surfaces, the rule ids a supplied reference overrides (`## Contract overrides` in DESIGN.md), and the rule ids Gate 1 changed for the scenario (`## Session rules`).
 19. **Copy is real, not slop.** No fake-perfect numbers, no Acme/Nexus names, no Elevate/Seamless filler verbs, zero em-dashes on canvas. Re-read every visible string before shipping.
 20. **Motion must be motivated.** Every animation communicates one thing or it's cut. Honor `prefers-reduced-motion`, animate transform/opacity only, never ship half-built motion.
 21. **Affordances trace to the brief, not the reference.** Borrow a reference's layout grammar (full-bleed feed, right rail, bottom sheet), never its default action set. A "TikTok-style" brief does not authorize follow / duet / stitch unless the brief asks for them. When the brief names an action, implement that exact verb — substituting the platform's nearest default (e.g. "看原作者" rendered as "+follow") is scope creep and a likely model mismatch (follow-graph vs attribution). Every button maps to a requirement or it's cut. (`CR-FINISH-003`)

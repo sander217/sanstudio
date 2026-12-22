@@ -9,7 +9,7 @@
 | 關 | skill | 回答的問題 | 產出 |
 |---|---|---|---|
 | G0 | research-synthesis | 用戶為什麼要這個，證據撐得住什麼，還不知道什麼 | `research/report.md` |
-| G1 | context-lock | 做給誰、哪種 surface、哪些顏色和字體 | `DESIGN.md` |
+| G1 | context-lock | 做給誰、哪種 surface、哪些顏色和字體、這個情境用哪些規則 | `DESIGN.md` |
 | G2 | direction-lock | 三種解法，每個都對應一條研究發現 | `html/directions/` |
 | G3 | design-lock | 選定的解法長什麼樣，真內容，lint 通過 | `html/`、`review/` |
 | G4 | production-lock | 工程師開工需要的一切 | `docs/` |
@@ -56,8 +56,8 @@ G3 的精修動詞：`ITERATE polish|bolder|quieter|distill|harden|clarify|types
 
 ## 哪些是鐵律，哪些是你的
 
-- `skills/design-lock/references/craft-rules.md` 是跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001`（chip 裡不放圓點）、`UI-STROKE-001`（card 不加框線）。每個品牌都適用。dashboard、工具、側欄這類工作介面有自己的一組（`CR-OPERATE`）：列高更緊、字級更小、分組標籤可以大寫加字距、數字欄對齊，取代編輯式的留白數字。你給的參考圖量出來的值優先於風格類規則，每一處衝突都會記下來。Icon 沿用類別裡大家認得的畫法（`UI-ICON-002`）；taste 檔的 `## Showcase` 一節決定成品截圖怎麼展示。其他例外必須你開口，並記進 `docs/decisions.md`。
-- `TASTE.md` 是你的品牌。session 的 `DESIGN.md` 可以覆蓋它的 token，工藝規則蓋過兩者。
+- `skills/design-lock/references/craft-rules.md` 是跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001`（chip 裡不放圓點）、`UI-STROKE-001`（card 不加框線）。其中少數是底線，每個品牌、每個情境都成立（對比、真實內容、觸控目標）。其餘是預設值：Gate 1 會依情境調整（邊走邊看的手機、五公尺外的螢幕、給手不穩的人用的 app），每一條改動連同逼它改的情境事實，列在 session `DESIGN.md` 的 `## Session rules`，由你核可。dashboard、工具、側欄這類工作介面有自己的一組（`CR-OPERATE`）：列高更緊、字級更小、分組標籤可以大寫加字距、數字欄對齊，取代編輯式的留白數字。你給的參考圖量出來的值優先於風格類規則，每一處衝突都會記下來。Icon 沿用類別裡大家認得的畫法（`UI-ICON-002`）；taste 檔的 `## Showcase` 一節決定成品截圖怎麼展示。其他例外必須你開口，並記進 `docs/decisions.md`。
+- `TASTE.md` 是你的品牌。session 的 `DESIGN.md` 可以覆蓋它的 token，工藝規則的底線蓋過兩者。
 
 ## 產出格式
 

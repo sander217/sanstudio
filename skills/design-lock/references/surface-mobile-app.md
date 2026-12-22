@@ -6,6 +6,11 @@ too, before any app HTML: it holds the components, the CSS and the phone
 frame. Every section names the core step it belongs to, and step numbers are
 the core's. Rules stated in the core are not repeated here.
 
+The lines here are defaults for a phone app used the usual way. Where
+`## Session rules` in the session `DESIGN.md` changed one for the scenario (no
+tab bar, a larger target, the main action placed elsewhere), the session
+answer holds, including over a line marked mandatory.
+
 When the app's visitor mode is Operate, read
 `skills/design-lock/references/surface-operate.md` as well.
 
@@ -75,9 +80,10 @@ A7. **Phone frame is mandatory.** Every app mockup wraps in a CSS phone frame
 
 ### Load order
 
-1. Read `skills/design-lock/references/craft-rules.md` (**BINDING**, every rule id) and
-   the user's `TASTE.md` (defaults plus their Do's and Don'ts). Treat each rule as a
-   hard constraint on par with the visual contract.
+1. Read `skills/design-lock/references/craft-rules.md` and the user's `TASTE.md`
+   (defaults plus their Do's and Don'ts). Floors are hard constraints on par with the
+   visual contract. Every other rule id, and every line in this file, holds unless
+   `## Session rules` in the session `DESIGN.md` changed it for the scenario.
 2. Read `skills/design-lock/references/INDEX.md` — find the 2–3 most relevant entries
    by matching (in priority order):
    - `industry` (from CONTEXT-LOCK)

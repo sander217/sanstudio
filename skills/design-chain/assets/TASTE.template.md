@@ -4,7 +4,9 @@ name: My Brand Taste
 description: |
   Your brand's taste, loaded by Gate 3 as defaults. Copy this file to TASTE.md
   in your project root and edit. The session DESIGN.md overrides any token here.
-  Craft rules (skills/design-lock/references/craft-rules.md) always apply on top.
+  Craft floors (skills/design-lock/references/craft-rules.md) always apply on top.
+  Gate 1 may change a line here for a scenario fact and lists it under
+  "Session rules" in the session DESIGN.md for you to correct.
 colors:
   # Neutral surfaces. Avoid pure #000; pure #fff only as a light surface,
   # never as text.
