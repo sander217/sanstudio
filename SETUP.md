@@ -212,7 +212,7 @@ mockup 是提案預覽，不是產品程式碼。鏈路永遠不寫你的產品 
 
 兩層規則疊在每個 session 上：
 
-- `skills/design-lock/references/craft-rules.md`：跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001` chip 任何狀態不放圓點、`UI-STROKE-001` card 和 chip 不用框線當邊界、`CR-COLOR-001` 每屏至多三色、`CR-CONTENT-001` 只用真內容。所有品牌都適用。Operate 畫面（dashboard、工具、側欄這類元件）改用 `CR-OPERATE` 那一組密度、字級和標籤規則。你給參考圖時，量出來的值優先於風格類規則，衝突列在 session `DESIGN.md` 的 `## Contract overrides`。要其他例外必須你開口說，鏈路會把規則編號記進 `docs/decisions.md`。
+- `skills/design-lock/references/craft-rules.md`：跨品牌的工藝規則，每條有編號，例如 `UI-PILL-001` chip 任何狀態不放圓點、`UI-STROKE-001` card 和 chip 不用框線當邊界、`CR-COLOR-001` 每屏至多三色、`CR-CONTENT-001` 只用真內容。所有品牌都適用。Operate 畫面（dashboard、工具、側欄這類元件）改用 `CR-OPERATE` 那一組密度、字級和標籤規則。你給參考圖時，量出來的值優先於風格類規則，衝突列在 session `DESIGN.md` 的 `## Contract overrides`。Icon 沿用類別慣例的畫法（`UI-ICON-002`），列裡的小圖要不靠圖例就看得懂（`CR-OPERATE-006`）。taste 檔可以加 `## Showcase` 一節，指定成品截圖的展示方式，例如放在抽象背景上。要其他例外必須你開口說，鏈路會把規則編號記進 `docs/decisions.md`。
 - `TASTE.md`：你的品牌。可以比鐵律更嚴，不能更鬆。
 
 想加自己的規則，寫進 `TASTE.md` 的 `## Do's and Don'ts`，一行一條，寫得像 lint rule：「Don't 用陰影分隔 card，用底色差」比「我喜歡乾淨」有用。

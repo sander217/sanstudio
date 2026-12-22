@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.3.0
+  version: 3.3.1
   suite: sanstudio
   gate: "1"
 ---
@@ -676,7 +676,7 @@ product_md: .sanstudio/PRODUCT.md | PRODUCT.md | none
 design_system_digest: [JSON] | none
 design_system_ref: <name> | <name1>+<name2> | .sanstudio/DESIGN.md | none   # library name(s) under design-systems/, or the project contract
 contract: .sanstudio (<brand>[/<product>], design <ref>, qa <N> gates, memory <N> accepted) | none
-visual_contract: {"extraction":"measured|css|estimated","bg_primary":"#hex","bg_secondary":"#hex","accent_primary":"#hex","accent_secondary":"#hex|none","text_primary":"#hex","text_secondary":"#hex","cta_color":"#hex","hairline":"rgba|none","heading_font":"family","body_font":"family","heading_weight":N,"heading_type":"size/line-height tracking","body_type":"size/line-height tracking","radius":{"control":"Npx","card":"Npx"},"hover":"change duration easing","max_width":"Npx","hero_pattern":"type","section_gap":"Npx","rules":["list"],"excluded_colors":["list"]} | none
+visual_contract: {"extraction":"measured|css|estimated|invented","bg_primary":"#hex","bg_secondary":"#hex","accent_primary":"#hex","accent_secondary":"#hex|none","text_primary":"#hex","text_secondary":"#hex","cta_color":"#hex","hairline":"rgba|none","heading_font":"family","body_font":"family","heading_weight":N,"heading_type":"size/line-height tracking","body_type":"size/line-height tracking","radius":{"control":"Npx","card":"Npx"},"hover":"change duration easing","max_width":"Npx","hero_pattern":"type","section_gap":"Npx","rules":["list"],"excluded_colors":["list"]} | none
 design_md_path: <output-root>/sessions/<slug>/DESIGN.md | none
 research_lock: [finding ids cited, e.g. C1,C3] | none
 design_md_lint: {"errors":N,"warnings":N,"blocking_failures":["list"]} | none

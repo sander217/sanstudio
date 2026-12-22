@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.3.0
+  version: 3.3.1
   suite: sanstudio
   gate: "2"
 ---
@@ -115,18 +115,22 @@ Category default: [from CONTEXT-LOCK, sharpened]
 Predictable opposite: [the reflexive escape from it]
 Mechanism: [the product's mechanism in one sentence]
 Audience scene: [where and how they meet this surface]
+First idea: [what came to mind first, and what replaced it]
 ```
 
 Neither rut line may become a direction, and no direction may land in a
 `CR-WORLD-001` cluster unless the brief, taste or contract asks for it. On
 the component axis the Baseline is the category's usual structure on
-purpose and is exempt from this line; Colour-led and Concept are not.
+purpose and is exempt from this line; Colour-led and Concept are not. On
+convention work (Step 3) neither rut line applies to the metaphors.
 
 For `world` scope, and `surface` scope when the structure is genuinely open,
 build the candidate pool (`modes.md` § Candidate pool and spread): five to seven
 things the audience knows by heart, each with why it can carry the mechanism
 and how it looks, ordered by resonance, at most one spent on the brief's
-literal metaphor. Choose three by spread: top third, middle, far end.
+literal metaphor. Choose three by spread: top third, middle, far end. When
+the far end cannot carry the mechanism, say so in one line and take the
+next one in; never show a candidate you would not build.
 
 ## Step 3: Three Directions
 
@@ -153,6 +157,18 @@ Leave the `A only` fields
 (What it cuts, Design debt) out of the per-direction format, which names the
 three Baseline, Colour-led and Concept. Invention scope still decides whether
 the world (palette, type, voice) is open; the structure stays the category's.
+
+**Convention work.** When the deliverable is read by convention (an icon
+set, pictograms, map markers, a symbol legend, status glyphs), the
+category's usual answer is the right answer: a person recognises an icon
+because it is the picture everyone already uses (`UI-ICON-002`). On this
+work the rut lines and "Discard the first idea" do not apply to the
+metaphors, and the candidate pool is skipped (`candidate_pool: none`). The
+three directions keep the same metaphors and differ in the drawing: grid
+and stroke, outline or solid or duotone, corners and terminals, how state
+is shown. A concept the category has no picture for takes the nearest
+familiar one plus its label. Inventing a private symbol language is the
+failure here.
 
 **Discard the first idea.** Before writing a direction, name the first idea
 that came to mind for it. If a direction is that idea, assume every other
@@ -211,6 +227,7 @@ After all three, give your recommendation, a hybrid or a starting point, not "pi
 
 Three directions that differ only in color, radius or type are one direction.
 If two share the same `Differs on` axis and layout, replace one before showing them.
+On convention work the three differ in drawing only, by design.
 On the component axis the three share a structure by design and differ in
 finish, colour and idea instead; this check does not apply there.
 
@@ -250,7 +267,7 @@ responsive, micro-interactions.
 
 ### Technical Requirements
 
-Single HTML, system fonts, grayscale palette, accent blue for interactive only.
+Single HTML, system fonts, grayscale palette, one accent for interactive only (the session's primary, or a plain blue when none is locked).
 
 ---
 
@@ -301,7 +318,7 @@ DONE WHEN: [review disposition ship, craft rules checked, risks named]
 ---DIRECTION-LOCK---
 schema: 2.0
 chosen_direction: [name]
-direction_type: MVP|IDEAL|CREATIVE|HYBRID|BASELINE|COLOUR-LED|CONCEPT
+direction_type: MVP|IDEAL|CREATIVE|HYBRID|BASELINE|COLOUR-LED|CONCEPT|DRAWING
 core_decisions: [JSON array]
 feasibility: GREEN|YELLOW|RED
 key_constraint: [one line]

@@ -142,6 +142,13 @@ recommended), Colour-led (one main colour carries the surface) and Concept
 other model too. Name it and replace it. Briefs written for other agents carry
 no example directions, because examples get copied.
 
+**Convention work.** An icon set, pictograms, map markers or any symbol a
+person reads by convention is the other exception, and it runs the opposite
+way: the familiar picture is the answer (`UI-ICON-002`). The rut and the
+first-idea rule do not apply to its metaphors. Its three directions differ
+in drawing (stroke, fill, corners, how state shows), never in what each
+icon depicts.
+
 ## Direction contract
 
 When the user locks a direction, Gate 2 writes six short blocks, about 150 words in all, into the direction brief and the `---DIRECTION-LOCK---` block.

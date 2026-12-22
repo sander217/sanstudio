@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.3.0
+  version: 3.3.1
   suite: sanstudio
   gate: "3"
 ---
@@ -297,8 +297,9 @@ The rules below apply only when YOU are choosing because the contract is silent.
 These apply only to values the DESIGN.md / visual contract does NOT specify. Contract
 hexes are exact and binding — never "improve" them with these defaults.
 
-- **No pure `#000000`, no pure `#ffffff`.** Pure values kill depth. Use off-black
-  (`#0a0a0b`–`#111`) and off-white (`#fafafa`–`#f7f7f5`). (`CR-COLOR-003`)
+- **No pure `#000000` anywhere, no pure `#ffffff` as text.** Use off-black
+  (`#0a0a0b` to `#111`). Pure white is allowed as a light surface; the rest of the
+  neutral ladder is tinted. (`CR-COLOR-003`)
 - **Max 1 accent color, used page-wide.** Once chosen, the accent appears the same
   everywhere — a warm-grey page does not grow a blue CTA in section 7. Saturation < 80%.
 - **No AI-purple default.** Skip the reflexive purple/blue-glow button gradient. Pair a
@@ -310,7 +311,10 @@ hexes are exact and binding — never "improve" them with these defaults.
 
 ### Technique Database (if available)
 Read `skills/design-lock/design-techniques-db.md`. Match 1-2 screen-level techniques.
-Emit `🎯 TECHNIQUE MATCH` block. These are binding layout constraints.
+Emit `🎯 TECHNIQUE MATCH` block. A matched technique is a recipe for execution.
+The direction contract decides the layout, and the craft rules, the session
+`DESIGN.md` and the taste file outrank every recipe line. A technique whose
+layout is the category default Gate 2 refused is skipped, and the skip is noted.
 
 Also pull from its **Component Recipes** (R1-R11) — cross-cutting, exact-value craft
 (off-black body, muted-pastel tag pairs, quiet card, Double-Bezel, button-in-button,
@@ -473,7 +477,7 @@ SECONDARY (document in spec): [list]
 
 ---
 
-## Step 7: Image Strategy (MANDATORY — replaces old Step 0.5)
+## Step 7: Image Strategy (MANDATORY where the surface has image slots)
 
 Images are mandatory where the surface has image slots (a hero, a product
 shot, people, places). An Operate surface often has none: its visuals are its
@@ -624,6 +628,15 @@ Before generating HTML, plan every visual slot:
 **NEVER use emoji as icons.** Emoji are not icons. Using 🦷 or 📅 in a UI mockup is
 a credibility destroyer. Always use SVG icons.
 
+Icons are read by convention (`UI-ICON-002`): use the picture the category
+already uses for each concept, and keep the label beside any icon whose
+concept has no established picture.
+
+**When the deliverable is an icon set:** list the concepts first and write
+the conventional picture beside each one before drawing. Show every icon at
+its smallest shipped size and at one larger size, with its name. Build a
+labels-off state (`#labels=off`) for the review's recognition test.
+
 ### Offline or self-contained: inline SVG
 
 When the brief asks for one self-contained file, or the runtime has no network,
@@ -733,7 +746,8 @@ split into intentional lines, add breathing room around the block.
 - Visual contract colors and fonts (exact values from Gate 1)
 - Interactive elements must work: tabs switch, toggles toggle, sliders slide
 - Images via image_search URLs or CSS fallback (no gray rectangles)
-- Annotations layer collapsed by default, toggled via floating button
+- No annotations layer in the mockup: notes, tokens and the contract live in
+  `docs/`, not on the page (`CR-FINISH-003`)
 - Dark mode toggle if applicable
 ```
 
@@ -864,6 +878,12 @@ can name it.
 □ Cramped page: gutters under 16px on phone, sections under 120px apart on web  CR-SPACE-001
 □ Operate surface spaced like a poster: rows over 40px on desktop, cards padded
   32px or more inside a panel, display-size labels, one size for everything    CR-OPERATE-001 / 003
+□ Row meter or sparkline nobody can read without a legend, or under 40px wide   CR-OPERATE-006
+□ Row paints hover but only a link inside it responds to the click             CR-OPERATE-002
+□ Group label dressed as an eyebrow, or nav items set in uppercase              CR-OPERATE-004
+□ Figures in rows not tabular, louder than their label, or on a ragged edge     CR-OPERATE-005
+□ Invented icon metaphor where the category already has a picture; an icon
+  for a concept with no convention shown without its label                    UI-ICON-002
 □ Affordance the brief never asked for, imported from the reference platform
   ("TikTok-style" feed shipping follow / duet / stitch)                         CR-FINISH-003
 □ Browser defaults left on selection, caret, focus ring, scrollbar              CR-FINISH-001
@@ -895,10 +915,11 @@ Do NOT ship wireframe-level output under a hi-fi label.
   figure, a word or one count badge)
 □ Typography has ≥3 hierarchy levels — e.g. 48 / 24 / 16 / 12 (Operate: 20 / 14 / 12 / 11)
 □ Brand accent color appears ≥3 places — CTA + header + icon + active state
-  (Persuade and app. On Operate the accent is spent on signal only, CR-COLOR-004;
-  count it as passed when every use has a signal role)
+  (Persuade and app. On Operate the accent is spent on signal, CR-COLOR-004, and
+  one declared shell surface, a rail or a header, may carry it too; count it as
+  passed when every other use has a signal role)
 □ Zero gray placeholder rectangles — use real image or redesign section
-□ Avatars where users/entities appear — colored-bg initial OR real photo
+□ Avatars where users/entities appear: colored-bg initial OR real photo (Operate: neutral-tone initials)
 □ Empty-state (if applicable) uses illustration, not blank canvas
 □ Every reference comment (<!-- REF: ... -->) has a matching implemented section
 □ Every craft rule id has been checked against the output (UI-PILL-001: no dots in chips; UI-STROKE-001: no bordered cards or chips)
@@ -972,8 +993,8 @@ QA CHECKLIST:
 - Components: identical across screens
 - States: primary hi-fi'd, secondary in spec
 - Interactive: all elements functional
-- Layout (web): annotations hidden, hero ≤5 elements, no unjustified grids,
-  section gaps ≥64px, no 50/50 splits
+- Layout (web): no annotations on the page, hero ≤5 elements, no unjustified grids,
+  section gaps ≥64px, no 50/50 splits (Operate: `CR-OPERATE` spacing instead)
 - Layout (app): phone frame present, safe areas clear, tab bar ≤5 items,
   one purpose per screen, no web hero/section patterns
 - Touch targets (app): all ≥ 44x44pt, spacing ≥ 8pt between targets
@@ -1039,9 +1060,41 @@ marked `DEGRADED`), then act on the disposition: `recapture`, `rebuild`, `fix`
 (P0 and P1, then a verdict pass on those fixes only) or `ship`. Two fix rounds
 at most; the rest goes to the user and stays in `docs/review.md`.
 
+**Amending the session `DESIGN.md` during the build.** When a craft rule or
+the review forces a token or component change, change `DESIGN.md` first, add
+one line per change to `docs/decisions.md`, then re-run the lint. The mockup
+never carries a value `DESIGN.md` does not.
+
 ```
 REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> · P0 <n> · P1 <n> · disposition <word>
 ```
+
+## Step 13.6: Showcase Capture (when a capture is shown to the user)
+
+The review captures are evidence: the raw surface, edge to edge, nothing
+added. The picture the user is shown is presentation. It is made after the
+review, from the reviewed file, and never replaces a review capture.
+
+- Read the `## Showcase` section of the taste file (or of the `.sanstudio/`
+  contract) and follow it. With no such section, show the plain capture and
+  skip the rest of this step.
+- When the taste asks for a backdrop, build `<session>/review/showcase.html`:
+  the backdrop fills the page and the mockup sits on it in an `iframe` at its
+  real size, unaltered, with a small radius and a soft shadow so it reads as
+  a window. A phone screen sits in a plain bezel. Capture the page at 2x as
+  `review/showcase.png`, using the headless command in `review.md` § 1. Leave
+  about 120px of backdrop on each side (a 1680x1100 page for a 1440x900
+  mockup).
+- Backdrop source, in order: an image the user supplied; an image tool the
+  runtime has, asked for an abstract subject with no objects or text;
+  otherwise draw it in CSS and SVG, which needs no network: a few large
+  blurred color fields taken from the session palette over a dark or light
+  base, plus a fine grain.
+- The backdrop stays quieter than the design: no text, no objects, nothing
+  that competes. It never enters the mockup, and the craft rules on
+  gradients, glow and color count do not judge it.
+- A sheet that compares several outputs side by side uses a plain neutral
+  ground. A backdrop there gets in the way of comparing.
 
 ---
 
@@ -1059,7 +1112,7 @@ Screens, states, viewport, dark mode, DS, and what NOT to change
 
 ## Step 15: Final Gate
 
-Present outputs. "Confirm, or adjust?"
+Present outputs, leading with the showcase capture when Step 13.6 made one. "Confirm, or adjust?"
 
 After the user confirms the prototype, offer the next altitude when the chain is not
 already on the major lane:
@@ -1093,7 +1146,8 @@ craft_exceptions: [rule ids approved by the user, or none]
 qa_status: all-clear|warnings|fixed
 review_method: subagent|degraded-single-context|degraded-no-render
 review_disposition: ship|fix
-review_score: [total]/[max]
+review_score: [total]/[max]   # from the full review, before fixes
+showcase: [review/showcase.png, or none]
 open_issues: [P2/P3 count; P0/P1 must be 0 or listed as user-approved]
 hifi_fill_status: all-pass|regenerated-N-times
 iteration_rounds: [N]

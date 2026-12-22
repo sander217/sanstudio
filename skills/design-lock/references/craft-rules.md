@@ -41,7 +41,8 @@ reviewer can verify on a render.
   page cannot do without becomes a visible labelled slot ("Venue to be
   announced", muted, dashed outline), at most two per page. Sample data inside
   a product UI is invented but plausible: organic figures that add up across
-  the screen, invented names, `example.com`. It never states a fact about the
+  the screen, invented names, `example.com` addresses and phone numbers from
+  a reserved range (555 0100 to 555 0199). It never states a fact about the
   client (their revenue, their customers, their results).
 - `CR-CONTENT-006` No div-built fake screenshots. A product preview is a real
   screenshot, a real mini component or photography, never styled rectangles
@@ -107,7 +108,7 @@ reviewer can verify on a render.
   Semantic colors (success, danger, warning) do not count but stay restrained.
   A color that only marks state (an alert, a value over its limit) is semantic
   wherever it appears; the accent is the one color that marks interaction or
-  identity.
+  identity. Tints and shades of one hue count as that one color.
 - `CR-COLOR-002` Body text contrast is WCAG AA or better (4.5:1 for body; 3:1 for large text, icons, focus indicators and input borders). Low-contrast grey body text is a
   failure. Grey text never sits on a colored surface; tint secondary text from
   the surface or foreground hue.
@@ -147,7 +148,7 @@ reviewer can verify on a render.
 - `CR-LAYOUT-003` Bento grids only when requested `(default)`. Default to single
   column, asymmetric or editorial composition. A web page has a primary axis
   (weighted left, right, top or bottom); centering everything means no choice was made.
-- `CR-LAYOUT-004` The surface ladder: whitespace, then a hairline, then a tinted panel without an outline, then a card, which gets an outline or a shadow but not both. Use
+- `CR-LAYOUT-004` The surface ladder: whitespace, then a hairline, then a tinted panel without an outline, then a card, which is set apart by its surface tone or one soft shadow, never by an outline (`UI-STROKE-001`). Use
   the lowest rung that works. Never a card inside a card, never white cards on
   a tinted page, never a bordered box inside a well, never a colored left
   border thicker than 1px on a card, list item or callout. Card radii 12 to
@@ -214,11 +215,14 @@ labels too large to rank, cards padded like posters.
   (`CR-SPACE-002`, `UI-TAB-001`) and the spacing scale (`CR-LAYOUT-006`) still
   hold. In rows under 32px the label's top and bottom inset may drop to 6px;
   the 8px left and right inset holds, and on Operate it replaces the 12px
-  web-nav figure in `UI-TAB-001`. Touch surfaces keep 44px targets.
+  web-nav figure in `UI-TAB-001`. Touch surfaces keep 44px targets. Chart
+  lanes and plot areas are sized by their data, not by this row range.
 - `CR-OPERATE-002` Targets. On a pointer-only desktop surface, a row of 28px
   or more meets the target size by its own height (WCAG 2.2 criterion 2.5.8
   asks for 24px), so the transparent 44px inset in `UI-TAB-001` is not
-  needed. Anything a finger can reach keeps 44px.
+  needed. Anything a finger can reach keeps 44px. A row that paints a hover
+  or active state is itself the target: the whole painted box responds, not
+  a link inside it.
 - `CR-OPERATE-003` Type. Five sizes at most. Interface text sits between 11
   and 14px, with one larger size (about 20px) for the product name or the
   figure the screen is about; the dense body floor in `CR-TYPE-004` (13px for
@@ -234,6 +238,11 @@ labels too large to rank, cards padded like posters.
   labels use tabular figures or the mono face, sit in a quieter ink than the
   label they belong to and share one right edge. This is measurement, which
   `CR-TYPE-006` allows.
+- `CR-OPERATE-006` Marks in rows. A meter, sparkline or timeline drawn inside
+  a row is read at a glance or it is noise. It shows one quantity on one
+  scale shared by every row, its figure is printed beside it, and it is at
+  least 40px wide. If a person needs a legend or a caption to decode it, drop
+  the mark and keep the number.
 
 ## Controls
 
@@ -268,6 +277,14 @@ labels too large to rank, cards padded like posters.
   and shares one optical center. The pair is centered in its hit area without
   moving the control from its intended horizontal position. Holds across all
   states and text sizes.
+- `UI-ICON-002` An icon is read by convention, so it is not the place to
+  invent. Where the category already has a picture for a concept (a gear for
+  settings, a bell for alerts, a sun for solar, a battery for storage), draw
+  that picture. A set's character lives in the drawing (grid, stroke,
+  corners, terminals, fill), never in a new metaphor. A concept with no
+  established picture takes the nearest one people already know and always
+  appears with its text label. Test: cover the labels; an icon a newcomer
+  cannot name is redrawn or gets its label back.
 - `UI-EDGE-001` Controls and their opened menus keep a usable gutter from the
   viewport, safe area and container edges. Use one spacing token per layout
   context, not per-control margins. Menus flip, shift or constrain near an
@@ -340,6 +357,9 @@ labels too large to rank, cards padded like posters.
 
 ## How gates use this file
 
+- These rules judge the mockup. A showcase backdrop (design-lock Step 13.6)
+  is presentation behind a capture, so the gradient, glow and color-count
+  lines do not apply to it, and it never enters the mockup.
 - Gate 3 loads it in Step 2.5, runs the Anti-Slop Pass (Step 8.5) against the
   `CR-COPY`, `CR-TYPE-005`, `CR-COLOR-005`, `CR-LAYOUT-005`, `CR-SPACE-002`,
   `UI-TAB-001` and `CR-FINISH` lines, and checks every id in the final QA

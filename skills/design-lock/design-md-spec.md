@@ -1,6 +1,6 @@
 # DESIGN.md Format (adapted for sanstudio)
 
-> Source: [google-labs-code/design.md](https://github.com/google-labs-code/design.md) . Adapted for the 3-gate pipeline. Distilled essence, not the full spec.
+> Source: [google-labs-code/design.md](https://github.com/google-labs-code/design.md). Adapted for sanstudio's gates. Distilled essence, not the full spec.
 
 DESIGN.md is the **shared visual-system language** between Gate 1, Gate 2, Gate 3.
 Gate 1 emits one. Gate 3 reads it. TASTE.md and craft-rules.md are shaped like one.

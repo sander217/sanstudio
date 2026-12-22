@@ -25,13 +25,20 @@ at the sizes it ships at:
 - Mobile app: the declared device at its point size (390 x 844 by default),
   each key screen.
 - The user's own viewport, when the host reports it.
+- An icon set: one more capture with every label hidden, at the smallest
+  size the icons ship at, for the recognition test in the craft verdict.
 - Every interactive state the brief names (open menu, error, empty), driven,
   not imagined. Headless capture cannot click, so build each such state
   behind a hash or a class (`#state=menu`, `?site=all`) and load the page
-  straight into it for its capture.
+  straight into it for its capture. The hash calls the same handler the
+  user's click calls; a hash that paints the end state directly hides
+  behaviour bugs.
 
 Settle or disable entrance motion before capturing; an element hidden by
-animation timing reads as missing. Then open each capture once and check that it really shows the screen and state its filename says: no blank or black region, the right screen, fonts
+animation timing reads as missing. Headless virtual time can also freeze
+a CSS transition half way, so a selected state looks unselected: add
+`--force-prefers-reduced-motion` to the command or switch transitions off for
+the capture. Then open each capture once and check that it really shows the screen and state its filename says: no blank or black region, the right screen, fonts
 loaded, images loaded. An invalid capture is recaptured, never reviewed.
 
 No browser tool, but a local Chrome, Chromium or Edge binary: capture in
@@ -62,7 +69,10 @@ single component as much as for a page; cost and size are not reasons to skip
 it. Spawn it with only:
 
 - the request, the CONTEXT-LOCK summary and the direction contract;
-- the paths to `craft-rules.md`, the taste file and any `.sanstudio/` contract;
+- the paths to `craft-rules.md`, the taste file, any `.sanstudio/` contract,
+  `modes.md` and `refine.md`;
+- `docs/decisions.md`, so a recorded departure from the contract is not
+  reported as drift;
 - the HTML path and the capture paths;
 - the reference captures, when Gate 1 extracted a reference;
 - the output contract below.
@@ -101,6 +111,15 @@ own, from the captures:
   labels as `CR-OPERATE` sets them, not editorial spacing on a work surface.
 - When a reference was supplied, check `CR-FINISH-003` against it: its
   modules, content and actions must not reappear. A copied module is a P1.
+- On Operate, read every meter, sparkline or timeline drawn inside a row
+  (`CR-OPERATE-006`). Say what it shows and compare two rows without a
+  legend. One you cannot read is a P1: redraw it or keep only the number.
+- On an icon set, or any symbol read by convention, run the recognition
+  test (`UI-ICON-002`) on the unlabelled capture: write the name you would
+  give each icon before looking at its label. An icon you cannot name, for
+  a concept the category already has a picture for, is a P1. An icon for a
+  concept with no established picture passes only where its label is shown
+  beside it.
 
 Report the verdict as one word, `holds` or `gives away`, with the list.
 
@@ -169,6 +188,8 @@ gates that fail.
 **Disposition.** Exactly one: `ship`, `fix`, `rebuild` or `recapture`. A
 heuristics total never earns `ship` by itself: a visual surface ships only
 when it was rendered, the craft verdict `holds`, and no P0 or P1 is open.
+Heuristics are scored once, in the full review. A verdict pass rules on the
+fixes and does not rescore, so a report may read "24/40, then ship".
 A failing craft rule id is at least P1, so it blocks `ship`, unless
 `docs/decisions.md` records the user's exception. A failing taste line may be
 P2.

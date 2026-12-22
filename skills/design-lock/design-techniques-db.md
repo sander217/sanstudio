@@ -557,7 +557,9 @@ Format:
 #### Visual Execution
 
 On an Operate surface `CR-OPERATE` and the craft rules override every line
-below (`UI-STROKE-001`, `UI-PILL-001`, `CR-OPERATE-004`).
+below (`UI-STROKE-001`, `UI-PILL-001`, `CR-OPERATE-004`). The layout below
+(a KPI row, two charts, a table) is the category default: use it only when
+the direction contract asks for it.
 
 - **Layout:** CSS Grid 12-column. KPI summary cards top row (span 3 each, 4 cards). Chart area middle row (span 6 each, 2 charts). Data table full-width bottom row. Optional filter bar above charts.
 - **Spacing:** 24px grid gap. 20px internal padding per card. 32px between major sections (KPI row -> charts -> table). 16px between filter bar and content.
@@ -682,7 +684,7 @@ below (`UI-STROKE-001`, `UI-PILL-001`, `CR-OPERATE-004`).
 #### Visual Execution
 
 - **Layout:** Full-width table with `table-layout: fixed`. Optional sidebar filters on desktop (240px). Toolbar above table with search + bulk actions. Bulk action bar appears at bottom only when rows are selected.
-- **Spacing:** Table rows 44px height. Cell padding 12px horizontal, 0 vertical (vertically centered). 16px gap between toolbar and table. 0 gap between rows (use borders).
+- **Spacing:** Table rows 44px height (Operate on a pointer desktop: 32 to 36px, `CR-OPERATE-001`). Cell padding 12px horizontal, 0 vertical (vertically centered). 16px gap between toolbar and table. 0 gap between rows (use borders).
 - **Typography weight:** Column header 600/12px uppercase tracking 0.04em. Cell text 400/13px. Selected row count in bulk bar 600/13px. Action buttons 500/13px.
 - **Color distribution:** Alternating row backgrounds with 0.03 opacity tint. Selected rows with primary tint (opacity 0.08). Header row neutral-50 bg. Destructive actions in red, separated from regular actions. No decorative color.
 - **Component density:** Show 15-20 rows before scroll. Columns: prioritize 5-7 visible, rest in horizontal scroll or column toggle. Actions column right-aligned, icon-only for space.
