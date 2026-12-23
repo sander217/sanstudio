@@ -28,7 +28,7 @@ No G2. The fast lane does not explore alternatives; if G0 or G1 shows the approa
 
 1. G0 research, full: Explore or Evaluate as fits. With a search tool, desk research runs by default, for a real product and an invented one: the product's own public pages first, then comparable products, then the domain facts the design rests on, each source recorded with its URL.
 2. G1 context lock: full inference, `DESIGN.md` emitted, surface declared.
-3. G2 direction lock: three directions, each tied to a finding, at least one standing on named references and at least one the model's own, one recommended.
+3. G2 direction lock: three directions, each tied to a finding, at least one standing on named references and at least one the model's own (exceptions in direction-lock Step 3), one recommended.
 4. G3 design lock: the selected or combined direction, hi-fi, QA, review.
 
 ### major

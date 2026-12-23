@@ -19,12 +19,15 @@ Rules 2, 5 and 7 are in the core and apply here too. These seven complete
 the list under their original numbers.
 
 1. **Hero ≤ 5 elements above fold.** 1 bg, 1 headline, 1 subheadline (optional),
-   1 primary CTA, 1 secondary CTA (optional). Everything else scrolls.
+   1 primary CTA, 1 secondary CTA (optional). Everything else scrolls. On Persuade the
+   primary CTA may be the working action itself (a search, a short form, a bookable
+   slot: `modes.md`), and it counts as one element.
 
 Rule 2 is in the core.
 
-3. **Section gaps ≥ 64px on scrollable pages.** 80-120px for landing pages.
-   Alternate dense and spacious sections. Never stack two dense sections back-to-back.
+3. **Section gaps at the session's value.** `CR-SPACE-001` is the default (120 to
+   176px between sections on a web page) unless `## Session rules` or `## Contract overrides` changed it; never
+   under 64px. Alternate dense and spacious sections. Never stack two dense sections back-to-back.
 
 4. **No 50/50 hero splits.** Use 60/40 or 55/45 or full-bleed. 50/50 = generic.
 
@@ -78,7 +81,11 @@ For each section that needs an image, construct a specific query:
 | Feature | skip image, use SVG icon (16-24px) | — |
 | Testimonial | only a testimonial the brief supplied: its own photo, or initials (`CR-CONTENT-005`) | — |
 | Social proof | no image — text stats or simple SVG logos | — |
-| CTA | no image — gradient bg + bold text | — |
+| CTA | no image: a solid ground, or a gradient declared under `CR-COLOR-005`, with bold text | — |
+
+A photo of a person needs its source page and its licence, whichever method
+finds it (`CR-CONTENT-008`). When image search does not show them, take that
+photo from Method 2.
 
 **Embed as:**
 ```html
@@ -92,20 +99,28 @@ For each section that needs an image, construct a specific query:
 If image_search is unavailable, find one specific photo with the search or
 browse tool the runtime has. Sources, in order:
 
-1. **No copyright (CC0 or public domain).** Openverse searches these without
-   a key and returns the image address, the licence and the source page. It
-   limits requests without a key, so make a few searches, not many:
+1. **No copyright (CC0 or public domain).** Wikimedia Commons answers a
+   plain request without a key. This search returns only files with no
+   restrictions, each with its licence, its page (`descriptionurl`) and an
+   address sized near the width asked for (`thumburl`):
+
+   ```
+   https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=[subject]%20haslicense:unrestricted%20filetype:bitmap&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=LicenseShortName&iiurlwidth=1400&format=json
+   ```
+
+   Openverse searches more collections the same way, but allows ten searches
+   a day for each network address without a key. On a 429, stop and use
+   Commons:
 
    ```
    https://api.openverse.org/v1/images/?q=[subject]&license=cc0,pdm
    ```
 
-   Wikimedia Commons is the other open door: each file page states its
-   licence. Take the ones marked public domain or CC0.
-
 2. **Free licence, no credit needed:** Unsplash, Pexels, Pixabay. The
    photographer keeps the copyright; the licence is what allows the use.
-   Open the photo's own page and take the image address it serves.
+   A plain request to them is refused with a bot check, so use them only
+   when a browser tool opens their pages normally. Open the photo's own page
+   and take the image address it serves.
 
 For every photo:
 
@@ -116,13 +131,17 @@ For every photo:
   than no photo.
 - Check the address loads as an image before the capture.
 - Record it in the notes: the photo's page URL, the source and the licence.
-- A site that answers with a bot check is left alone. Use another source.
+- A bot check is never worked around, in any tool. When a site shows one,
+  use another source.
 - People in photos follow `CR-CONTENT-008`.
 
-Unsplash and Pexels addresses take a size: `?w=1400&h=800&fit=crop`.
+Size the photo in its address. Unsplash and Pexels take
+`?w=1400&h=800&fit=crop` on the bare address: drop any query the address came
+with first. A Commons address takes no suffix: use the sized `thumburl` the
+search returned, as it is.
 
 ```html
-<!-- Hero -->
+<!-- Hero (Unsplash or Pexels address) -->
 <img src="[photo address]?w=1400&h=800&fit=crop"
      style="width:100%;height:480px;object-fit:cover;" alt="..." />
 ```
@@ -158,7 +177,7 @@ photography.
 Only use when Methods 1 and 2 both fail or when the section genuinely works
 without imagery (CTA, footer, stats).
 
-- Hero: atmospheric gradient + bold typography
+- Hero: a solid ground, or a gradient declared under `CR-COLOR-005`, with bold typography
 - Features: SVG icons (16-24px) + text
 - Stats: count-up animation, no photos needed
 
@@ -176,6 +195,8 @@ once in this session):
 
 - Download the few **identity / hero** images into the session `assets/` folder and
   reference them locally, OR inline them as data URIs. These must survive offline.
+  When the user named a file outside the session folder, inline them: a relative
+  path does not survive the copy.
 - Iconify icons and purely decorative photos may stay as external URLs (stable, cached,
   low-stakes), but say so. On the offline path icons are inline SVG (Step 9).
 - **State the offline footprint explicitly** in the handoff: "N images are external
@@ -194,20 +215,20 @@ a broken-link one.
 
 For marketing sites:
 - Page-level hero, split-layout, or full-bleed — NOT a giant card
-- Add provisional logo/wordmark in header
+- Header carries the product's own logo file when the product exists (`existing_identity`). Only an invented product gets a provisional wordmark, set in text
 - If image-led: let image own real visual area, not a thumbnail
 
 ### Section Rhythm — Web (scrollable pages, 3+ sections)
 
 ```
 Hero: max impact, minimal text, 1 CTA
-  ↓ 80-120px
+  ↓ wide gap (top of the session's range)
 Value prop / social proof: moderate density
-  ↓ 64-80px
+  ↓ tighter gap (bottom of the range)
 Features / details: higher density, grid OK
-  ↓ 64-80px
+  ↓ tighter gap (bottom of the range)
 Trust / FAQ: reduce density
-  ↓ 80-120px
+  ↓ wide gap (top of the session's range)
 Final CTA: mirror hero energy
 ```
 
