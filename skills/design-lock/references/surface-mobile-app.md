@@ -164,8 +164,8 @@ Always state safe area values in the declaration.
 ## Images and icons (core Steps 8 and 9)
 
 App screens source photos by the methods under "Image Strategy" in
-`skills/design-lock/references/surface-web.md` (image search first, then
-Unsplash, then CSS only), at the app sizes and formats in
+`skills/design-lock/references/surface-web.md` (image search first, then a photo
+that is free to use, then CSS only), at the app sizes and formats in
 `mobile-app-patterns.md` §9. App icon sets are in §8 of the same file.
 
 ---
@@ -185,7 +185,7 @@ Unsplash, then CSS only), at the app sizes and formats in
 - Content area with overscroll-behavior: contain
 - Touch states: :active with opacity/scale — NO :hover, NO cursor:pointer
 - System font stack: -apple-system, BlinkMacSystemFont, Roboto, sans-serif
-- Images via Unsplash or image_search (no gray placeholders)
+- Images via image_search or a photo that is free to use (no gray placeholders)
 - Dark mode: #1C1C1E (iOS) or #121212 (Android), never pure #000
 - Reference trace comments embedded (<!-- REF: ... --> — see Step 3)
 - DESIGN.md token comments embedded — when using a tokenized value, annotate:

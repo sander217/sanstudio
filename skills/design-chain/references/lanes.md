@@ -18,7 +18,7 @@ Invention scope (`modes.md`) bounds the lane: `extend` fits the fast lane and ne
 
 ### fast
 
-1. G0 research, light: Evaluate mode on the request. Two to five findings, an explicit list of unknowns, no desk research unless one search could change the decision.
+1. G0 research, light: Evaluate mode on the request. Two to five findings and an explicit list of unknowns. With a search tool, one short desk pass: the product's own page when the product is real, and one search on the thing being changed, each source recorded with its URL.
 2. G1 context lock: ITERATE or CONSTRAINED entry. Inherit `DESIGN.md` from the prior session when it exists; otherwise extract from the screenshot.
 3. G3 design lock: one direction. Before and after diff. Anti-Slop Pass, Hi-Fi Fill Checklist, `DESIGN.md` lint and the fresh-eyes review still run.
 
@@ -26,9 +26,9 @@ No G2. The fast lane does not explore alternatives; if G0 or G1 shows the approa
 
 ### standard
 
-1. G0 research, full: Explore or Evaluate as fits. Desk research allowed where it can change a direction or an acceptance criterion.
+1. G0 research, full: Explore or Evaluate as fits. With a search tool, desk research runs by default, for a real product and an invented one: the product's own public pages first, then comparable products, then the domain facts the design rests on, each source recorded with its URL.
 2. G1 context lock: full inference, `DESIGN.md` emitted, surface declared.
-3. G2 direction lock: three directions, each tied to a finding, one recommended.
+3. G2 direction lock: three directions, each tied to a finding, at least one standing on named references and at least one the model's own, one recommended.
 4. G3 design lock: the selected or combined direction, hi-fi, QA, review.
 
 ### major

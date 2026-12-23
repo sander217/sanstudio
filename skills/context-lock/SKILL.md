@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.4.0
+  version: 3.5.0
   suite: sanstudio
   gate: "1"
 ---
@@ -590,8 +590,19 @@ being designed, not from the product:
   the starting numbers Step 6.6 adjusts to the scenario.
 - **Invention scope:** extend | surface | world. A coherent identity in
   production code counts as an established world even without a DESIGN.md.
+- **Existing identity:** when the product already exists, record its name, its
+  logo or wordmark (the file it ships, and where it was taken from) and its
+  current brand colour. The name and the logo stay as they are through every
+  gate and on every scope: a redesign replaces the look around them. The
+  brand colour stays unless the user picks a Gate 2 direction that proposed
+  another. When the logo file cannot be fetched, set the name in text and
+  record the gap; never draw a substitute mark.
 - **Category default:** one line naming the screen this category always ships.
-  Gate 2 refuses it and its predictable opposite.
+  Gate 2 refuses it and its predictable opposite. Name the main colour the
+  category usually wears with it. When no brand, contract or reference fixes
+  this session's main colour (a taste file that offers a family of colours
+  does not fix it), do not take the category colour without a reason from
+  this product, written beside `colors.primary` in the session `DESIGN.md`.
 - **Color posture:** Restrained | Committed | Full palette | Drenched, from the
   mode and the brief (`CR-COLOR-004`).
 
@@ -730,7 +741,8 @@ contract_overrides: [rule ids a supplied reference overrides, e.g. CR-SPACE-001,
 scenario: [who · device, input · distance · one look lasts · light, surroundings]
 session_rules: [rule ids changed for the scenario, e.g. CR-OPERATE-001,CR-OPERATE-003] | none
 invention_scope: extend|surface|world
-category_default: [one line]
+category_default: [one line, naming the category's usual main colour too]
+existing_identity: [name; logo source; brand colour #hex] | none
 color_posture: restrained|committed|full-palette|drenched
 product_md: .sanstudio/PRODUCT.md | PRODUCT.md | none
 design_system_digest: [JSON] | none

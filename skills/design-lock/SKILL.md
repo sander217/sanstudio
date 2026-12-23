@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.4.0
+  version: 3.5.0
   suite: sanstudio
   gate: "3"
 ---
@@ -318,8 +318,8 @@ Confirm before hi-fi. State change magnitude: Tweak | Moderate | Significant.
 
 **Refinement preserves; redesign replaces.** On `extend` or `surface` scope keep
 the existing identity, behavior, wording and anything out of scope untouched. On a
-`world` redesign keep product truth, content and function, and replace the
-look; never split the difference by polishing a look you were asked to replace.
+`world` redesign keep product truth, content, function, the name and the
+logo, and replace the look; never split the difference by polishing a look you were asked to replace.
 
 **Never change silently (redesign / ITERATE).** These need explicit user sign-off before
 you touch them — they break SEO, analytics, autofill, or legal compliance even when the
@@ -329,10 +329,17 @@ new version looks better:
 - Primary nav labels
 - Form field names or order
 - Brand logo / wordmark
+- Brand colour
 - Legal / consent / cookie copy
 
 If a redesign improves the look but alters any of the above, flag it in the BASELINE block
 and wait for confirmation. Don't fold it into a "while I was here" change.
+
+The list holds on every lane and entry path, not only when this step runs. A
+standard-lane redesign of an existing product keeps its name and uses its own
+logo file, never a redrawing (`existing_identity` in the CONTEXT-LOCK block).
+The brand colour has one opening: a Gate 2 direction may propose another on
+its card, and it changes only when the user picked that direction.
 
 ---
 
@@ -390,6 +397,14 @@ two blocks below apply on every surface.
 
 Never use SVG for hero visuals, people, environments, product depictions,
 decorative illustrations, or anything that should be a photograph.
+
+### Photos of people
+
+Real people may appear, from a source that allows the use
+(`CR-CONTENT-008`): a photo with no copyright first, then a free-licence
+library. A stock person is a stand-in, never a customer. The rule says what
+may not sit on or beside the photo and when a visible "model, not a member"
+line is needed. Each photo's page URL and licence go in the notes.
 
 ### Section Image Plan
 
@@ -720,9 +735,10 @@ QA CHECKLIST:
 - Layout (web): no annotations on the page, hero ≤5 elements, no unjustified grids,
   section gaps ≥64px, no 50/50 splits (Operate: `CR-OPERATE` or session spacing instead)
 - Mobile app: the app lines of this checklist are in the mobile surface file
-- Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or source.unsplash.com;
+- Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or a free-licence library (surface-web.md, Image Strategy), every image address checked to load, people photos per `CR-CONTENT-008`;
   SVG icons via Iconify API, or inline SVG on the offline path (Step 9), zero emoji in UI, alt text on all images
 - Visual contract: all values from Gate 1 contract used, no drift
+- Identity (existing product): the name is unchanged, the logo is the product's own file and not a redrawing, and the brand colour is kept or changed exactly as the chosen direction's card proposed
 - Contract agreement: the direction contract and the DESIGN.md prose name the same
   key figure, structure and posture; fix a drift in DESIGN.md before building
 - Reference fidelity (Step 18, when a reference was extracted): every pair compared,
@@ -833,7 +849,9 @@ Screens, states, viewport, dark mode, DS, and what NOT to change
 
 ## Step 22: Final Gate
 
-Present outputs, leading with the showcase capture when Step 20 made one. "Confirm, or adjust?"
+Present outputs, leading with the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. "Confirm, or adjust?"
+
+When the user asked for more than one direction to be built, each is its own page with its own showcase capture (`review/showcase-<name>.png`) and its own DESIGN-LOCK block, and one review covers them together (`review.md`, Directions side by side).
 
 After the user confirms the prototype, offer the next altitude when the chain is not
 already on the major lane:
@@ -855,6 +873,7 @@ schema: 2.0
 flow_name: [name]
 entry_path: G1-G2-G3|G1-G3
 screens_exported: [N]
+deliverable_paths: [full path of each hi-fi file; the user-named copy too when there is one]
 viewport: mobile|desktop|both
 dark_mode: included|light-only
 design_system: [name|ad-hoc|inferred]
@@ -889,7 +908,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 
 1. **Hard layout constraints are law.** Re-read them before every HTML generation.
 2. **Visual contract = exact CSS values.** Don't reinterpret, don't improve, don't drift.
-3. **Images first, CSS-only last.** Try image_search → Unsplash source URL → CSS-only.
+3. **Images first, CSS-only last.** Try image_search → a specific photo from a free-licence library → CSS-only.
 4. **No gray rectangles.** Ever. Design without image instead.
 5. **No emoji icons.** Ever. Use Iconify API SVG, or inline SVG offline (Step 9). `🦷` in a mockup = instant reject.
 6. **Realistic content.** No Lorem Ipsum.
@@ -924,7 +943,7 @@ The list keeps its original numbers. The web entries (2, 4, 7, 23, 24, 25,
 9. **Generic stock photo:** "Happy people" when section discusses dental procedures.
 10. **Lorem Ipsum in hi-fi:** Credibility destroyer.
 11. **Emoji icons:** 🦷📅✅ are not UI icons. Use Iconify API SVG, or inline SVG offline (Step 9).
-12. **Missing images:** If image_search fails, use `source.unsplash.com` — not a gray box, not a gradient pretending to be a photo.
+12. **Missing images:** If image_search fails, find a specific photo in a free-licence library (surface-web.md, Image Strategy), not a gray box, not a gradient pretending to be a photo. `source.unsplash.com` was shut down in 2024.
 20. **Wireframe disguised as hi-fi:** `$0.00` balances, `"User Name"` placeholders, gray category chips, empty charts, no illustrations, no color blocks. The Hi-Fi Fill Checklist exists to catch this — treat every failure as a regenerate trigger, not a warning to ignore.
 21. **Inaccessible color pair:** Component `backgroundColor` × `textColor` with WCAG AA contrast under 4.5:1 (normal text). Even if it looks "design-y," it fails users with low vision. The DESIGN.md `contrast-ratio` lint catches this — never override.
 22. **Token invention without declaration:** Inline-styling with a hex/font that isn't in the DESIGN.md token map. If you need it, propose adding it as a token (e.g. `colors.warning`) and have the user confirm — don't silently expand the palette.

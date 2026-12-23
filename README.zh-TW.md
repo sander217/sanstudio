@@ -8,9 +8,9 @@
 
 | 關 | skill | 回答的問題 | 產出 |
 |---|---|---|---|
-| G0 | research-synthesis | 用戶為什麼要這個，證據撐得住什麼，還不知道什麼 | `research/report.md` |
+| G0 | research-synthesis | 用戶為什麼要這個，證據撐得住什麼，還不知道什麼。agent 能搜尋時預設會上網查 | `research/report.md` |
 | G1 | context-lock | 做給誰、哪種 surface、哪些顏色和字體、這個情境用哪些規則 | `DESIGN.md` |
-| G2 | direction-lock | 三種解法，每個都對應一條研究發現 | `html/directions/` |
+| G2 | direction-lock | 三種解法，每個都對應一條研究發現。一個有參考依據，一個是模型自己的點子 | `html/directions/` |
 | G3 | design-lock | 選定的解法長什麼樣，真內容，lint 通過 | `html/`、`review/` |
 | G4 | production-lock | 工程師開工需要的一切 | `docs/` |
 
@@ -51,6 +51,7 @@ G3 的精修動詞：`ITERATE polish|bolder|quieter|distill|harden|clarify|types
 
 - **Visitor mode**（Persuade、Operate、Read、Experience）決定野心：landing page 要有觀點，dashboard 要精準加一個招牌設計。
 - **避開俗套**：G2 先寫出這個類別永遠會做的那頁和它的反射性反面，兩個都不做，再從候選池按分散度挑三個方向。
+- **方向從哪來**：三個方向裡至少一個有參考依據（寫明參考誰、取了什麼），至少一個是模型自己的點子，卡片上會標明。兩個方向都做出來時，審查會檢查版面結構是不是真的不同。
 - **Direction contract**：六段短約定（核心想法、外觀、使用者路徑、第一屏、招牌設計、完成條件），G3 照著做。
 - **Fresh-eyes review**：G3 做完在瀏覽器截圖，交給沒參與製作的 context 審：具體性、Nielsen 十項、人物走查、P0 到 P3、ship / fix / rebuild / recapture。
 

@@ -87,8 +87,21 @@ reviewer can verify on a render.
 - `CR-CONTENT-007` Illustration is real or absent. No sketch-style SVG scenes,
   no `feTurbulence` grain as art, no geometric mask faking a photo cut-out.
   Crisp vector geometry (diagrams, shapes, linework) stays first class. In a
-  product UI a person appears as a supplied photo or as initials; a face or
-  figure drawn in SVG is illustration and fails this rule.
+  product UI a person appears as a supplied photo, a stock photo used under
+  `CR-CONTENT-008`, or initials; a face or figure drawn in SVG is
+  illustration and fails this rule.
+- `CR-CONTENT-008` A stock photo of a person is a stand-in, never a customer.
+  Take it from a source that allows the use: a photo with no copyright (CC0
+  or public domain), or a library whose licence allows free commercial use
+  with no credit (Unsplash, Pexels and Pixabay did when this was written),
+  and put the photo's page URL and its licence in the notes. Those licences
+  cover the picture, not the person's agreement to stand for a product. So
+  on a page that speaks for the product (a site, a store listing, an ad) a
+  stock person carries no name, quote, rating or verification badge, and
+  where the product's promise is about identity, verification or reviews a
+  visible line by the photo says the person is a model and not a member.
+  Sample rows inside a product UI may pair invented names with stock
+  portraits (`CR-CONTENT-005`).
 
 ## Copy voice
 

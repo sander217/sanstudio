@@ -125,6 +125,30 @@ treat `EXPERIENCE.md` as a supplied brief (product intent, objects, journeys) an
 They are context, not user evidence: a journey named in a contract does not establish that
 people complete it or want it.
 
+## Desk research in the Design Chain
+
+When `design-chain` invokes this gate and the runtime has a search or browse
+tool, desk research is part of the gate, not an option. It runs for a real
+product and for an invented one:
+
+1. A real product: read its own public pages first (home, about, pricing,
+   terms, help). Promises the home page leaves out often sit in the terms.
+2. Two or three comparable products: what each does about this problem, read
+   on its own pages, not recalled.
+3. The domain facts the design will rest on: how the thing actually works,
+   the words people use for it, the rules that apply.
+
+Record every source under `## Sources` in the report: its URL, the date read
+and what was taken from it. Mark what could not be verified. Read only: do
+not sign in, submit a form, or put a personal or private project detail into
+a search or a site. The products and pages read become the `references` in
+the lock, which Gate 2 draws on. The lane sets the depth
+(`skills/design-chain/references/lanes.md`): one short pass on the fast lane,
+all three steps on standard and major. With no search tool, or when the brief
+forbids the network, write `desk_research: unavailable` with the reason and
+work from the supplied material. Never present recollection as a source that
+was read.
+
 ## Design Chain handoff
 
 When invoked by `design-chain` (or when a design gate will consume the result),
@@ -143,6 +167,9 @@ findings:
   - id: C2
     ...
 evidence_count: [independent sources used]
+desk_research: done | unavailable ([no search tool | the brief forbids the network])
+references:
+  - [product or page, with its URL]: [what it does that a direction could take]
 gaps:
   - [decision-relevant unknown and what would resolve it]
 recommended_lane: fast|standard|major

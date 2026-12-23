@@ -866,7 +866,7 @@ composition — not app-store visual clichés.
 
 #### Visual Assets
 
-- **Image route:** Use image_search → Unsplash source URL → CSS icon-only. 
+- **Image route:** Use image_search → a photo that is free to use → CSS icon-only. 
   Photography only when it supports the screen content (e.g., product detail hero, 
   profile photo). Most app screens are icon + text layouts.
 - **Icons:** Iconify API only. `lucide` or `ph` for iOS, `mdi` for Android.
