@@ -110,7 +110,7 @@ Squint test: with detail blurred, can you still find the primary element, the
 secondary one and the groups, in order? Group by proximity before adding
 containers. Build rhythm from tight and generous intervals, not one value
 repeated. Match density to how often the screen is used. Apply `CR-SPACE-001`,
-`CR-SPACE-002` and `CR-LAYOUT-004`.
+`CR-SPACE-002`, `CR-SPACE-003` and `CR-LAYOUT-004`.
 
 ### colorize
 
@@ -123,7 +123,12 @@ accents. Check contrast in every state.
 
 Motion explains state, relationship or hierarchy, or makes one authored moment
 the surface has earned. One orchestrated moment beats scattered hover effects.
-Apply `CR-MOTION-001` to `003`.
+Apply `CR-MOTION-001` to `006`.
+
+Work in this order: list what can be pressed; give each its hover, press,
+result, and open and close (`CR-MOTION-004`); join what opens to what opened it
+(`CR-MOTION-005`); then the one authored moment, on the act that matters most.
+Read the frames at a quarter speed before showing it.
 
 ### adapt
 

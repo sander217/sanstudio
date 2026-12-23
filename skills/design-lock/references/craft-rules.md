@@ -15,7 +15,7 @@ A **floor** holds in every scenario and is checked as written:
 - contrast (`CR-COLOR-002`);
 - content, copy and honesty (every `CR-CONTENT`, `CR-COPY` and `CR-TRUTH`
   line);
-- text insets (`CR-SPACE-002`);
+- text insets (`CR-SPACE-002`, and the failure line of `CR-SPACE-003`);
 - a 44px target wherever a finger lands (the touch lines of `UI-TAB-001` and
   `CR-OPERATE-002`);
 - affordances that trace to the brief (`CR-FINISH-003`);
@@ -274,7 +274,43 @@ reviewer can verify on a render.
   edges and at least 4px from its top and bottom, before any optical nudge.
   Measure the painted box, not the element's margin. A label flush to its
   container's edge is a failure even when the container has no visible fill,
-  because its hover or focus state will paint one.
+  because its hover or focus state will paint one. 8px is the least, and it
+  is enough under small text only: larger text follows `CR-SPACE-003`.
+- `CR-SPACE-003` Room grows with the type. Choose the label's size first and
+  size its box from it, never the other way round. No single padding fits
+  every size, so work in multiples of the text size:
+
+  | Label on a button | Button height | Room at each side |
+  |---|---|---|
+  | up to 14px | 2.3 to 3 times | 0.9 to 1.2 times |
+  | 15 to 20px | about 3.5 times | about 1.5 times |
+  | 24px and up | about 4 times | about 2 times |
+
+  These are the proportions of Material 3 Expressive's five button sizes: a
+  14px label sits in 32 or 40px with 12 or 16px at each side, 16px in 56px
+  with 24px, 24px in 96px with 48px, 32px in 136px with 64px. Other boxed
+  text (a tab, a chip, a column or card heading, a cell, a map label) aims
+  for once its own size at each side. **Under half the text size, or under
+  8px, is a failure.** A figure between two controls counts the gap to them
+  as its room. Three things are judged by their own rules instead: one or two
+  characters centred in a badge or a keycap, a highlight inside running text,
+  and a display figure in a panel, which takes the panel's padding.
+
+  When the room is missing, the text is too big for its box. Take it down a
+  step on the type scale, then give the box more width (move its neighbours
+  to another row), then shorten the words. Never take it out of the room.
+- `CR-SPACE-004` Boxes hold other languages. A control is as wide as its text
+  plus its room: set padding and a minimum width, never a fixed width. A
+  column of labels takes its widest label, and a heading that may wrap has
+  height for two lines. The shorter the label, the more it grows. IBM's
+  figures, published by the W3C, put English of up to 10 characters at two to
+  three times its length in other European languages; 26 common Chinese
+  labels measured in German ran 2.6 times as wide at the median and up to 3.5
+  times. Before the review, swap every control label for the longest language
+  the product ships, or for German when nobody has said, and look: text that
+  is clipped, overlaps or loses its room is a failure. Labels never
+  hyphenate. Names and messages people typed are content, so they may
+  truncate instead.
 - `UI-TAB-001` Tab, segment and nav labels keep 8px of padding in every
   state. The label text is inset at least 8px from its item's left and right
   edges and 8px from top and bottom (12px horizontal on web nav). The hover
@@ -415,13 +451,47 @@ labels too large to rank, cards padded like posters.
 - `CR-MOTION-001` Motion is motivated or cut. One authored reveal per page,
   0.4 to 0.8s in all including stagger, from an already visible default; the
   same entrance on every section is the tell. Content is visible without it.
-- `CR-MOTION-002` Animate `transform` and `opacity`; blur, clip-path, mask and
-  shadow only when smooth on the element alone. Do not use `transition: all`, and do not animate layout properties (width, height, top, left). Exponential ease-out for arrivals, no
-  bounce or overshoot on UI state. Every animation has a
+- `CR-MOTION-002` Animate `transform` and `opacity`; blur, clip-path, mask,
+  shadow, and a control's own color and corner radius only when smooth on the
+  element alone. Do not use `transition: all`, and do not animate layout properties (width, height, top, left). Two curves: exponential ease-out for what
+  arrives from nowhere, a damped spring for what travels from one place to
+  another (it starts softly; damping 0.9, as in Material 3's standard set).
+  No bounce or overshoot on UI state. Every animation has a
   `prefers-reduced-motion` fallback that shows the end state at once.
 - `CR-MOTION-003` Never: parallax, mouse parallax, custom cursors or cursor
   followers, auto-rotating carousels, a marquee that will not pause, a pulsing
   dot, a starfield, an infinite loop other than a loader.
+- `CR-MOTION-004` Everything pressable answers at each moment, and the answer
+  is quick going in and slow coming out:
+
+  | Moment | What answers | Going in | Coming out |
+  |---|---|---|---|
+  | hover, pointer only | the control, one step of tone | about 60ms | about 160ms |
+  | press | the control: darker, and tighter in size or corner | on contact, 50ms at most | about 200ms |
+  | result | the value or part that changed | 200 to 300ms | the same |
+  | a panel, sheet or photo | the panel itself | 300 to 450ms | about a third shorter |
+
+  The more often a thing happens, the shorter and smaller its motion; typing
+  and scrolling get none. Motion never makes the user wait: a second press
+  during it takes over from where things are. Where one look lasts under two
+  seconds, as in a car, nothing moves that nobody touched. A keyboard shortcut
+  shows the press on the control it stands for.
+- `CR-MOTION-005` One object, not two. When pressing A opens B, A grows into
+  B: the panel starts at A's place and size, what both share (the name, the
+  main button) travels, the rest fades in once there is room, and closing
+  runs the same way back. In neither direction is the panel empty or a
+  travelling button without its word. A selection is one marker that moves between
+  options. A changed figure rolls only the digits that changed, up for more
+  and down for less. When one act has effects in several places, they follow
+  the cause: a number changes when the thing that changes it gets there.
+- `CR-MOTION-006` Hover shows the result before the commitment, never the only
+  copy of anything. The words a ready answer will write, or the time a slot
+  stands for, appear in place while the pointer or the keyboard focus is on
+  it. A control that moves on hover keeps its hit area where it was, and
+  crossing the gap between two options does not flicker. A finger has no
+  hover and leaves it stuck after a tap: put hover styles inside
+  `@media (hover: hover)`, and set the pressed look on `pointerdown`, since
+  touch browsers hold `:active` back until they are sure it is a tap.
 
 ## Navigation and responsive
 
@@ -463,7 +533,7 @@ labels too large to rank, cards padded like posters.
   lines do not apply to it, and it never enters the mockup.
 - Gate 3 loads it in Step 0, runs the Anti-Slop Pass (Step 11) against the
   `CR-COPY`, `CR-TYPE-005`, `CR-COLOR-005`, `CR-LAYOUT-005`, `CR-SPACE-002`,
-  `UI-TAB-001` and `CR-FINISH` lines, and checks every id in the final QA
+  `CR-SPACE-003`, `CR-SPACE-004`, `UI-TAB-001` and `CR-FINISH` lines, and checks every id in the final QA
   checklist, each at this session's value. Report the count of
   rules checked and any exceptions the user approved.
 - Gate 4 inherits the same rules and adds state-level checks (every state of a
@@ -496,6 +566,6 @@ labels too large to rank, cards padded like posters.
   `DESIGN.md` with the rule id, the measured value and its source, so the
   builder and the reviewer see it. A reference never overrides contrast
   (`CR-COLOR-002`), content, copy and honesty (`CR-CONTENT`, `CR-COPY`,
-  `CR-TRUTH`), banned gradients and glow, text insets (`CR-SPACE-002`), dots
+  `CR-TRUTH`), banned gradients and glow, text insets (`CR-SPACE-002`, `CR-SPACE-003`), dots
   in pills (`UI-PILL-001`), the motion bans, or `CR-FINISH-003`: it lends its
   visual grammar, never its modules, its content or its actions.

@@ -147,6 +147,8 @@ gradient:
 - Do 用留白、hairline、fact-row、字重強調 **取代 chip 與卡片堆疊**。
 - Do 留白要夠（行銷頁、內容頁；產品介面看 `## Operate`）：手機 gutter ≥16px、桌面 container gutter ≥64px、web section 間距 120 到 176px、card 內距 web 32 到 40px、app 16 到 20px。頁面看起來空，是標題或內容太小，不是間距太大（`CR-SPACE-001`）。
 - Do 任何有底色、框線或 hover 狀態的盒子，文字離左右邊至少 8px、上下至少 4px（`CR-SPACE-002`）。
+- Do 留白跟著字級按比例長，不是一個固定值：按鈕左右大約是字高的 1 倍（14px）、1.5 倍（16px）、2 倍（24px 以上），參照 Google Material 3 Expressive。字把盒子塞滿就是字太大，先縮字、再加寬盒子，不准吃掉留白（`CR-SPACE-003`）。
+- Do 按鈕、分頁、欄位標題要撐得住多語言：寬度由文字加留白決定，不寫死；用德文長度試一次（`CR-SPACE-004`）。
 - Do tab / segment / nav 的字四邊至少 8px padding，hover 和 active 的底色、底線、focus ring 都畫在含 padding 的格子上，不是貼著文字；第一個 tab 的字不能貼螢幕邊，bar 自己要有 gutter；各狀態 padding 不變，只變顏色、字重和指示線（`UI-TAB-001`）。
 - Do brand 主色出現 ≥3 處(CTA + 強調 + active)，但不變成第二主色。產品介面例外：主色給訊號，另外最多一個外殼區塊，見 `## Operate`。
 - Do 流程出口回入口：從哪個畫面進的 sub-flow / modal / sheet，完成或取消後回到那個畫面（保留 scroll 與狀態）。要導去別處必須是規格明確要求，並註明例外。

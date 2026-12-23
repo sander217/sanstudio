@@ -183,7 +183,7 @@ that is free to use, then CSS only), at the app sizes and formats in
 - Tab bar with Iconify icons (lucide for iOS, mdi for Android)
 - Navigation bar with back button, title, optional right action
 - Content area with overscroll-behavior: contain
-- Touch states: :active with opacity/scale — NO :hover, NO cursor:pointer
+- Touch states: a pressed look set on pointerdown (`CR-MOTION-006`), :active as the fallback. No :hover, no cursor:pointer
 - System font stack: -apple-system, BlinkMacSystemFont, Roboto, sans-serif
 - Images via image_search or a photo that is free to use (no gray placeholders)
 - Dark mode: #1C1C1E (iOS) or #121212 (Android), never pure #000
