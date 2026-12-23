@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.6.0
+  version: 3.6.1
   suite: sanstudio
   gate: "1"
 ---
@@ -661,7 +661,9 @@ Changed:
   desk, a desktop tool worked with a pointer), the section is the scenario
   lines and `Changed: none`. That is a correct answer, not a missed step. A
   touch surface in Operate mode is never that scenario: the `CR-OPERATE`
-  numbers are desktop numbers, so set its type and row answers here.
+  numbers are desktop numbers, so set its type and row answers here. Nor is
+  a screen farther than about 60cm: set its type by distance
+  (`CR-OPERATE-003`).
 - Lines in the surface files, the patterns file and the technique recipes
   that Gate 3 loads are defaults too. Gate 1 does not read them: where one
   collides with a session rule the session rule wins, and Gate 3 adds a
