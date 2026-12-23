@@ -3,7 +3,7 @@ name: design-chain
 description: One entry point for the whole sanstudio design pipeline. Turns a design request plus evidence into research, a locked visual contract, meaningfully different directions, a hi-fi mockup and, when asked, a production design package, pausing for your decision at every gate.
 when_to_use: Use when the user wants to design, redesign, critique or iterate on any interface (website, landing page, mobile app, dashboard, component or flow) and has not named a single gate. Triggers include "design this", "redesign", "make a mockup", "I need a landing page", "help me design", "幫我設計", "設計一個", "改一下這個 UI", a UI screenshot, a Figma link or a reference URL. Do not use for a one-line copy fix or a question that needs no design artifact.
 metadata:
-  version: 3.5.2
+  version: 3.6.0
   suite: sanstudio
   role: orchestrator
 ---

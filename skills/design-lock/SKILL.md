@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.5.2
+  version: 3.6.0
   suite: sanstudio
   gate: "3"
 ---
@@ -30,8 +30,10 @@ first match.
 | anything else: a marketing site, landing page or product website in Persuade, Read or Experience | `skills/design-lock/references/surface-web.md` |
 
 Do not open the other files. The only exceptions are the two section
-pointers named in place in this file: the reference procedure in Step 3 and
-the image methods in Step 8. On direct invocation with no CONTEXT-LOCK
+pointers named in place in this file (the reference procedure in Step 3 and
+the image methods in Step 8) and `skills/design-lock/references/panel-styles.md`,
+which any surface reads when `## Shapes` in the session `DESIGN.md` names a
+panel style. On direct invocation with no CONTEXT-LOCK
 block, declare the surface in the Surface-Fit Check (Step 0) and pick the
 file from that.
 
@@ -259,8 +261,8 @@ hexes are exact and binding — never "improve" them with these defaults.
   neutral base (zinc / slate / stone) with ONE high-contrast accent (emerald, electric
   blue, deep rose, burnt orange). Gradients only with a recipe (`CR-COLOR-005`).
 - **Tint shadows to the background hue.** No pure-black drop shadows on light surfaces.
-- **One corner-radius system per page.** Pick sharp (0), soft (12-16px), or pill — don't
-  mix radii without a documented reason.
+- **One corner scale per page, matched to the tone.** Use the scale in `## Shapes`;
+  bigger boxes get bigger corners and nested corners are concentric (`CR-RADIUS-001`).
 
 ### Technique Database (if available)
 Read `skills/design-lock/design-techniques-db.md`. Match 1-2 screen-level techniques.
@@ -615,7 +617,10 @@ session answer.
 □ One italic or colored word inside a heading                                   CR-TYPE-004
 □ Gradient text; purple-blue / purple-pink / cyan-on-dark gradient;
   centered hero over a dark mesh; gradient without a recipe                     CR-COLOR-005
-□ Glow halo, zero-offset colored shadow, glass on every surface                 CR-COLOR-006
+□ Glow halo, zero-offset colored shadow                                         CR-COLOR-006
+□ Glass with nothing behind it, glass inside glass, or a "glass" panel you
+  cannot see through                                                            CR-GLASS-001
+□ One radius on every box whatever its size, or corners that fight the tone     CR-RADIUS-001
 □ Three identical feature cards in a row; icon-heading-text card grid as the
   page; hero-metric template; section numbers; same layout family twice        CR-LAYOUT-005
 □ Card in a card; border plus shadow on one card; colored left border > 1px     CR-LAYOUT-004

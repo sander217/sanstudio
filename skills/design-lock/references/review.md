@@ -149,6 +149,10 @@ own, from the captures:
 - On Operate, check the profile was used: rows, insets, type steps and group
   labels as `CR-OPERATE` or the session rules set them, not editorial spacing
   on a work surface.
+- Check the corners against the tone in `## Shapes` (`CR-RADIUS-001`): size
+  steps, nesting, and whether type and corners speak the same language. When
+  a panel style is named, run "Check on the render" in
+  `skills/design-lock/references/panel-styles.md`. A miss is a P1.
 - When a reference was supplied, check `CR-FINISH-003` against it: its
   modules, content and actions must not reappear. A copied module is a P1.
 - On Operate, read every meter, sparkline or timeline drawn inside a row

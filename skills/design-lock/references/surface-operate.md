@@ -33,6 +33,13 @@ changed them. When the job is a single component, render the
 component in place at its real size and keep the rest of the screen a quiet
 placeholder.
 
+**Panels and corners.** When `## Shapes` in the session `DESIGN.md` names a
+panel style (Glass, Expressive or Precision Dark), read
+`skills/design-lock/references/panel-styles.md` before Step 2 and build to
+its recipe. A control console with a map, camera or photo behind it and
+opaque panels on top is a miss: say why in `docs/decisions.md` or use Glass.
+Corners follow the scale in `## Shapes` (`CR-RADIUS-001`).
+
 ---
 
 ## Hi-Fi Fill variants (core Step 12)
