@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.5.1
+  version: 3.5.2
   suite: sanstudio
   gate: "3"
 ---
@@ -333,15 +333,23 @@ new version looks better:
 - Legal / consent / cookie copy
 
 If a redesign improves the look but alters any of the above, flag it in the BASELINE block
-and wait for confirmation. Off the ITERATE path there is no such block: keep the current value in
+and wait for confirmation, then record the confirmed change as one line in `docs/decisions.md`
+with the user's words. A confirmed brand colour change moves every token derived from the old
+colour with it, the neutrals tinted toward it included (`CR-COLOR-003`). Off the ITERATE path there is no such block: keep the current value in
 the mockup and list the change you would make in the Step 22 summary. Don't fold it into a "while I was here" change.
+
+A direction the user picked at Gate 2 is their sign-off for what its card and wireframe
+show. When the locked wireframe contract (Step 5) carries a new nav model, section order or
+form flow, build it as locked, and list the nav labels and form fields that changed in the
+Step 22 summary.
 
 The list holds on every lane and entry path, not only when this step runs. A
 standard-lane redesign of an existing product keeps its name and uses its own
 logo file, never a redrawing (`existing_identity` in the CONTEXT-LOCK block).
-The brand colour has one opening, on a redesign (`world` scope): a Gate 2
-direction may propose another on its card, and it changes only when the user
-picked that direction. The DIRECTION-LOCK block then says
+Apart from a change the user asked for and signed off, recorded in
+`docs/decisions.md`, the brand colour has one opening, on a redesign (`world`
+scope): a Gate 2 direction may propose another on its card, and it changes
+only when the user picked that direction. The DIRECTION-LOCK block then says
 `brand_colour: changed`, Gate 2 has already written the new value into the
 session `DESIGN.md`, and Gate 3 builds from that file.
 
@@ -535,6 +543,11 @@ Real content, not Lorem Ipsum. Domain-appropriate placeholders. Flag [draft].
 Web: "Website Hero and Branding" and "Section Rhythm" are in the web surface
 file. Mobile app: its technical requirements, the app layout table and the
 screen flow rhythm are in the mobile surface file.
+
+When the user named a file for the result outside the session folder, inline every
+local image the page uses (the logo, anything under `assets/`) as a data URI while
+building (an SVG is encoded, never pasted as raw markup, so a `#` in a colour cannot cut the
+address short), so the captures and the copy (Step 22) come from the same file.
 
 ### Chinese Typography
 
@@ -742,7 +755,7 @@ QA CHECKLIST:
 - Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or a free-licence library (surface-web.md, Image Strategy), every image address checked to load, people photos per `CR-CONTENT-008`;
   SVG icons via Iconify API, or inline SVG on the offline path (Step 9), zero emoji in UI, alt text on all images
 - Visual contract: all values from Gate 1 contract used, no drift (a brand colour from Gate 2, picked or proposed, is in `DESIGN.md` and is part of the contract)
-- Identity (existing product): the name is unchanged, the logo is the product's own file and not a redrawing, and the brand colour is kept or changed exactly as `brand_colour` in the DIRECTION-LOCK block says (no block, as on the fast lane, means kept). Route slugs, primary nav labels, form field names and order, and legal or consent copy read from the current product are carried over unchanged; a proposed change, or one of these that could not be read, is listed for the user
+- Identity (existing product): the name is unchanged, the logo is the product's own file and not a redrawing, and the brand colour is kept or changed exactly as `brand_colour` in the DIRECTION-LOCK block says (no block, as on the fast lane, means kept) or as a user sign-off recorded in `docs/decisions.md` says. Route slugs, primary nav labels, form field names and order, and legal or consent copy read from the current product are carried over unchanged, except the nav labels and form fields the picked direction's locked wireframe contract changes, which are built as locked and listed for the user; any other proposed change, or one of these that could not be read, is listed for the user
 - Contract agreement: the direction contract and the DESIGN.md prose name the same
   key figure, structure and posture; fix a drift in DESIGN.md before building
 - Reference fidelity (Step 18, when a reference was extracted): every pair compared,
@@ -853,9 +866,9 @@ Screens, states, viewport, dark mode, DS, and what NOT to change
 
 ## Step 22: Final Gate
 
-Present outputs, leading with the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. That copy has to open from where it sits: every local image the page uses (the logo, anything under `assets/`) is inlined as a data URI in both files, never a relative path. "Confirm, or adjust?"
+Present outputs, leading with the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. That copy has to open from where it sits: every local image the page uses (the logo, anything under `assets/`) is inlined as a data URI in both files, never a relative path. They are inlined when the page is built (Step 10), so QA and the review captures come from the file that is delivered; a page changed after its last capture is rendered once more, and every image checked to load, before the gate ends. "Confirm, or adjust?"
 
-When the user asked for more than one direction to be built, each is its own page with its own showcase capture (`review/showcase-<name>.png`) and its own DESIGN-LOCK block, and one review covers them together (`review.md`, Directions side by side).
+When the user asked for more than one direction to be built, each is its own page with its own showcase capture (`review/showcase-<name>.png`) and its own DESIGN-LOCK block, and one review covers them together (`review.md`, Directions side by side). Until the pick, the lint checks each component pair with both colours. When the user then picks one, the pick is finished here: a picked page that wore `colors.primary-proposed` has that value written to `colors.primary` with the tokens derived from it, every `-proposed` token is removed whichever page was picked, one line with the user's words goes to `docs/decisions.md`, and the lint runs again.
 
 After the user confirms the prototype, offer the next altitude when the chain is not
 already on the major lane:
