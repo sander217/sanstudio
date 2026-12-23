@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.5.0
+  version: 3.5.1
   suite: sanstudio
   gate: "3"
 ---
@@ -333,13 +333,17 @@ new version looks better:
 - Legal / consent / cookie copy
 
 If a redesign improves the look but alters any of the above, flag it in the BASELINE block
-and wait for confirmation. Don't fold it into a "while I was here" change.
+and wait for confirmation. Off the ITERATE path there is no such block: keep the current value in
+the mockup and list the change you would make in the Step 22 summary. Don't fold it into a "while I was here" change.
 
 The list holds on every lane and entry path, not only when this step runs. A
 standard-lane redesign of an existing product keeps its name and uses its own
 logo file, never a redrawing (`existing_identity` in the CONTEXT-LOCK block).
-The brand colour has one opening: a Gate 2 direction may propose another on
-its card, and it changes only when the user picked that direction.
+The brand colour has one opening, on a redesign (`world` scope): a Gate 2
+direction may propose another on its card, and it changes only when the user
+picked that direction. The DIRECTION-LOCK block then says
+`brand_colour: changed`, Gate 2 has already written the new value into the
+session `DESIGN.md`, and Gate 3 builds from that file.
 
 ---
 
@@ -376,9 +380,9 @@ name belong in this matrix: build the ones that change what the screen says.
 
 Images are mandatory where the surface has image slots (a hero, a product
 shot, people, places). An Operate surface often has none: its visuals are its
-data, drawn as SVG charts, meters and tables, and a person is a supplied photo
-or initials (`CR-CONTENT-007`). Do not add a photo to a work surface to satisfy
-this step.
+data, drawn as SVG charts, meters and tables, and a person is a supplied photo,
+a stock photo under `CR-CONTENT-008`, or initials (`CR-CONTENT-007`). Do not add
+a photo to a work surface to satisfy this step.
 
 **No network, or a brief that asks for one self-contained file:** use a system
 font stack, draw icons as inline SVG on a 24px grid with one stroke weight
@@ -733,12 +737,12 @@ QA CHECKLIST:
 - States: primary hi-fi'd, secondary in spec
 - Interactive: all elements functional
 - Layout (web): no annotations on the page, hero ≤5 elements, no unjustified grids,
-  section gaps ≥64px, no 50/50 splits (Operate: `CR-OPERATE` or session spacing instead)
+  section gaps at the session's value (`CR-SPACE-001` by default, never under 64px), no 50/50 splits (Operate: `CR-OPERATE` or session spacing instead)
 - Mobile app: the app lines of this checklist are in the mobile surface file
 - Images: no gray placeholders; where the surface has image slots, the hero has a real photo via image_search or a free-licence library (surface-web.md, Image Strategy), every image address checked to load, people photos per `CR-CONTENT-008`;
   SVG icons via Iconify API, or inline SVG on the offline path (Step 9), zero emoji in UI, alt text on all images
-- Visual contract: all values from Gate 1 contract used, no drift
-- Identity (existing product): the name is unchanged, the logo is the product's own file and not a redrawing, and the brand colour is kept or changed exactly as the chosen direction's card proposed
+- Visual contract: all values from Gate 1 contract used, no drift (a brand colour from Gate 2, picked or proposed, is in `DESIGN.md` and is part of the contract)
+- Identity (existing product): the name is unchanged, the logo is the product's own file and not a redrawing, and the brand colour is kept or changed exactly as `brand_colour` in the DIRECTION-LOCK block says (no block, as on the fast lane, means kept). Route slugs, primary nav labels, form field names and order, and legal or consent copy read from the current product are carried over unchanged; a proposed change, or one of these that could not be read, is listed for the user
 - Contract agreement: the direction contract and the DESIGN.md prose name the same
   key figure, structure and posture; fix a drift in DESIGN.md before building
 - Reference fidelity (Step 18, when a reference was extracted): every pair compared,
@@ -849,7 +853,7 @@ Screens, states, viewport, dark mode, DS, and what NOT to change
 
 ## Step 22: Final Gate
 
-Present outputs, leading with the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. "Confirm, or adjust?"
+Present outputs, leading with the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. That copy has to open from where it sits: every local image the page uses (the logo, anything under `assets/`) is inlined as a data URI in both files, never a relative path. "Confirm, or adjust?"
 
 When the user asked for more than one direction to be built, each is its own page with its own showcase capture (`review/showcase-<name>.png`) and its own DESIGN-LOCK block, and one review covers them together (`review.md`, Directions side by side).
 

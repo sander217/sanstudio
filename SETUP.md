@@ -197,7 +197,7 @@ ITERATE bolder hero
 
 ## 五、你會拿到什麼
 
-全部在 `./sanstudio-output/sessions/<時間>-<slug>/`，`./sanstudio-output/latest` 永遠指向最新一次。設 `SANSTUDIO_OUTPUT` 環境變數可以改根目錄。
+全部在 `./sanstudio-output/sessions/<時間>-<slug>/`，`./sanstudio-output/latest` 永遠指向最新一次。設 `SANSTUDIO_OUTPUT` 環境變數可以改根目錄。你指定檔名或資料夾時，成品 mockup 會另外寫一份到你說的位置（只給檔名的話是工作目錄），內容和 session 裡那份相同。
 
 | 產出 | 路徑 | 用途 |
 |---|---|---|
@@ -209,7 +209,7 @@ ITERATE bolder hero
 | 截圖和審查 | `review/`、`docs/review.md` | 分數、問題清單，`ITERATE polish` 的待辦 |
 | 設計包 | `docs/` | major lane 才有 |
 
-mockup 是提案預覽，不是產品程式碼。鏈路永遠不寫你的產品 repo。
+mockup 是提案預覽，不是產品程式碼。鏈路不會改你的產品程式碼。輸出資料夾以外，它只寫你要求或同意的東西：你指定位置的那份 mockup，以及你答應後才寫的 `.sanstudio/PRODUCT.md`。
 
 ---
 

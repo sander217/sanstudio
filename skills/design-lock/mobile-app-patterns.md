@@ -709,15 +709,18 @@ Use `#121212` (Material) with tonal elevation that adds slight tint as surfaces 
 
 App screens need different image treatment than web pages.
 
-**ALWAYS use full `<img>` tag with explicit px dimensions.** Photo URLs WILL break if
-you omit the size in the URL or the inline style. These are the only formats that render:
+**ALWAYS use full `<img>` tag with explicit px dimensions.** Size every photo in its
+address and in the inline style, so a thumbnail never pulls the full original.
 
 ### Image format for app images
 
 `[photo address]` is the address of one specific photo found by the methods
 in `skills/design-lock/references/surface-web.md` (Image Strategy). Keyword
 URLs on `source.unsplash.com` no longer work. People in photos follow
-`CR-CONTENT-008`.
+`CR-CONTENT-008`. The `?w=..&h=..&fit=crop` suffix below is the Unsplash and
+Pexels form and goes on the bare address: drop any query it came with first.
+A Wikimedia Commons address takes no suffix: ask its search for the width
+(`iiurlwidth`) and use the `thumburl` it returns, as it is.
 
 ```html
 <!-- List thumbnail (60x60, square, rounded) -->

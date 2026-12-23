@@ -40,7 +40,7 @@ A5. **Touch targets ≥ 44x44pt (iOS) / 48x48dp (Android).** No exceptions.
     Spacing between targets ≥ 8pt.
 
 A6. **No website patterns in apps:**
-    - No hero sections or section-gap rhythm (80-120px gaps = web)
+    - No hero sections or section-gap rhythm (wide section gaps = web)
     - No full-bleed marketing bands or editorial banding
     - No 50/50 or 60/40 splits (use full-width stacked)
     - No sticky sidebar, no breadcrumbs
