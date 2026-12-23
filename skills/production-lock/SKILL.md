@@ -3,7 +3,7 @@ name: production-lock
 description: Gate 4 of sanstudio. Hardens a validated Gate 3 prototype into a complete, buildable design package with full state and screen coverage, responsive matrix, component spec, final copy, interaction and accessibility specs and a dev handoff. Reports an honest readiness scorecard and never claims the design is auto-shippable.
 when_to_use: Invoked by design-chain on the major lane after design-lock is approved. Use directly only when the user asks for a production package, dev handoff, state matrix or component spec by name and a DESIGN-LOCK block already exists. Emits a PRODUCTION-LOCK handoff block.
 metadata:
-  version: 3.6.1
+  version: 3.7.0
   suite: sanstudio
   gate: "4"
 ---
@@ -161,7 +161,8 @@ the session DESIGN.md (do not silently expand the palette — Gate 3 Rule 22).
 
 - Resolve every `[draft]` string. Real, final copy (or flag what needs a human
   copywriter / legal sign-off — do not invent legal or compliance text).
-- String-length stress: design holds at the longest in-scope locale.
+- String-length stress: design holds at the longest in-scope locale
+  (`CR-SPACE-004`).
 - Number / date / currency formats per locale; pluralization; truncation rules.
 - Apply the Gate 3 copy-slop ban (no fake-perfect numbers, no filler verbs,
   zero on-canvas em-dashes).
@@ -175,7 +176,7 @@ No "skip if static" here. Specify:
 - Every transition, gesture, timing, and easing curve, per screen and global.
 - Navigation model (push/pop, modal, tab persistence), gesture conflicts.
 - `prefers-reduced-motion` fallback for every motion.
-- What is interactive vs decorative, and the feedback for each.
+- What is interactive vs decorative, and the feedback for each at hover, press, result, open and close (`CR-MOTION-004`), with what happens when a second press lands mid-way.
 
 Write to `docs/interaction-spec.md`.
 

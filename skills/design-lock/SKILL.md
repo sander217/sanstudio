@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.6.1
+  version: 3.7.0
   suite: sanstudio
   gate: "3"
 ---
@@ -572,16 +572,22 @@ split into intentional lines, add breathing room around the block.
 ### Motion principles (if the mockup animates)
 
 Output is self-contained HTML, so use CSS transitions / keyframes / IntersectionObserver —
-no framework. Principles, not libraries (`CR-MOTION-001` to `003`):
+no framework. Principles, not libraries (`CR-MOTION-001` to `006`):
 
 - **Motion must be motivated.** Every animation communicates one thing: hierarchy,
   feedback, state change, or narrative. "It looked cool" is not a reason — drop it.
 - **Honor `prefers-reduced-motion`.** Any non-trivial motion collapses to static under
   the reduced-motion media query. Non-negotiable.
-- **Animate `transform` and `opacity` only.** Never animate `top/left/width/height` (layout
+- **Animate `transform` and `opacity`**, plus a control's own color and corners (`CR-MOTION-002`). Never animate `top/left/width/height` (layout
   thrash). Scroll-reveal via `IntersectionObserver`, never `addEventListener('scroll')`.
 - **Custom easing.** Prefer `cubic-bezier(0.16, 1, 0.3, 1)` for entrances over `ease`/`linear`.
-  Buttons get `:active { transform: scale(0.98) }` for tactile feedback.
+  Use a damped spring (`linear()`) for a thing that travels from one place to another.
+- **Fill in the four moments** (`CR-MOTION-004`) for every pressable thing before any showpiece:
+  hover, press, result, open and close. Then one object, not two (`CR-MOTION-005`), and hover
+  that shows the result first (`CR-MOTION-006`).
+- **Look at the middle, not only the ends.** Play each transition at a quarter speed or slower
+  (the browser's animation panel does it) and read the frames between: square corners, text on
+  the wrong ground, a blank panel and a value read twice only show there.
 - **If you claim motion, show it; if half-built, ship static clean.** No cut-off reveals.
 
 ### Layout Decision Table
@@ -635,9 +641,15 @@ session answer.
 □ Emoji or Unicode glyph as an icon; sketch-style SVG scene                     CR-CONTENT-003 / 007
 □ Pulsing dot, parallax, cursor follower, auto carousel, same reveal on
   every section                                                                 CR-MOTION-003
+□ Press answers only on release; hover styles left on after a tap               CR-MOTION-004 / 006
+□ A panel that fades in beside the thing that opened it; a selection that
+  blinks from one option to the next                                            CR-MOTION-005
 □ Dot inside a chip or pill; bordered card or chip                              UI-PILL-001 / UI-STROKE-001
 □ Text within 8px of a box's side edge; tab or nav label whose hover or active
   fill hugs the text instead of a padded box; first tab flush to the screen     CR-SPACE-002 / UI-TAB-001
+□ Label too big for its box: room at a side under half the text size, or a
+  24px label in a button with 16px of padding                                  CR-SPACE-003
+□ Control with a fixed width that clips or crowds its label in German          CR-SPACE-004
 □ Cramped page: gutters under 16px on phone, sections under 120px apart on web  CR-SPACE-001
 □ Operate surface spaced like a poster: rows over 40px on desktop, cards padded
   32px or more inside a panel, display-size labels, one size for everything    CR-OPERATE-001 / 003
@@ -949,7 +961,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 17. **Anti-slop pass is mandatory.** Run Step 11 before showing any mockup. Every hit cites a craft rule id; tells get stripped, not shipped. Filled-but-fake fails like empty.
 18. **Craft defaults defer to the contract.** A `(default)` line in craft-rules.md (no bento, accent under 5%, a face chosen from the brief) applies only when DESIGN.md, TASTE.md and the visual contract are silent. A specified value is exact and binding; a floor (gradient text, purple gradients, dots in chips, text flush to an edge, contrast) is never overridden by the brief or by you. Three things do change which numbers apply: the Operate profile (`CR-OPERATE`) on work surfaces, the rule ids a supplied reference overrides (`## Contract overrides` in DESIGN.md), and the rule ids Gate 1 changed for the scenario (`## Session rules`).
 19. **Copy is real, not slop.** No fake-perfect numbers, no Acme/Nexus names, no Elevate/Seamless filler verbs, zero em-dashes on canvas. Re-read every visible string before shipping.
-20. **Motion must be motivated.** Every animation communicates one thing or it's cut. Honor `prefers-reduced-motion`, animate transform/opacity only, never ship half-built motion.
+20. **Motion must be motivated.** Every animation communicates one thing or it's cut. Honor `prefers-reduced-motion`, animate what `CR-MOTION-002` allows, never ship half-built motion.
 21. **Affordances trace to the brief, not the reference.** Borrow a reference's layout grammar (full-bleed feed, right rail, bottom sheet), never its default action set. A "TikTok-style" brief does not authorize follow / duet / stitch unless the brief asks for them. When the brief names an action, implement that exact verb — substituting the platform's nearest default (e.g. "看原作者" rendered as "+follow") is scope creep and a likely model mismatch (follow-graph vs attribution). Every button maps to a requirement or it's cut. (`CR-FINISH-003`)
 
 ## Anti-Patterns

@@ -75,8 +75,9 @@ gradient:
 
 Density, white space, default composition (single column, asymmetric, grid),
 and what you consider a web pattern that must not appear in an app. Craft
-rules `CR-SPACE-001`, `CR-SPACE-002` and `UI-TAB-001` already guarantee
-gutters, 8px text insets and padded tab labels; write here only if your brand
+rules `CR-SPACE-001`, `CR-SPACE-002`, `CR-SPACE-003` and `UI-TAB-001`
+already guarantee gutters, text insets that grow with the type and padded
+tab labels; write here only if your brand
 wants more room than that.
 
 Spacing numbers here apply to pages people read (landing pages, marketing

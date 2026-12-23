@@ -110,7 +110,10 @@ panels are flat, so a dark one is not an elevated surface (`CR-COLOR-006`).
   them dark, on a quiet ground. This is a `Changed` line for `CR-COLOR-001`
   in the session rules. No purple by default.
 - **Size says what matters.** The main figure and the main control are about
-  twice the size of the rest, in the heaviest weight of a friendly face.
+  twice the size of the rest, in the heaviest weight of a friendly face. That
+  is one figure and one control per screen; every other label stays at the
+  reading size. A big control is mostly room: its label fills about a quarter
+  of its height (`CR-SPACE-003`).
 - **Shape carries state.** Resting controls are round; the selected one turns
   into a rounded square and takes the strong colour. A shape change always
   comes with a colour or text change. Several can be selected at once; as in
