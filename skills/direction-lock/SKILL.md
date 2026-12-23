@@ -52,13 +52,15 @@ Flag gaps, construct minimal context, note reduced confidence.
 ### 1A: Pattern Research
 
 Start from the `references` in the research lock, which Gate 0 already read;
-search further only for what they leave open. With no reference read and no
-search tool, report platform conventions only and say they come from memory:
-name no product as if it had been read. Focus on:
+search further only for what they leave open. Focus on:
 - Direct competitors (same space, same use case)
 - Adjacent categories (similar shape, different domain)
 - Platform conventions (iOS HIG, Material, web standards)
 - Anti-patterns (what failed and why)
+
+With no reference read and no search tool, only the platform conventions
+apply: report those, say they come from memory, and name no product as if it
+had been read.
 
 Output: 3-5 findings, each tied to an implication for this project.
 
@@ -233,13 +235,15 @@ user picks that direction. A proposed colour is checked for contrast
 grouping") keeps the product's colour unless the user's reply names the new
 one. When the pick changes it, write the new value to `colors.primary` in
 the session `DESIGN.md`, together with the tokens derived from the old one
-(`on-primary`, the hover and tint steps) and the colour's name in the
+(`on-primary`, the hover and tint steps, the neutrals tinted toward it) and
+the colour's name in the
 `## Colors` prose, and one line to `docs/decisions.md` that keeps the old
 values, before printing the lock. A later pick (an `ITERATE` at this gate,
 or `BACK G2`) starts from the product's colour again: restore the old
 values first. When the user asks for more than one direction to be built
 before choosing, each page wears its own card's colour, a proposed one sits
-in `DESIGN.md` as `colors.primary-proposed`, and `colors.primary` changes
+in `DESIGN.md` as `colors.primary-proposed` (a token derived from it takes
+the same `-proposed` ending), and `colors.primary` changes
 only at the final pick, which Gate 3 carries out (design-lock, Step 22).
 
 ### Direction A: Doable MVP

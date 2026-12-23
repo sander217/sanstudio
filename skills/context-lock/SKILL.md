@@ -596,8 +596,8 @@ being designed, not from the product:
   gate and on every scope: a redesign replaces the look around them. When
   the brief itself supplies a new name, mark or brand colour, that is the
   one recorded here. The
-  brand colour stays unless, on a redesign (`world` scope), the user picks a
-  Gate 2 direction that proposed another. When the logo file cannot be fetched, set the name in text and
+  brand colour stays unless the user asks for another and signs it off, or,
+  on a redesign (`world` scope), picks a Gate 2 direction that proposed another. When the logo file cannot be fetched, set the name in text and
   record the gap; never draw a substitute mark.
 - **Category default:** one line naming the screen this category always ships.
   Gate 2 refuses it and its predictable opposite. Name the main colour the

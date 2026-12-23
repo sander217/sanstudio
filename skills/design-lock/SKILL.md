@@ -334,7 +334,8 @@ new version looks better:
 
 If a redesign improves the look but alters any of the above, flag it in the BASELINE block
 and wait for confirmation, then record the confirmed change as one line in `docs/decisions.md`
-with the user's words. Off the ITERATE path there is no such block: keep the current value in
+with the user's words. A confirmed brand colour change moves every token derived from the old
+colour with it, the neutrals tinted toward it included (`CR-COLOR-003`). Off the ITERATE path there is no such block: keep the current value in
 the mockup and list the change you would make in the Step 22 summary. Don't fold it into a "while I was here" change.
 
 A direction the user picked at Gate 2 is their sign-off for what its card and wireframe
@@ -345,9 +346,10 @@ Step 22 summary.
 The list holds on every lane and entry path, not only when this step runs. A
 standard-lane redesign of an existing product keeps its name and uses its own
 logo file, never a redrawing (`existing_identity` in the CONTEXT-LOCK block).
-The brand colour has one opening, on a redesign (`world` scope): a Gate 2
-direction may propose another on its card, and it changes only when the user
-picked that direction. The DIRECTION-LOCK block then says
+Apart from a change the user asked for and signed off, recorded in
+`docs/decisions.md`, the brand colour has one opening, on a redesign (`world`
+scope): a Gate 2 direction may propose another on its card, and it changes
+only when the user picked that direction. The DIRECTION-LOCK block then says
 `brand_colour: changed`, Gate 2 has already written the new value into the
 session `DESIGN.md`, and Gate 3 builds from that file.
 
@@ -866,7 +868,7 @@ Screens, states, viewport, dark mode, DS, and what NOT to change
 
 Present outputs, leading with the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. That copy has to open from where it sits: every local image the page uses (the logo, anything under `assets/`) is inlined as a data URI in both files, never a relative path. They are inlined when the page is built (Step 10), so QA and the review captures come from the file that is delivered; a page changed after its last capture is rendered once more, and every image checked to load, before the gate ends. "Confirm, or adjust?"
 
-When the user asked for more than one direction to be built, each is its own page with its own showcase capture (`review/showcase-<name>.png`) and its own DESIGN-LOCK block, and one review covers them together (`review.md`, Directions side by side). Until the pick, the lint checks each component pair with both colours. When the user then picks one, the pick is finished here: a picked page that wore `colors.primary-proposed` has that value written to `colors.primary` with the tokens derived from it, the `-proposed` token is removed whichever page was picked, one line with the user's words goes to `docs/decisions.md`, and the lint runs again.
+When the user asked for more than one direction to be built, each is its own page with its own showcase capture (`review/showcase-<name>.png`) and its own DESIGN-LOCK block, and one review covers them together (`review.md`, Directions side by side). Until the pick, the lint checks each component pair with both colours. When the user then picks one, the pick is finished here: a picked page that wore `colors.primary-proposed` has that value written to `colors.primary` with the tokens derived from it, every `-proposed` token is removed whichever page was picked, one line with the user's words goes to `docs/decisions.md`, and the lint runs again.
 
 After the user confirms the prototype, offer the next altitude when the chain is not
 already on the major lane:
