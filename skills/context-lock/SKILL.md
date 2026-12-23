@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.5.1
+  version: 3.5.2
   suite: sanstudio
   gate: "1"
 ---
@@ -594,8 +594,8 @@ being designed, not from the product:
   logo or wordmark (the file it ships, and where it was taken from) and its
   current brand colour. The name and the logo stay as they are through every
   gate and on every scope: a redesign replaces the look around them. When
-  the brief itself supplies a new name or mark, that is the one recorded
-  here. The
+  the brief itself supplies a new name, mark or brand colour, that is the
+  one recorded here. The
   brand colour stays unless, on a redesign (`world` scope), the user picks a
   Gate 2 direction that proposed another. When the logo file cannot be fetched, set the name in text and
   record the gap; never draw a substitute mark.

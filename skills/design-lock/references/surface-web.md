@@ -101,16 +101,25 @@ browse tool the runtime has. Sources, in order:
 
 1. **No copyright (CC0 or public domain).** Wikimedia Commons answers a
    plain request without a key. This search returns only files with no
-   restrictions, each with its licence, its page (`descriptionurl`) and an
-   address sized near the width asked for (`thumburl`):
+   copyright restrictions, each with its licence, its page
+   (`descriptionurl`) and an address sized near the width asked for
+   (`thumburl`):
 
    ```
    https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=[subject]%20haslicense:unrestricted%20filetype:bitmap&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|extmetadata&iiextmetadatafilter=LicenseShortName&iiurlwidth=1400&format=json
    ```
 
+   A reply that carries an `error` object (the search is often "too busy")
+   is not an empty result: wait a few seconds and ask again, twice at most,
+   then go to the next source. Commons leans on archive scans and old
+   postcards. Add a word that pulls toward current photography (`photo`, a
+   recent year, or `Unsplash`, which is in the title of the stock photos
+   imported from it), and when the results are still archive material, go
+   to the next source.
+
    Openverse searches more collections the same way, but allows ten searches
-   a day for each network address without a key. On a 429, stop and use
-   Commons:
+   a day for each network address without a key. On a 429, stop asking it
+   for the day:
 
    ```
    https://api.openverse.org/v1/images/?q=[subject]&license=cc0,pdm
@@ -133,12 +142,17 @@ For every photo:
 - Record it in the notes: the photo's page URL, the source and the licence.
 - A bot check is never worked around, in any tool. When a site shows one,
   use another source.
-- People in photos follow `CR-CONTENT-008`.
+- People in photos follow `CR-CONTENT-008`. A free licence covers copyright
+  only: skip a photo whose title or description names the person, and any
+  uniformed or official personnel. A named real person is not a stand-in.
 
 Size the photo in its address. Unsplash and Pexels take
 `?w=1400&h=800&fit=crop` on the bare address: drop any query the address came
 with first. A Commons address takes no suffix: use the sized `thumburl` the
-search returned, as it is.
+search returned, as it is. On any other host (an Openverse result on Flickr
+or a museum site, a Pixabay address) the suffix does nothing: take the sized
+version the photo's own page offers, and check the file is under about 1 MB
+before using it.
 
 ```html
 <!-- Hero (Unsplash or Pexels address) -->

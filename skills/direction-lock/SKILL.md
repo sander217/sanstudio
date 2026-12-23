@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.5.1
+  version: 3.5.2
   suite: sanstudio
   gate: "2"
 ---
@@ -52,7 +52,9 @@ Flag gaps, construct minimal context, note reduced confidence.
 ### 1A: Pattern Research
 
 Start from the `references` in the research lock, which Gate 0 already read;
-search further only for what they leave open. Focus on:
+search further only for what they leave open. With no reference read and no
+search tool, report platform conventions only and say they come from memory:
+name no product as if it had been read. Focus on:
 - Direct competitors (same space, same use case)
 - Adjacent categories (similar shape, different domain)
 - Platform conventions (iOS HIG, Material, web standards)
@@ -213,25 +215,32 @@ On the component axis the Baseline is the reference direction (it names the
 products whose finish it matches), Colour-led takes the Baseline's source and
 the Concept is the own one; the three share a structure there, so the list
 test above is not applied. On convention work all three stand on convention
-(`Stands on: convention`) and no own direction is asked for. When the
-research lock says `desk_research: unavailable` and the user supplied no
-reference, no reference direction is asked for either: no product is named
-from memory as if it had been read.
+(`Stands on: convention`) and no own direction is asked for. When no
+reference was read (the research lock says `desk_research: unavailable`, or
+its `references` is empty, and the user supplied none), no reference
+direction is asked for either: no product is named from memory as if it had
+been read. On the component axis the Baseline and Colour-led then stand on
+convention (`Stands on: convention (the category's usual structure)`).
 
 **An existing product's identity.** The name and the logo are the same in
 every direction (`existing_identity` in the CONTEXT-LOCK block). The
 reference direction keeps the current brand colour. On a redesign (`world`
 scope) an own direction may propose another main colour: its card carries
 the `Brand colour` line with the reason, and the colour changes only if the
-user picks that direction. On `surface` scope every direction keeps it. A
-combined pick ("B, with A's grouping") keeps the current colour unless the
-user's reply names the new one. When the pick changes it, write the new
-value to `colors.primary` in the session `DESIGN.md` and one line to
-`docs/decisions.md` before printing the lock. When the user asks for more
-than one direction to be built before choosing, each page wears its own
-card's colour, a proposed one sits in `DESIGN.md` as
-`colors.primary-proposed`, and `colors.primary` changes only at the final
-pick.
+user picks that direction. A proposed colour is checked for contrast
+(`CR-COLOR-002`) with the text that sits on it before the card is shown. On
+`surface` scope every direction keeps it. A combined pick ("B, with A's
+grouping") keeps the product's colour unless the user's reply names the new
+one. When the pick changes it, write the new value to `colors.primary` in
+the session `DESIGN.md`, together with the tokens derived from the old one
+(`on-primary`, the hover and tint steps) and the colour's name in the
+`## Colors` prose, and one line to `docs/decisions.md` that keeps the old
+values, before printing the lock. A later pick (an `ITERATE` at this gate,
+or `BACK G2`) starts from the product's colour again: restore the old
+values first. When the user asks for more than one direction to be built
+before choosing, each page wears its own card's colour, a proposed one sits
+in `DESIGN.md` as `colors.primary-proposed`, and `colors.primary` changes
+only at the final pick, which Gate 3 carries out (design-lock, Step 22).
 
 ### Direction A: Doable MVP
 - Minimum viable version that solves the core problem completely

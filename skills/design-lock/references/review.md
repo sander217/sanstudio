@@ -105,20 +105,22 @@ with the evidence on the capture. Skip on `extend` scope.
 for each pair: are these two different layouts? List each first screen's
 regions in reading order. The same list with other words, colours or card
 contents is one direction built twice: a P1 on the page that was to be the
-model's own, and the disposition for that page is `rebuild`: a new first
-screen from another candidate the user saw at Gate 2, built once and reviewed
-again in full. With no such candidate the finding goes to
-the user with both lists, and the way back is `BACK G2`. For a direction
-marked own, also answer whether it could be reached from a named reference by
-changing words and colour. If it could, that is a P1. Skip this paragraph on
-the component axis and on convention work, where Gate 2 keeps one structure
-on purpose.
+model's own (the later-built page when neither or both were). It is not
+fixed inside Gate 3: the finding goes to the user with both lists, and the
+way back is `BACK G2`, where a replacement gets its card and the user's
+pick. The report's one disposition covers the rest of the review. For a
+direction marked own, also answer whether it could be reached from a named
+reference by changing words and colour. If it could, that is a P1. Skip this
+paragraph on the component axis and on convention work, where Gate 2 keeps
+one structure on purpose.
 
 **Identity kept.** On a redesign of an existing product: the name is
 unchanged, the logo is the product's own file and not a redrawing, and the
 brand colour is kept or changed exactly as `brand_colour` in the
-DIRECTION-LOCK block says (no block means kept). A redrawn logo, a changed
-name or a colour change that block does not carry is a P1.
+DIRECTION-LOCK block says (no block means kept), or as a line in
+`docs/decisions.md` that carries the user's own words says (a BASELINE
+sign-off, a pick made after more than one direction was built). A redrawn
+logo, a changed name or a colour change neither of them carries is a P1.
 
 **Mode check.** The first-viewport duty and self-check for the visitor mode
 (`skills/design-chain/references/modes.md`). For Persuade, the recall test: what could someone describe the next day after seeing only the first screen?
