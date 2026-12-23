@@ -104,7 +104,10 @@ Shadows or none, how containers separate (surface difference, hairline, space).
 
 ## Shapes
 
-Corner radius family, pill usage, icon style (outline or filled, stroke width).
+The tone your corners should carry (precise, neutral, soft, expressive; see
+`CR-RADIUS-001`), pill usage, icon style (outline or filled, stroke width),
+and the panel style you prefer for consoles and dashboards (Glass,
+Expressive, Precision Dark or solid).
 
 ## Components
 

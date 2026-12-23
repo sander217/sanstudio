@@ -180,9 +180,20 @@ reviewer can verify on a render.
   gradient behind running body copy; a gradient inside a chip, pill or small
   control. Without a recipe, no gradient.
 - `CR-COLOR-006` No glow. No zero-offset colored halo shadows, chromatic
-  "spotlights", neon bloom or frosted glass as decoration. A shadow carries an
+  "spotlights" or neon bloom. A shadow carries an
   offset and a soft blur, one per page at most, and an elevated surface is
-  never darker than its canvas.
+  never darker than its canvas. A glass panel is judged by `CR-GLASS-001`
+  instead of that last clause.
+- `CR-GLASS-001` Glass is a material with a job. A panel may be translucent
+  with a blurred backdrop when it floats over something the person wants to
+  keep seeing: a map, a camera, a photo, a video, their own content. It is
+  the first choice for the panels of a control console over a live picture.
+  With nothing behind it, use a solid panel; never paint a gradient so that
+  there is something to blur. One glass layer: the controls inside are a
+  plain fill. Text contrast is measured on the render at the worst spot
+  behind it, and a solid fallback covers reduced transparency. Recipes for
+  this and the two alternatives (Expressive, Precision Dark) are in
+  `skills/design-lock/references/panel-styles.md`.
 - `CR-COLOR-008` Light or dark is chosen from the use scene (who, where,
   under what light), never from the category ("developer tool, so dark").
   Write the one-line reason in `DESIGN.md`.
@@ -201,9 +212,30 @@ reviewer can verify on a render.
 - `CR-LAYOUT-004` The surface ladder: whitespace, then a hairline, then a tinted panel without an outline, then a card, which is set apart by its surface tone or one soft shadow, never by an outline (`UI-STROKE-001`). Use
   the lowest rung that works. Never a card inside a card, never white cards on
   a tinted page, never a bordered box inside a well, never a colored left
-  border thicker than 1px on a card, list item or callout. Card radii 12 to
-  16px, concentric inside (inner = outer minus padding); pills are for small
-  controls only.
+  border thicker than 1px on a card, list item or callout. Corners follow
+  `CR-RADIUS-001`.
+- `CR-RADIUS-001` One corner scale, chosen from the tone. Gate 1 names the
+  tone and writes the scale in `## Shapes`; the type and the icons share it
+  (tight corners with a plain technical face, full corners with a rounded
+  one). A corner is judged as a share of the box's short side, because 16px
+  is soft on a button and nearly square on a large panel:
+
+  | Tone | Controls | Cards and tiles | Large panels |
+  |---|---|---|---|
+  | precise (tools, instruments, data) | 8 to 12% | 4 to 6% | 2 to 4% |
+  | neutral (most products) | 20 to 25% | 6 to 10% | 4 to 6% |
+  | soft (glass, calm consumer) | 25 to 30%, or a capsule | 10 to 15% | 8 to 11% |
+  | expressive | full, selected about 30% | 15% to full | 11 to 14% |
+
+  The table sets the scale once, from the most common box of each kind; it is
+  not run again for every box. Siblings then share that radius whatever their
+  own size, and a screen ends with three or four radii. Large panels stop at
+  14px on precise, 24px on neutral, 48px on soft and 64px on expressive. A
+  button that stacks an icon over a label is a tile. A bar or a dock takes
+  the panels' radius, or a capsule when it is too short for that. Capsules
+  and circles aside, a bigger box never has a smaller radius than a box
+  inside it. Nested corners are concentric: inner = outer minus padding, and
+  never under the control step.
 - `CR-LAYOUT-005` Page scaffolds that read as templates `(default)`: same-size
   icon-heading-text cards as the page structure; three identical feature cards
   in a row; the giant-KPI hero (one huge figure, a caption, a row of minor stats); section numbers (01 / 02 / 03) when the sequence carries no
@@ -318,7 +350,8 @@ labels too large to rank, cards padded like posters.
 - `UI-STROKE-001` No stroke as container boundary. Cards, chips, list rows,
   sections and panels do not get a 1px border. Separate them with surface
   difference, hairline dividers or space. Allowed strokes: input fields, focus
-  rings, hairline dividers between rows. A bordered card or chip is a failure.
+  rings, hairline dividers between rows, the lit edge of a glass panel
+  (`CR-GLASS-001`). A bordered card or chip is a failure.
 - `UI-CHIP-001` Chips are for enumerable tags or filters only, at most one
   group per screen, never decoration. Grey-on-grey chips or a row of colored
   chips carrying information is a failure; use a fact row, hairline label or
@@ -437,7 +470,7 @@ labels too large to rank, cards padded like posters.
   the values Gate 1 measured from it. Where a measured value collides with
   one of these style lines, the measured value wins without a question:
   spacing and padding (`CR-SPACE-001`, `CR-OPERATE-001`), radii
-  (`CR-LAYOUT-004`), weights (`CR-TYPE-003`), label case and tracking
+  (`CR-RADIUS-001`), weights (`CR-TYPE-003`), label case and tracking
   (`CR-TYPE-005`, but never an eyebrow above a heading), surface values
   (`CR-COLOR-003`), the shadow count (`CR-COLOR-006`), bordered containers
   (`UI-STROKE-001`) and the target size on pointer surfaces (`UI-TAB-001`).

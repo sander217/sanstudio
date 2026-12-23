@@ -27,6 +27,7 @@ skills/
 │       ├── surface-web.md         # Web and marketing pages: hero rules, image methods, logo walls, section rhythm
 │       ├── surface-mobile-app.md  # Mobile app: A rules, device table, reference lookup, app QA lines
 │       ├── surface-operate.md     # Operate work surfaces: which layout rules apply, checklist variants
+│       ├── panel-styles.md        # Glass, Expressive, Precision Dark: when each fits, recipes, checks
 │       ├── craft-rules.md         # Binding, brand-independent rules with ids (UI-PILL-001, UI-STROKE-001, ...)
 │       ├── review.md              # Fresh-eyes review: captures, independent reviewer, heuristics, personas, P0-P3
 │       ├── INDEX.md               # Curated reference library lookup
