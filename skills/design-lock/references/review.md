@@ -74,7 +74,11 @@ it. Spawn it with only:
 - the session `DESIGN.md`, for the contract and its `## Session rules`;
 - `docs/decisions.md`, so a recorded departure from the contract is not
   reported as drift;
-- the HTML path and the capture paths;
+- the HTML path and the capture paths; when Gate 3 built more than one
+  direction, all of them in the same review, each with its `Stands on` line
+  from the Gate 2 card;
+- the `references` from the research lock, and `existing_identity` from the
+  CONTEXT-LOCK block;
 - the reference captures, when Gate 1 extracted a reference;
 - the output contract below.
 
@@ -95,6 +99,20 @@ the `CR-WORLD-001` cluster if it landed in one.
 
 **Promise check.** Each direction-contract block (IDEA, LOOK, JOURNEY, FIRST SCREEN, SIGNATURE MOVE, DONE WHEN): kept, partly kept or broken,
 with the evidence on the capture. Skip on `extend` scope.
+
+**Directions side by side.** When more than one direction was built, answer
+for each pair: are these two different layouts? List each first screen's
+regions in reading order. The same list with other words, colours or card
+contents is one direction built twice: the disposition is `fix`, and the one
+that was to be the model's own is rebuilt from another candidate. For a
+direction marked own, also answer whether it could be reached from a named
+reference by changing words and colour. If it could, that is a P1.
+
+**Identity kept.** On a redesign of an existing product: the name is
+unchanged, the logo is the product's own file and not a redrawing, and the
+brand colour is kept or changed exactly as the chosen direction's card
+proposed. A redrawn logo, a changed name or an undeclared colour change is a
+P1.
 
 **Mode check.** The first-viewport duty and self-check for the visitor mode
 (`skills/design-chain/references/modes.md`). For Persuade, the recall test: what could someone describe the next day after seeing only the first screen?
@@ -271,6 +289,8 @@ Craft: <holds|gives away>   Heuristics: <total>/<max>
 
 ## Specificity
 ## Promise check
+## Directions side by side  (when more than one was built)
+## Identity kept  (redesign of an existing product)
 ## Craft verdict
 ## Heuristics  (<total>/<max>)
 ## Personas

@@ -8,9 +8,9 @@ Works in Claude Code and any agent that loads `SKILL.md` folders. Ships no scrip
 
 | Gate | Skill | Answers | Artifact |
 |---|---|---|---|
-| G0 | research-synthesis | Why does the user want this, what does the evidence support, what is unknown | `research/report.md` |
+| G0 | research-synthesis | Why does the user want this, what does the evidence support, what is unknown. Desk research runs by default when the agent can search | `research/report.md` |
 | G1 | context-lock | Who it is for, which surface, which colors and fonts, which rules fit the scenario | `DESIGN.md` |
-| G2 | direction-lock | Three ways to solve it, each tied to a finding | `html/directions/` |
+| G2 | direction-lock | Three ways to solve it, each tied to a finding. One stands on named references, one is the model's own | `html/directions/` |
 | G3 | design-lock | What the chosen way looks like, real content, lint passed | `html/`, `review/` |
 | G4 | production-lock | What engineering needs to build it | `docs/` |
 
@@ -52,6 +52,7 @@ Refine verbs give scoped passes at Gate 3: `ITERATE polish|bolder|quieter|distil
 
 - **Visitor mode** (Persuade, Operate, Read, Experience) sets the ambition: a landing page commits to a point of view, a dashboard commits to precision and one signature move.
 - **The rut.** Gate 2 names the page the category always ships and its predictable opposite, refuses both, and picks three directions from a candidate pool by spread rather than rank.
+- **Where a direction comes from.** At least one direction stands on references named from the research and at least one is the model's own idea. Each card says which, and the review checks that two built directions are different layouts.
 - **Direction contract.** Six short blocks (idea, look, journey, first screen, signature move, done when) that Gate 3 builds to.
 - **Fresh-eyes review.** Gate 3's result is captured in a browser and reviewed by a context that did not build it: specificity, Nielsen heuristics, persona walks, P0 to P3 issues, and a ship, fix, rebuild or recapture disposition.
 

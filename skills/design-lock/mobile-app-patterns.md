@@ -709,34 +709,39 @@ Use `#121212` (Material) with tonal elevation that adds slight tint as surfaces 
 
 App screens need different image treatment than web pages.
 
-**ALWAYS use full `<img>` tag with explicit px dimensions.** Unsplash URLs WILL break if 
+**ALWAYS use full `<img>` tag with explicit px dimensions.** Photo URLs WILL break if
 you omit the size in the URL or the inline style. These are the only formats that render:
 
-### Correct Unsplash format for app images
+### Image format for app images
+
+`[photo address]` is the address of one specific photo found by the methods
+in `skills/design-lock/references/surface-web.md` (Image Strategy). Keyword
+URLs on `source.unsplash.com` no longer work. People in photos follow
+`CR-CONTENT-008`.
 
 ```html
 <!-- List thumbnail (60x60, square, rounded) -->
-<img src="https://source.unsplash.com/120x120/?restaurant,interior"
+<img src="[photo address]?w=120&h=120&fit=crop"
      style="width:60px;height:60px;border-radius:10px;object-fit:cover;flex-shrink:0;" alt="..." />
 
 <!-- List thumbnail (56x56, slightly smaller) -->
-<img src="https://source.unsplash.com/112x112/?coffee,cafe"
+<img src="[photo address]?w=112&h=112&fit=crop"
      style="width:56px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="..." />
 
 <!-- Featured card hero (full width, tall) -->
-<img src="https://source.unsplash.com/800x480/?restaurant,atmospheric,interior"
+<img src="[photo address]?w=800&h=480&fit=crop"
      style="width:100%;height:200px;object-fit:cover;border-radius:0;" alt="..." />
 
 <!-- Detail screen hero (full width) -->
-<img src="https://source.unsplash.com/800x600/?[subject],detail,professional"
+<img src="[photo address]?w=800&h=600&fit=crop"
      style="width:100%;height:240px;object-fit:cover;" alt="..." />
 
 <!-- Profile avatar (circular) -->
-<img src="https://source.unsplash.com/200x200/?portrait,professional,face"
+<img src="[photo address]?w=200&h=200&fit=crop"
      style="width:44px;height:44px;border-radius:50%;object-fit:cover;" alt="..." />
 
 <!-- Profile avatar (larger) -->
-<img src="https://source.unsplash.com/200x200/?portrait,professional"
+<img src="[photo address]?w=200&h=200&fit=crop"
      style="width:72px;height:72px;border-radius:50%;object-fit:cover;" alt="..." />
 ```
 

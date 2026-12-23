@@ -76,7 +76,7 @@ For each section that needs an image, construct a specific query:
 | Problem | "[pain point] [context] photo" | "person frustrated waiting room crowded" |
 | Solution | "[product/service] in action" | "dentist patient smiling consultation" |
 | Feature | skip image, use SVG icon (16-24px) | — |
-| Testimonial | "professional headshot business portrait" | — |
+| Testimonial | only a testimonial the brief supplied: its own photo, or initials (`CR-CONTENT-005`) | — |
 | Social proof | no image — text stats or simple SVG logos | — |
 | CTA | no image — gradient bg + bold text | — |
 
@@ -87,35 +87,50 @@ For each section that needs an image, construct a specific query:
      border-radius: var(--radius);" />
 ```
 
-### Method 2: Unsplash direct URL (FALLBACK)
+### Method 2: a photo that is free to use (FALLBACK)
 
-If image_search is unavailable, use Unsplash source URLs directly — **no fetch needed**,
-these embed immediately in `<img src="">`:
+If image_search is unavailable, find one specific photo with the search or
+browse tool the runtime has. Sources, in order:
 
-```
-https://source.unsplash.com/[WIDTH]x[HEIGHT]/?[keyword1],[keyword2]
-```
+1. **No copyright (CC0 or public domain).** Openverse searches these without
+   a key and returns the image address, the licence and the source page. It
+   limits requests without a key, so make a few searches, not many:
 
-Examples:
+   ```
+   https://api.openverse.org/v1/images/?q=[subject]&license=cc0,pdm
+   ```
+
+   Wikimedia Commons is the other open door: each file page states its
+   licence. Take the ones marked public domain or CC0.
+
+2. **Free licence, no credit needed:** Unsplash, Pexels, Pixabay. The
+   photographer keeps the copyright; the licence is what allows the use.
+   Open the photo's own page and take the image address it serves.
+
+For every photo:
+
+- Use the address of one photo you looked at. Never guess an id, and never
+  write a keyword URL: `source.unsplash.com` was shut down in 2024 and
+  returns nothing.
+- Look at the photo. One that does not show the section's subject is worse
+  than no photo.
+- Check the address loads as an image before the capture.
+- Record it in the notes: the photo's page URL, the source and the licence.
+- A site that answers with a bot check is left alone. Use another source.
+- People in photos follow `CR-CONTENT-008`.
+
+Unsplash and Pexels addresses take a size: `?w=1400&h=800&fit=crop`.
+
 ```html
-<!-- Hero: dental clinic -->
-<img src="https://source.unsplash.com/1400x800/?dental,clinic,modern"
-     style="width:100%;height:480px;object-fit:cover;" alt="..." />
-
-<!-- Person / headshot -->
-<img src="https://source.unsplash.com/400x400/?professional,portrait,business"
-     style="width:80px;height:80px;border-radius:50%;object-fit:cover;" alt="..." />
-```
-
-Keep keywords specific — `dental,clinic,modern` beats `medical`. Use 2-3 keywords max.
-
-**If `source.unsplash.com` returns broken/blank images** (it throttles), fall back to
-seeded Picsum — deterministic, never 404s, the seed describes the slot:
-
-```html
-<img src="https://picsum.photos/seed/dental-clinic-interior/1400/800"
+<!-- Hero -->
+<img src="[photo address]?w=1400&h=800&fit=crop"
      style="width:100%;height:480px;object-fit:cover;" alt="..." />
 ```
+
+When no photo of the subject can be reached, go to Method 3. Seeded Picsum
+(`https://picsum.photos/seed/[slot]/1400/800`) always loads but shows an
+unrelated photo, so it fits only a slot where any calm photograph works,
+never a person, a product or a place the copy names.
 
 ### Social-proof logos — real SVG marks, never plain text
 
@@ -153,7 +168,7 @@ the section to work without one.
 ### Prototype durability — external-URL risk
 
 A self-contained HTML prototype that pulls its **identity images** (faces, avatars,
-the hero) from a live third-party URL (`i.pravatar.cc`, `source.unsplash.com`,
+the hero) from a live third-party URL (`i.pravatar.cc`, a photo library's image host,
 `picsum.photos`) silently breaks offline, on a blocked network, or when the service
 throttles — and the empty slots then expose whatever sits on top of them. For any
 prototype meant to be **double-clicked, demoed, or archived** (not just screenshotted

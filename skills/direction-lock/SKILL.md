@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.4.0
+  version: 3.5.0
   suite: sanstudio
   gate: "2"
 ---
@@ -51,7 +51,8 @@ Flag gaps, construct minimal context, note reduced confidence.
 
 ### 1A: Pattern Research
 
-Search how this problem has been solved. Focus on:
+Start from the `references` in the research lock, which Gate 0 already read;
+search further only for what they leave open. Focus on:
 - Direct competitors (same space, same use case)
 - Adjacent categories (similar shape, different domain)
 - Platform conventions (iOS HIG, Material, web standards)
@@ -113,6 +114,7 @@ Before any direction, write in the brief:
 RUT
 Category default: [from CONTEXT-LOCK, sharpened]
 Predictable opposite: [the reflexive escape from it]
+Category colour: [the main colour this category usually wears]
 Mechanism: [the product's mechanism in one sentence]
 Audience scene: [where and how they meet this surface]
 First idea: [what came to mind first, and what replaced it]
@@ -123,6 +125,11 @@ Neither rut line may become a direction, and no direction may land in a
 the component axis the Baseline is the category's usual structure on
 purpose and is exempt from this line; Colour-led and Concept are not. On
 convention work (Step 3) neither rut line applies to the metaphors.
+
+The category colour is part of the rut. A brand, a contract or a reference
+that fixes the main colour settles it. When none does, a direction takes the
+category colour only with a reason from this product on its card, and on
+`world` scope the three never all wear it.
 
 For `world` scope, and `surface` scope when the structure is genuinely open,
 build the candidate pool (`modes.md` § Candidate pool and spread): five to seven
@@ -183,6 +190,35 @@ how work areas divide the screen, which data leads and the density, never the
 controls; Read varies the navigation and column system; Experience varies what
 leads.
 
+**Where each direction comes from.** Of the three, at least one stands on
+references and at least one is your own. Each card says which.
+
+- **Reference:** names one to three products or pages from the research lock
+  or Step 1A and what it takes from each (a structure, an interaction, a way
+  of showing one number). It is still not the category default: it takes
+  what makes a named reference better than the usual page.
+- **Own:** an idea that cannot be reached by starting from any reference
+  found and changing its words, colours or content. One sentence says what
+  makes it yours.
+
+The label is a claim, so test it before showing the three. Write each
+direction's first screen as its regions in reading order (for example: side
+nav, four figures, line chart, table). An own direction whose list matches
+the reference direction's, or the page of any reference found, is not own:
+replace it. Two directions with the same list are one direction, whatever
+they are called.
+
+On the component axis the Baseline is the reference direction (it names the
+products whose finish it matches) and the Concept is the own one. On
+convention work all three stand on convention and no own direction is asked
+for.
+
+**An existing product's identity.** The name and the logo are the same in
+every direction (`existing_identity` in the CONTEXT-LOCK block). The
+reference direction keeps the current brand colour. An own direction may
+propose another main colour: its card carries the `Brand colour` line with
+the reason, and the colour changes only if the user picks that direction.
+
 ### Direction A: Doable MVP
 - Minimum viable version that solves the core problem completely
 - NOT a crappy version of the ideal — a complete solution to a reduced scope
@@ -207,6 +243,9 @@ leads.
 
 Answers finding: [C<n> from the research lock, or "assumption: ..." if none]
 From candidate: [#n of N in the pool, name] | structure-only (surface scope)
+Stands on: reference ([product or page]: [what is taken]; ...) | own ([what makes it yours, one sentence])
+First screen: [its regions in reading order]
+Brand colour: kept [#hex] | change [#current] -> [#proposed], [reason]   (existing product only)
 Signature move: [the one product-specific device, named concretely]
 Differs on: [information architecture | interaction | composition | emphasis]
 What it solves: [core problem]
@@ -227,6 +266,7 @@ After all three, give your recommendation, a hybrid or a starting point, not "pi
 
 Three directions that differ only in color, radius or type are one direction.
 If two share the same `Differs on` axis and layout, replace one before showing them.
+Compare the `First screen` lines: the same regions in the same order is the same layout.
 On convention work the three differ in drawing only, by design.
 On the component axis the three share a structure by design and differ in
 finish, colour and idea instead; this check does not apply there.
@@ -319,6 +359,9 @@ DONE WHEN: [review disposition ship, craft rules checked, risks named]
 schema: 2.0
 chosen_direction: [name]
 direction_type: MVP|IDEAL|CREATIVE|HYBRID|BASELINE|COLOUR-LED|CONCEPT|DRAWING
+direction_source: reference|own|convention
+references_used: [the products or pages the chosen direction stands on] | none
+brand_colour: kept | changed [#current -> #proposed] | n/a
 core_decisions: [JSON array]
 feasibility: GREEN|YELLOW|RED
 key_constraint: [one line]
@@ -355,7 +398,7 @@ Acknowledge → PARTIAL block → summarize progress.
 ## Rules
 
 1. **Research is a weapon.** Every finding should help the designer act.
-2. **Three directions, always.** MVP ≠ worse version. Wildcard ≠ padding.
+2. **Three directions, always.** MVP ≠ worse version. Wildcard ≠ padding. At least one stands on named references, at least one is your own, and each card says which.
 3. **Visual contract is a hard constraint.** Don't propose directions that violate it. On the component axis, Colour-led may propose one posture step bolder than Gate 1 locked: it names the change on its card as `posture change`, and the user approves it or not. That is a proposal, not a violation.
 4. **Engineering translations are for saying out loud.** Write what works in a meeting.
 5. **User data outweighs patterns.** Never override real evidence without explanation.

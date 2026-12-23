@@ -3,7 +3,7 @@ name: design-chain
 description: One entry point for the whole sanstudio design pipeline. Turns a design request plus evidence into research, a locked visual contract, meaningfully different directions, a hi-fi mockup and, when asked, a production design package, pausing for your decision at every gate.
 when_to_use: Use when the user wants to design, redesign, critique or iterate on any interface (website, landing page, mobile app, dashboard, component or flow) and has not named a single gate. Triggers include "design this", "redesign", "make a mockup", "I need a landing page", "help me design", "幫我設計", "設計一個", "改一下這個 UI", a UI screenshot, a Figma link or a reference URL. Do not use for a one-line copy fix or a question that needs no design artifact.
 metadata:
-  version: 3.4.0
+  version: 3.5.0
   suite: sanstudio
   role: orchestrator
 ---
@@ -77,6 +77,8 @@ Read only the current gate's SKILL.md when you enter it; the files read ahead ar
 
 Invoke `research-synthesis` with the request and all supplied material. It decides its mode (Synthesize, Explore, Evaluate or Refresh). The minimum deliverable, even on the fast lane, answers: why does the user want this, what evidence supports the problem, what evidence supports any proposed solution, and what is unknown. It ends with a `---RESEARCH-LOCK---` block. Write the full report to `research/report.md`.
 
+When the runtime has a search tool, desk research is part of G0 on every lane, for a real product and an invented one: the product's own public pages first, then comparable products and the domain facts the design rests on, with every source and its URL in the report (`research-synthesis`, Desk research in the Design Chain). The lane sets how deep it goes.
+
 If the user passes `research: provided` with their own findings, run Evaluate on that material instead of starting from zero. There is no `research: skip`.
 
 ### G1 Context lock
@@ -85,7 +87,7 @@ Invoke `context-lock` with the research lock. Its key insight must cite at least
 
 ### G2 Direction lock, standard and major
 
-Invoke `direction-lock`. It first names the rut (the category default and its predictable opposite), builds a candidate pool from the audience's world and picks three by spread, not rank. The three must differ in information architecture, interaction, composition or visual emphasis, never only in color, and vary what the visitor mode allows. Each states which research finding it answers, what it optimizes, and its cost. One is recommended; the familiar version (the category's usual answer, done well) is offered as a quiet option. On lock it writes the six-block direction contract (`references/modes.md`) that G3 builds to.
+Invoke `direction-lock`. It first names the rut (the category default and its predictable opposite), builds a candidate pool from the audience's world and picks three by spread, not rank. At least one of the three stands on references named from the research, at least one is the model's own idea, and each card says which. The three must differ in information architecture, interaction, composition or visual emphasis, never only in color, and vary what the visitor mode allows. Each states which research finding it answers, what it optimizes, and its cost. One is recommended; the familiar version (the category's usual answer, done well) is offered as a quiet option. On lock it writes the six-block direction contract (`references/modes.md`) that G3 builds to.
 
 ### G3 Design lock
 
@@ -126,6 +128,8 @@ At the end of the lane, list what exists and where:
 | Production package (G4) | `docs/` |
 | Decision record | `docs/decisions.md` |
 | Handoff blocks | printed in the chat; a run with nobody at the gates also appends them to `docs/handoffs.md` |
+
+Print the full path of every deliverable, the hi-fi file first. When the user named a file or a folder for the result, the finished mockup is written there as well (a bare file name is relative to the working directory, not the session folder), and that copy is identical to the session's own under `html/` when the gate ends.
 
 Then state remaining risks and evidence gaps in two or three lines. Do not describe the mockup as production code. Production code lives in the user's product repository, which this chain never writes.
 

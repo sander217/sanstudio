@@ -106,6 +106,11 @@ lines in the direction brief:
 Both are the rut. Neither may be one of the three directions. They are named so
 everyone can see what the directions are refusing.
 
+The main colour the category usually wears belongs to the category default
+(for much software it is blue). When a brand, a contract or a reference
+fixes the main colour, that settles it. When none does, taking the category
+colour needs a reason from this product, written where the colour is set.
+
 Also refuse the clusters AI interfaces fall into regardless of subject when
 the brief leaves the aesthetic free (`CR-WORLD-001`): an off-white paper ground with a sharp serif headline and a rust or tomato accent; a black screen lit by one electric color with glow; newspaper rules with a slanted serif display and tiny spaced-out monospace captions; neo-brutalist slabs of bright color with black outlines, solid drop shadows and squeezed bold type. Each is legitimate when the brief, `TASTE.md` or a
 contract calls for it. Landing in one when nothing called for it means the
@@ -128,6 +133,8 @@ For `world` scope (and `surface` scope when the structure is genuinely open):
    reading never fills all three slots.
 5. Pair each chosen candidate with a scope cut (Doable MVP, Ideal, Creative
    Wildcard) so the three differ on both axes.
+6. Say where each of the three comes from: at least one stands on named
+   references, at least one is your own (direction-lock, Step 3).
 
 Show the full pool in one compact table under the three directions, so the
 user can pull a different candidate in by number.
