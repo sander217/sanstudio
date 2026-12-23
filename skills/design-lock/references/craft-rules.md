@@ -86,7 +86,9 @@ reviewer can verify on a render.
   pretending to be a dashboard, a task list or a terminal.
 - `CR-CONTENT-007` Illustration is real or absent. No sketch-style SVG scenes,
   no `feTurbulence` grain as art, no geometric mask faking a photo cut-out.
-  Crisp vector geometry (diagrams, shapes, linework) stays first class. In a
+  Crisp vector geometry (diagrams, shapes, linework) stays first class, and
+  so does a flat drawing of the product that changes with the person's
+  choices (the cone being built). In a
   product UI a person appears as a supplied photo, a stock photo used under
   `CR-CONTENT-008`, or initials; a face or figure drawn in SVG is
   illustration and fails this rule.
@@ -136,7 +138,8 @@ reviewer can verify on a render.
   (300 beside 700, 400 beside 800), never 500 beside 600. On Operate the
   weights follow roles instead (`CR-OPERATE-003`).
 - `CR-TYPE-004` Display: tracking between -0.02em and -0.04em on a
-  regular-width face, never tighter than -0.04em; line-height 1.0 to 1.15. A
+  regular-width Latin face, never tighter than -0.04em, and 0 on Chinese,
+  Japanese and Korean; line-height 1.0 to 1.15. A
   heading is one weight, one style, one color: no single word set apart by
   italic, color, weight or highlight. Body: 16px minimum on Persuade, Read
   and Experience surfaces; an Operate surface may declare a dense body of 13
@@ -158,10 +161,12 @@ reviewer can verify on a render.
   Semantic colors (success, danger, warning) do not count but stay restrained.
   A color that only marks state (an alert, a value over its limit) is semantic
   wherever it appears; the accent is the one color that marks interaction or
-  identity. Tints and shades of one hue count as that one color.
+  identity. Tints and shades of one hue count as that one color. The colors of
+  the content itself (a photo, a map, the products on sale) do not count.
 - `CR-COLOR-002` Body text contrast is WCAG AA or better (4.5:1 for body; 3:1 for large text, icons, focus indicators and input borders). Low-contrast grey body text is a
   failure. Grey text never sits on a colored surface; tint secondary text from
-  the surface or foreground hue.
+  the surface or foreground hue. As in WCAG, a disabled control is exempt, and
+  so is a picture of a product whose name is printed beside it.
 - `CR-COLOR-003` No pure `#000` as surface or text, and no pure `#fff` as
   text. Pure `#fff` is allowed as a light surface (a page, a panel, a card):
   a clean white panel is a real choice. The rest of the neutral ladder
@@ -187,7 +192,8 @@ reviewer can verify on a render.
 - `CR-GLASS-001` Glass is a material with a job. A panel may be translucent
   with a blurred backdrop when it floats over something the person wants to
   keep seeing: a map, a camera, a photo, a video, their own content. It is
-  the first choice for the panels of a control console over a live picture.
+  the first choice for the panels of a control console over a live picture,
+  unless the screen is watched for hours (then Precision Dark).
   With nothing behind it, use a solid panel; never paint a gradient so that
   there is something to blur. One glass layer: the controls inside are a
   plain fill. Text contrast is measured on the render at the worst spot
@@ -211,7 +217,7 @@ reviewer can verify on a render.
   (weighted left, right, top or bottom); centering everything means no choice was made.
 - `CR-LAYOUT-004` The surface ladder: whitespace, then a hairline, then a tinted panel without an outline, then a card, which is set apart by its surface tone or one soft shadow, never by an outline (`UI-STROKE-001`). Use
   the lowest rung that works. Never a card inside a card, never white cards on
-  a tinted page, never a bordered box inside a well, never a colored left
+  a tinted page (one large white work panel is not a card), never a bordered box inside a well, never a colored left
   border thicker than 1px on a card, list item or callout. Corners follow
   `CR-RADIUS-001`.
 - `CR-RADIUS-001` One corner scale, chosen from the tone. Gate 1 names the
@@ -224,18 +230,24 @@ reviewer can verify on a render.
   |---|---|---|---|
   | precise (tools, instruments, data) | 8 to 12% | 4 to 6% | 2 to 4% |
   | neutral (most products) | 20 to 25% | 6 to 10% | 4 to 6% |
-  | soft (glass, calm consumer) | 25 to 30%, or a capsule | 10 to 15% | 8 to 11% |
+  | soft (calm consumer, leisure) | 25 to 30%, or a capsule | 10 to 15% | 8 to 11% |
   | expressive | full, selected about 30% | 15% to full | 11 to 14% |
 
   The table sets the scale once, from the most common box of each kind; it is
   not run again for every box. Siblings then share that radius whatever their
   own size, and a screen ends with three or four radii. Large panels stop at
-  14px on precise, 24px on neutral, 48px on soft and 64px on expressive. A
-  button that stacks an icon over a label is a tile. A bar or a dock takes
-  the panels' radius, or a capsule when it is too short for that. Capsules
-  and circles aside, a bigger box never has a smaller radius than a box
-  inside it. Nested corners are concentric: inner = outer minus padding, and
-  never under the control step.
+  14px on precise, 24px on neutral, 48px on soft and 64px on expressive. When
+  two tones fit, a screen whose main part is a table, a chart or a gauge is
+  precise. A button that stacks an icon over a label is a tile. A bar or a
+  dock takes the panels' radius, or a capsule when it is too short for that.
+  Capsules and circles aside, a bigger box never has a smaller radius than a
+  box inside it. A narrow panel whose share breaks that takes the control's
+  radius plus its padding, up to the tone's stop, and the other panels follow
+  it. A box that sits in a panel's corner is concentric with it: inner =
+  outer minus padding, and never under the control step; on precise that
+  often leaves two radii, which is right. On expressive the corner shows
+  state, so a control or a tile that can be selected keeps its own step there
+  and only stays under the panel's radius.
 - `CR-LAYOUT-005` Page scaffolds that read as templates `(default)`: same-size
   icon-heading-text cards as the page structure; three identical feature cards
   in a row; the giant-KPI hero (one huge figure, a caption, a row of minor stats); section numbers (01 / 02 / 03) when the sequence carries no
@@ -310,7 +322,12 @@ labels too large to rank, cards padded like posters.
   figure the screen is about; the dense body floor in `CR-TYPE-004` (13px for
   running text) still holds. Weights follow roles: regular for text, medium
   for labels and the active item, semibold for titles. The extremes rule in
-  `CR-TYPE-003` applies to display type only.
+  `CR-TYPE-003` applies to display type only. Farther than about 60cm these
+  sizes are too small: start from a character height of 1/200 of the viewing
+  distance for the smallest text and 1/150 for figures read at a glance, in
+  real millimetres on that screen. The character height is about the font
+  size in Chinese and 0.7 of it in digits and Latin capitals. Group labels
+  (`CR-OPERATE-004`) follow the same minimum.
 - `CR-OPERATE-004` Group labels. A label that names a group of rows, a panel
   section or a table column may be 11 or 12px uppercase with 0.04 to 0.08em
   tracking, in the UI face or the mono face. It names something on the
@@ -319,7 +336,8 @@ labels too large to rank, cards padded like posters.
 - `CR-OPERATE-005` Figures. Counts, shortcuts, timestamps, units and axis
   labels use tabular figures or the mono face, sit in a quieter ink than the
   label they belong to and share one right edge. This is measurement, which
-  `CR-TYPE-006` allows.
+  `CR-TYPE-006` allows. A figure that is what the column is scanned for (an
+  arrival time, an amount due) keeps full ink.
 - `CR-OPERATE-006` Marks in rows. A meter, sparkline or timeline drawn inside
   a row is read at a glance or it is noise. It shows one quantity on one
   scale shared by every row, its figure is printed beside it, and it is at
