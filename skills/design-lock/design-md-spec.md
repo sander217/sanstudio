@@ -165,8 +165,9 @@ needs new tokens — propose adding them, don't silently invent.
 ### Gate 3 (`/design-lock`)
 
 - Load the DESIGN.md before any HTML
-- Use token names directly: `<button class="btn-primary" data-bg="{colors.primary}">`
-- HTML inline styles use the resolved hex values (commenting the token name)
+- Token names live in the stylesheet as custom properties (`--primary` for
+  `{colors.primary}`), never as attributes or notes on the page
+- HTML inline styles use the resolved hex values
 - Every Hi-Fi Fill Checklist run also runs DESIGN.md lint rules
 - Failed `contrast-ratio` = block, fix, regenerate
 

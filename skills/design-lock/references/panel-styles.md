@@ -53,9 +53,11 @@ paint blobs or a gradient so that there is something to blur.
   has a fill. White text on a white patch, bare and on a 15% fill: 5.2 and
   3.8:1 at 65%, 7.2 and 4.9:1 at 75%. Coloured text stays on the bare panel.
 - **Daylight takes the light sheet:** white at 65 to 72% with dark text, and
-  controls filled with the dark ink at 8%. It held 4.5:1 with solid black
-  behind it, so it suits a moving backdrop too. The on state is then the dark
-  ink with white text.
+  controls filled with the dark ink at 8%. The full ink held 4.5:1 with
+  solid black behind it, so it suits a moving backdrop too. A lighter second
+  ink did not (3.9:1, and 3.5 on a filled control): there, use the full ink
+  or raise the white to 78%. The on state is then the dark ink with white
+  text, or the main colour where the taste file gives it to states.
 - **Light on the edge:** one bright line inside the top edge and a faint one
   around it. This is the material, not a border (`UI-STROKE-001`).
 - **On state:** solid white with dark text, and the same for the filled part
@@ -64,7 +66,11 @@ paint blobs or a gradient so that there is something to blur.
   8px so its edge survives a white picture.
 - **One shadow recipe** shared by every floating panel is one shadow for
   `CR-COLOR-006`. Where small panels sit close together, use a tighter one
-  for all of them (`0 12px 32px` at 28%); the large one turns to haze.
+  for all of them (`0 12px 32px` at 28%); the large one turns to haze. The
+  light sheet has its own, lighter one at every size: `0 12px 32px` at 18%.
+- **These shadows are the values for glass.** A shadow limit in the taste file
+  is for solid surfaces. The two do not conflict: keep the recipe here, take
+  the shadow's hue from the picture, and leave the strength as written.
 - **The tint below is the declared recipe** `CR-COLOR-005` asks for: copy it
   into `DESIGN.md`. Labels and figures sit on it, never running copy.
 - **Leave the picture room.** About a third of it, with its subject, stays
@@ -88,6 +94,9 @@ paint blobs or a gradient so that there is something to blur.
 }
 .panel.light {                         /* text #10262B; fallback #E6EDEE */
   background: linear-gradient(rgb(255 255 255 / .72), rgb(255 255 255 / .65));
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .9),
+              inset 0 0 0 1px rgb(255 255 255 / .35),
+              0 12px 32px rgb(7 25 29 / .18);
 }
 @media (prefers-reduced-transparency: reduce) {
   .panel, .panel.over-mix, .panel.over-dark {
@@ -154,7 +163,9 @@ standard behind it. It is quiet because every step is measured.
   panels.
 - Glass still shows the backdrop in every panel, judged on the real picture
   and not on the white and near-black tests. A panel you cannot see through
-  there is a failed Glass panel, whatever its CSS says.
+  there is a failed Glass panel, whatever its CSS says. When only a pale, even
+  picture is behind it, keep the contrast and give the picture deeper tones,
+  or make that one panel solid and record it.
 - The solid fallback is captured once, from a temporary copy with its media
   query forced on, and holds the same layout.
 - Corners pass `CR-RADIUS-001`: tone, size steps, nesting.

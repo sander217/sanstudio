@@ -102,6 +102,8 @@ shown plain. The backdrop is presentation and never enters the mockup.
 ## Elevation & Depth
 
 Shadows or none, how containers separate (surface difference, hairline, space).
+A shadow limit here is for solid surfaces; glass panels follow the recipe in
+`panel-styles.md`.
 
 ## Shapes
 

@@ -96,7 +96,33 @@ A silent single-context review is a failed review.
 ## 3. What the reviewer returns
 
 **Specificity verdict.** Was this made for this product, or would it fit a different product with only the logo swapped? Cover the name and say what remains. Name
-the `CR-WORLD-001` cluster if it landed in one.
+the `CR-WORLD-001` cluster if it landed in one. When the CONTEXT-LOCK block
+carries `invented_subject`, judge the subject too: one of the three this kind
+of screen is always shown with, or in a set two main regions of the same
+kind, is a P1. In a set the later piece is rebuilt with another subject; on a
+single screen it goes to the user as `BACK G1`, and the disposition covers
+the rest.
+
+**Removal test.** Everything on the screen has a job. On each screen take at
+least five things, the least needed looking first, among them one picture,
+one control and one gap (no picture on the screen: say so and take another
+thing). Write one line for each: what does the person lose without it?
+
+- A loss in the person's own terms, something they could no longer see,
+  decide or do, keeps it.
+- "Balance", "it fills the space", "it feels premium", or a thing another
+  part of the screen already says, is no loss. That is a P1: take it off, or
+  give it the job.
+- For a picture, name the sentence it proves (`CR-CONTENT-009`).
+- For a control, use it, or read its handler in the HTML when you cannot.
+  Try the printed shortcuts too. Drawn and dead is a P1 (`CR-FINISH-003`).
+- For a gap, name the relation it shows, then find the same relation
+  elsewhere on the screen: a different gap there fails `CR-LAYOUT-006`.
+
+The test asks for purpose, not for less. A large or unusual drawing that
+carries the decision has the strongest job on the screen, and cutting it to
+look calmer is the failure. Return the lines themselves: "passed" without
+them is a test that was not run.
 
 **Promise check.** Each direction-contract block (IDEA, LOOK, JOURNEY, FIRST SCREEN, SIGNATURE MOVE, DONE WHEN): kept, partly kept or broken,
 with the evidence on the capture. Skip on `extend` scope.
@@ -155,6 +181,10 @@ own, from the captures:
   `skills/design-lock/references/panel-styles.md`. A miss is a P1.
 - When a reference was supplied, check `CR-FINISH-003` against it: its
   modules, content and actions must not reappear. A copied module is a P1.
+- When the CONTEXT-LOCK block names a `host`, ask two things of the capture:
+  could the interface pass as the host's own, and is the thing being worked
+  on the richest part of the screen? A main colour of the app's own, or an
+  object drained to outlines or grey, is a P1 (`CR-HOST-001`, `CR-HOST-002`).
 - On Operate, read every meter, sparkline or timeline drawn inside a row
   (`CR-OPERATE-006`). Say what it shows and compare two rows without a
   legend. One you cannot read is a P1: redraw it or keep only the number.
@@ -300,6 +330,7 @@ Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>
 Craft: <holds|gives away>   Heuristics: <total>/<max>
 
 ## Specificity
+## Removal test  (thing | what the person loses without it | keep, remove or give it the job)
 ## Promise check
 ## Directions side by side  (when more than one was built)
 ## Identity kept  (redesign of an existing product)

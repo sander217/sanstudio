@@ -92,6 +92,33 @@ Rules:
 - `world` scope needs at least the standard lane. An `extend` job never runs a
   direction round.
 
+## The invented subject
+
+Only when the brief leaves the product or the situation to you ("for products
+of your choosing"). A real product, or a subject the user named, stays as
+given. Pick it before the research, which reads that subject's facts.
+
+1. **Name the usual three.** Write down the three subjects this kind of
+   screen is most often shown with: the first ones that come to mind. None of
+   them is used.
+2. **Pick by the shape of the data.** Take a subject whose work has a shape of
+   its own (its own order, unit, figure or process) that the screen can be
+   built around. Records with a name, an owner, a status and a date are the
+   shape of every tool, so they are nobody's own. It is still a real job: its
+   words and rules can be looked up, and someone needs this screen to do it.
+3. **In a set, no shape twice.** Give each piece one line with its subject,
+   its shape and its main region. Two main regions of the same kind are one
+   design whatever the columns and colours say: two tables count as the same.
+   Change the second subject, not its styling.
+
+There is no list of good subjects here on purpose: examples get copied.
+
+```
+SUBJECT (invented)
+Usual three, not used: [a], [b], [c]
+[subject] · shape: [order, unit, figure or process] · main region: [what it is]   (one line per piece)
+```
+
 ## The rut
 
 Before Gate 2 proposes anything on `surface` or `world` scope, write two
@@ -109,9 +136,10 @@ with a reason (`skills/design-lock/references/panel-styles.md`) is not the
 rut: glass over a live map or a camera has a job, glass cards as a mood do not.
 
 The main colour the category usually wears belongs to the category default
-(for much software it is blue). When a brand, a contract or a reference
-fixes the main colour, that settles it. When none does, taking the category
-colour needs a reason from this product, written where the colour is set.
+(for much software it is blue). When a brand, a contract, a reference or a
+host (`CR-HOST-001`) fixes the main colour, that settles it. When none does,
+taking the category colour needs a reason from this product, written where
+the colour is set.
 
 Also refuse the clusters AI interfaces fall into regardless of subject when
 the brief leaves the aesthetic free (`CR-WORLD-001`): an off-white paper ground with a sharp serif headline and a rust or tomato accent; a black screen lit by one electric color with glow; newspaper rules with a slanted serif display and tiny spaced-out monospace captions; neo-brutalist slabs of bright color with black outlines, solid drop shadows and squeezed bold type. Each is legitimate when the brief, `TASTE.md` or a

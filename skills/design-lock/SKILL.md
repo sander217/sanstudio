@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.7.0
+  version: 3.8.0
   suite: sanstudio
   gate: "3"
 ---
@@ -660,7 +660,10 @@ session answer.
 □ Invented icon metaphor where the category already has a picture; an icon
   for a concept with no convention shown without its label                    UI-ICON-002
 □ Affordance the brief never asked for, imported from the reference platform
-  ("TikTok-style" feed shipping follow / duet / stitch)                         CR-FINISH-003
+  ("TikTok-style" feed shipping follow / duet / stitch); a control or a
+  printed shortcut that does nothing when used                                  CR-FINISH-003
+□ Picture that proves no sentence on the page, or that a rival could show
+  beside their own words and lose nothing                                       CR-CONTENT-009
 □ Browser defaults left on selection, caret, focus ring, scrollbar              CR-FINISH-001
 □ Lands in an AI aesthetic cluster nothing asked for (cream + serif + terracotta,
   black + neon glow, broadsheet italic + tracked mono, brutalist offset shadows)  CR-WORLD-001
@@ -678,7 +681,9 @@ ANTI-SLOP: clean | [N] tells found -> [rule ids] -> stripped + regenerated
 ## Step 12: Hi-Fi Fill Checklist (MANDATORY — run BEFORE showing user, especially mobile-app)
 
 **This is the difference between wireframe and hi-fi.** Any ❌ = regenerate that section.
-Do NOT ship wireframe-level output under a hi-fi label.
+Do NOT ship wireframe-level output under a hi-fi label. A line that asks for
+something is met only by a thing with a job on this screen: when the screen has
+none, write `n/a` and why, and never add one to pass the line.
 
 ```
 □ All amounts are real numbers — not $0.00, not "Amount"
@@ -690,7 +695,7 @@ Do NOT ship wireframe-level output under a hi-fi label.
   (only where tags exist and the taste allows chips. Operate: variant in its surface file)
 □ Typography has ≥3 hierarchy levels — e.g. 48 / 24 / 16 / 12 (Operate: variant in its surface file)
 □ Brand accent color appears ≥3 places — CTA + header + icon + active state
-  (Persuade and app. Operate: variant in its surface file)
+  (Persuade and app. Operate: variant in its surface file. Inside a host: n/a, `CR-HOST-001`)
 □ Zero gray placeholder rectangles — use real image or redesign section
 □ Avatars where users/entities appear: colored-bg initial OR real photo (Operate: variant in its surface file)
 □ Empty-state (if applicable) uses illustration, not blank canvas
@@ -952,7 +957,7 @@ Acknowledge → PARTIAL block → offer partial export → summarize re-entry pa
 10. **One screen at a time.** Show → iterate → move on.
 11. **All interactive elements work.** Toggle toggles, slider slides.
 12. **App = phone frame + platform fidelity.** Read `mobile-app-patterns.md` before any app HTML.
-13. **Hi-fi means filled.** Real numbers, real names, color-coded categories, ≥1 data viz, ≥1 decorative element. Blank `$0.00` + gray chips = wireframe, not hi-fi.
+13. **Hi-fi means filled.** Real numbers, real names, and pictures or data drawings that say something about this product. No quota for decoration: what has no job stays out (`CR-CONTENT-009`). Blank `$0.00` + gray chips = wireframe, not hi-fi.
 14. **References anchor the output.** For mobile-app, always run Step 3 Reference Lookup. If the library is empty, flag it — don't silently default to generic patterns.
 15. **DESIGN.md is law when present.** Token values bind, prose constrains, Do's/Don'ts are hard rules. Never invent a color/font outside the token map without flagging. WCAG AA contrast failures block export — fix the tokens, don't ship inaccessible UI. Spec at `skills/design-lock/design-md-spec.md`.
 16. **Library design systems are upstream, not ceiling.** When `design_system_ref` points to `design-systems/<name>/DESIGN.md`, those tokens are the BASE — the session DESIGN.md is allowed (and expected) to override them for project fit. Never copy a library system verbatim and ship it as the user's product; that's plagiarism, not inspiration.

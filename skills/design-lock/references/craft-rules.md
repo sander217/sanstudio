@@ -18,9 +18,10 @@ A **floor** holds in every scenario and is checked as written:
 - text insets (`CR-SPACE-002`, and the failure line of `CR-SPACE-003`);
 - a 44px target wherever a finger lands (the touch lines of `UI-TAB-001` and
   `CR-OPERATE-002`);
-- affordances that trace to the brief (`CR-FINISH-003`);
+- affordances that trace to the brief and work when used (`CR-FINISH-003`);
 - icons read by convention (`UI-ICON-002`);
-- the banned gradients and glow (`CR-COLOR-005`, `CR-COLOR-006`);
+- the banned gradients and glow (`CR-COLOR-005`, `CR-COLOR-006`), on the
+  interface and not inside a picture it shows;
 - the motion bans and the reduced-motion fallback (`CR-MOTION-002`,
   `CR-MOTION-003`);
 - no dots in pills (`UI-PILL-001`).
@@ -104,6 +105,12 @@ reviewer can verify on a render.
   visible line by the photo says the person is a model and not a member.
   Sample rows inside a product UI may pair invented names with stock
   portraits (`CR-CONTENT-005`).
+- `CR-CONTENT-009` A picture has a job. Name the sentence on the page it
+  proves, or what the person decides or does with it. The swap test
+  (`CR-COPY-001`) holds for pictures: if a rival could show the same thing
+  beside their own words and lose nothing, replace it or take it off. Judge
+  what the picture shows, not where it came from: a stock photo of exactly
+  what the sentence says passes, a mood photo does not.
 
 ## Copy voice
 
@@ -188,7 +195,8 @@ reviewer can verify on a render.
   "spotlights" or neon bloom. A shadow carries an
   offset and a soft blur, one per page at most, and an elevated surface is
   never darker than its canvas. A glass panel is judged by `CR-GLASS-001`
-  instead of that last clause.
+  instead of that last clause, and takes its shadow from the glass recipe in
+  `panel-styles.md`; a shadow limit in the taste file is for solid surfaces.
 - `CR-GLASS-001` Glass is a material with a job. A panel may be translucent
   with a blurred backdrop when it floats over something the person wants to
   keep seeing: a map, a camera, a photo, a video, their own content. It is
@@ -208,7 +216,8 @@ reviewer can verify on a render.
 
 ## Hierarchy and layout
 
-- `CR-LAYOUT-001` One focal point per screen. Remove before adding.
+- `CR-LAYOUT-001` One focal point per screen. Remove before adding: what goes
+  is what nobody would miss, not what is large or unusual.
 - `CR-LAYOUT-002` Surface fit: no hero section, 80 to 120px section gaps or
   50/50 splits inside a phone frame. No phone shell or bottom tab bar on a
   marketing site.
@@ -255,7 +264,9 @@ reviewer can verify on a render.
   once, and no more than two image-and-text splits run consecutively.
 - `CR-LAYOUT-006` Spacing is a scale (2, 4, 8, 12, 16, 24, 40, 64, 96, 144),
   tight inside a group, generous between groups, more space above a heading
-  than below it. At most three optical nudges off the scale per page. The
+  than below it. The same relation takes the same gap everywhere on the
+  screen, so a different gap says a different relation. At most three
+  optical nudges off the scale per page. The
   scale governs gaps, padding and margins; row heights, control heights and
   icon sizes are sizes, not spacing. On Operate, 20 and 32 join the scale.
 
@@ -446,6 +457,45 @@ labels too large to rank, cards padded like posters.
   On a Read surface the world owns the frame and never the reading column.
 - `CR-MODE-002` The first screen states the idea; it is not a header bar. It does the job `modes.md` gives its visitor mode, and passes the recall test: someone who saw only that screen can name something specific the next day.
 
+## Inside a host
+
+Only when Gate 1 recorded a `host`: an app, a widget or a panel that opens
+inside another product's screen (a chat assistant, a code editor, a design
+tool). Everywhere else these three lines are not read.
+
+- `CR-HOST-001` The interface is the host's. Colours, typeface, type sizes,
+  corners and the main button come from the host's published guidelines, in
+  light and in dark. They win over the taste file and every default in this
+  file; floors still hold. List each collision under `## Contract overrides`.
+  No main colour is picked: `colors.primary` is the host's main-button
+  colour, or a real brand's own where the guidelines allow it on that button.
+  Anywhere else a brand's colour or typeface appears only where they allow
+  it. When the host is unnamed or publishes nothing, take the values
+  from a capture of it, or use its text and page colours, and record the gap.
+  What the host already gives (its input box, navigation, account) is not
+  drawn a second time, and nothing a person must press sits under something
+  the host floats on top. The product's website moved in, menu and banners
+  included, is the failure. Each host named in the brief gets its own values.
+- `CR-HOST-002` Colour and depth come from the thing the app is about. A
+  quiet interface is not a pale screen. When the work has an object (a
+  product, a place, a photo), it is the largest and richest thing on the
+  screen, shown in its own material and colours, with thickness, light and
+  shadow (a flat drawing is the fallback, not the aim), and its true colour
+  is right even when it is the first one that comes to mind. The object is
+  content: the gradient, shadow and colour-count
+  lines judge the interface around it. "Too heavy" is answered with fewer
+  panels and controls, never by draining the object to outlines or grey. When
+  the work has no object (a table, a form, a text), its own data leads in the
+  host's colours and nothing is invented to add colour.
+- `CR-HOST-003` A suggestion does not look finished. A change the person
+  spelled out is simply made. One the app or the assistant worked out is
+  shown first, in place, on the thing it changes, in the host's information
+  colour (not its warning colour), and takes its real look when the person
+  accepts; pointing at the accept button may preview it (`CR-MOTION-006`).
+  When the change is itself a colour or a material, show the real
+  one and mark it as a suggestion at its edge and in words. Changes that
+  depend on each other are accepted or turned down together.
+
 ## Motion
 
 - `CR-MOTION-001` Motion is motivated or cut. One authored reveal per page,
@@ -517,6 +567,12 @@ labels too large to rank, cards padded like posters.
   reference's layout grammar, never its default action set. "TikTok-style"
   does not authorize follow, duet or stitch. When the brief names a verb,
   implement that verb. Every button maps to a requirement or it is cut.
+  What is drawn works: a control does what its label says, and a printed
+  shortcut does it from the keyboard. One that will not be wired is not
+  drawn. A way into another screen of the product moves the selection and
+  opens that screen with its first real content, not one line of text; when
+  that is too much to build, draw fewer ways in. A site's links to its other
+  pages may stay plain links, listed in the notes.
 
 ## Honesty
 

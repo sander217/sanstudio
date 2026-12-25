@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.7.0
+  version: 3.8.0
   suite: sanstudio
   gate: "1"
 ---
@@ -606,12 +606,22 @@ being designed, not from the product:
   brand colour stays unless the user asks for another and signs it off, or,
   on a redesign (`world` scope), picks a Gate 2 direction that proposed another. When the logo file cannot be fetched, set the name in text and
   record the gap; never draw a substitute mark.
+- **Host:** when the surface opens inside another product's screen (an app in
+  a chat assistant, a panel in a code editor or a design tool), name each host
+  and read its published design guidelines now: what it draws itself, the
+  colours and type it hands over, where a brand colour is allowed, the sizes
+  it opens at. Record the URLs. `CR-HOST-001` to `CR-HOST-003` then apply,
+  and the first of them settles the main colour. An operating system or a browser is not a
+  host. Otherwise `none`.
 - **Category default:** one line naming the screen this category always ships.
   Gate 2 refuses it and its predictable opposite. Name the main colour the
-  category usually wears with it. When no brand, contract or reference fixes
+  category usually wears with it. When no brand, contract, reference or host fixes
   this session's main colour (a taste file that offers a family of colours
   does not fix it), do not take the category colour without a reason from
   this product, written beside `colors.primary` in the session `DESIGN.md`.
+- **Invented subject:** when the brief leaves the product or the situation
+  open, carry the `SUBJECT` block design-chain printed before G0. Missing (a
+  direct invocation)? Pick it now by `modes.md` § The invented subject.
 - **Color posture:** Restrained | Committed | Full palette | Drenched, from the
   mode and the brief (`CR-COLOR-004`).
 
@@ -754,6 +764,8 @@ session_rules: [rule ids changed for the scenario, e.g. CR-OPERATE-001,CR-OPERAT
 invention_scope: extend|surface|world
 category_default: [one line, naming the category's usual main colour too]
 existing_identity: [name; logo source; brand colour #hex] | none
+host: [name; guideline URL, one per host] | none   # the product whose screen this opens inside
+invented_subject: [{"subject":"...","shape":"...","main_region":"..."}, one per piece] | none   # none when the user named the subject
 color_posture: restrained|committed|full-palette|drenched
 product_md: .sanstudio/PRODUCT.md | PRODUCT.md | none
 design_system_digest: [JSON] | none
