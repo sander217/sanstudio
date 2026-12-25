@@ -30,8 +30,9 @@ eyebrow above a heading; a tracked group label over rows is allowed
 (`CR-OPERATE-004`). Density, type steps and figures follow the `CR-OPERATE`
 lines in `craft-rules.md`, at the session's values where `## Session rules`
 changed them. When the job is a single component, render the
-component in place at its real size and keep the rest of the screen a quiet
-placeholder.
+component in place at its real size. The rest of the screen is quieter than
+the component and is this product's own content, enough to show the component
+at work; a generic table standing in for it is a miss.
 
 **Panels and corners.** When `## Shapes` in the session `DESIGN.md` names a
 panel style (Glass, Expressive or Precision Dark), read
@@ -58,5 +59,6 @@ original; only its place changed.
   `## Session rules` sets.
 - **Brand accent in ≥3 places.** On Operate the accent is spent on signal,
   CR-COLOR-004, and one declared shell surface, a rail or a header, may carry
-  it too; count it as passed when every other use has a signal role.
+  it too; count it as passed when every other use has a signal role. Inside a
+  host: n/a (`CR-HOST-001`).
 - **Avatars.** Operate: neutral-tone initials.

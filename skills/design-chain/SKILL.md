@@ -3,7 +3,7 @@ name: design-chain
 description: One entry point for the whole sanstudio design pipeline. Turns a design request plus evidence into research, a locked visual contract, meaningfully different directions, a hi-fi mockup and, when asked, a production design package, pausing for your decision at every gate.
 when_to_use: Use when the user wants to design, redesign, critique or iterate on any interface (website, landing page, mobile app, dashboard, component or flow) and has not named a single gate. Triggers include "design this", "redesign", "make a mockup", "I need a landing page", "help me design", "幫我設計", "設計一個", "改一下這個 UI", a UI screenshot, a Figma link or a reference URL. Do not use for a one-line copy fix or a question that needs no design artifact.
 metadata:
-  version: 3.7.0
+  version: 3.8.0
   suite: sanstudio
   role: orchestrator
 ---
@@ -68,6 +68,8 @@ G1 also sets two classifications every later gate reads, defined in [references/
 
 - **Visitor mode** (Persuade, Operate, Read, Experience): what success looks like for the person on this surface. It sets the typography register, the color posture, what directions vary and what the first viewport must do.
 - **Invention scope** (`extend`, `surface`, `world`): how much is open. `extend` never runs G2; `world` needs at least the standard lane. Refinement preserves; redesign replaces.
+
+When the brief leaves the product or the situation to you, pick it now, before G0, by the steps in [references/modes.md](references/modes.md) § The invented subject, and print its `SUBJECT` block: never one of the three subjects this kind of screen is usually shown with, and in a set no two pieces whose data has the same shape.
 
 ## 2. Run the gates
 

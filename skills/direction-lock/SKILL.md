@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.7.0
+  version: 3.8.0
   suite: sanstudio
   gate: "2"
 ---
@@ -188,7 +188,9 @@ model given this brief had it too, and replace it. When you write briefs for
 other agents (a fan-out of the same request), give them no example
 directions: examples get copied.
 
-Always exactly three. Each pairs one candidate from the pool with one scope cut
+Always exactly three; when the brief asks for a set of designs, they are three
+directions for the whole set. On the component axis they are the three named
+above. Otherwise each pairs one candidate from the pool with one scope cut
 below, and varies what the visitor mode allows (`modes.md`): Persuade varies
 the world and the opening's demonstration; Operate varies the navigation model,
 how work areas divide the screen, which data leads and the density, never the
