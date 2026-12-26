@@ -106,18 +106,28 @@ the rest.
 **Removal test.** Everything on the screen has a job. On each screen take at
 least five things, the least needed looking first, among them one picture,
 one control and one gap (no picture on the screen: say so and take another
-thing). Write one line for each: what does the person lose without it?
+thing). Look first for what says a thing twice: an icon beside its own word,
+the same mark on every row, a line another part already gives. Write one
+line for each: what does the person lose without it?
 
 - A loss in the person's own terms, something they could no longer see,
   decide or do, keeps it.
 - "Balance", "it fills the space", "it feels premium", or a thing another
-  part of the screen already says, is no loss. That is a P1: take it off, or
-  give it the job.
+  part of the screen already says, is no loss: take it off, or give it the
+  job.
 - For a picture, name the sentence it proves (`CR-CONTENT-009`).
 - For a control, use it, or read its handler in the HTML when you cannot.
   Try the printed shortcuts too. Drawn and dead is a P1 (`CR-FINISH-003`).
 - For a gap, name the relation it shows, then find the same relation
   elsewhere on the screen: a different gap there fails `CR-LAYOUT-006`.
+
+End each line with exactly one verb: `keep`, `remove`, or `give it the job`
+with the job named. The verb alone decides whether it is done, never a
+severity tag. A defect in a thing worth keeping goes under the priority
+issues, and its line still says `keep`. When a thing has no job but has to stay for now (copy only
+the owner can cut, something the request or the direction contract names),
+write `keep` and that reason. A thing you find useless anywhere else in the
+review gets its line here too, not a priority tag.
 
 The test asks for purpose, not for less. A large or unusual drawing that
 carries the decision has the strongest job on the screen, and cutting it to
@@ -244,7 +254,8 @@ List what broke for them by element name, not a description of the persona.
 When `.sanstudio/PRODUCT.md` or a contract names real audiences, add one
 project persona built from them.
 
-**Priority issues.** Three to five, most impactful first, each tagged:
+**Priority issues.** Three to five, or as many as there are P0 and P1, most
+impactful first, each tagged:
 
 | Tag | Meaning | Action |
 |---|---|---|
@@ -261,7 +272,8 @@ gates that fail.
 
 **Disposition.** Exactly one: `ship`, `fix`, `rebuild` or `recapture`. A
 heuristics total never earns `ship` by itself: a visual surface ships only
-when it was rendered, the craft verdict `holds`, and no P0 or P1 is open.
+when it was rendered, the craft verdict `holds`, no P0 or P1 is open, and no
+removal test line still waits on `remove` or `give it the job`.
 Heuristics are scored once, in the full review. A verdict pass rules on the
 fixes and does not rescore, so a report may read "24/40, then ship".
 A craft rule id that fails at its session answer is at least P1, so it blocks
@@ -271,12 +283,16 @@ P2.
 
 ## 4. Act on the disposition
 
+A report without its removal test lines, or with a line that has no verb or
+two, is not finished: send it back to the same reviewer before acting on
+anything.
+
 - `recapture`: the evidence failed, not the design. Recapture and review again
   in full.
 - `rebuild`: fidelity failed wholesale. Regenerate the named regions and review
   again in full, not as a verdict on a fix list.
-- `fix`: apply every P0 and P1 fix, then run a verdict pass that scores only
-  those fixes.
+- `fix`: apply every P0 and P1 fix and every removal test verdict other than
+  `keep`, then run a verdict pass that scores only those fixes.
 - `ship`: show the user.
 
 At most two fix rounds inside the gate. Whatever remains goes to the user in
@@ -284,6 +300,25 @@ the gate summary and stays in `docs/review.md` as the backlog for
 `ITERATE polish`. Report at the scope actually reviewed: a verdict pass that
 scored three fixes supports "the three fixes are resolved", not "no issues
 remain".
+
+**After the last verdict** (a `ship`, or the end of the second round) only
+small edits are allowed, and the review does not run again: every new look
+finds new small things, so it would never end. An edit is small when all three
+hold:
+
+1. The reviewer already listed it as open. It is not a new idea of yours.
+2. It changes only the text, the colour or the spacing of one element that is
+   already there.
+3. It adds no element, removes none, and touches neither the layout structure
+   nor the code behind an interaction. A word that a script prints is still
+   text.
+
+Everything else is large, however short the diff: leave it in the backlog for
+the user. List each small edit under `## After the verdict` and put the count
+in the disposition: `ship, 2 small edits after the verdict` (or `fix, ...` when
+the second round ended that way). The page is still captured once more (Gate
+3, Step 22) to see that it renders; that is not a review. The user's `ITERATE`
+opens the screen again.
 
 ## Reference fidelity
 
@@ -326,11 +361,11 @@ contract values instead and record `evidence gap: no render`.
 # Review, <surface>, <date>
 Method: independent subagent | DEGRADED: single-context (<reason>)
 Captures: <paths>   Evidence gaps: <list or none>
-Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>
+Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>[, <n> small edits after the verdict]
 Craft: <holds|gives away>   Heuristics: <total>/<max>
 
 ## Specificity
-## Removal test  (thing | what the person loses without it | keep, remove or give it the job)
+## Removal test  (thing | what the person loses without it | keep, remove or give it the job | done, when not keep)
 ## Promise check
 ## Directions side by side  (when more than one was built)
 ## Identity kept  (redesign of an existing product)
@@ -341,9 +376,11 @@ Craft: <holds|gives away>   Heuristics: <total>/<max>
 - [P1] <what> | why | fix | verb | status: open|fixed (<date>)
 ## Craft and contract failures
 ## Reference fidelity  (when a reference was extracted)
+## After the verdict  (small edits, one line each; only when there were any)
 ```
 
-`ITERATE polish` reads the open items here and marks them fixed. A later
+Copy the removal test lines in full. A summary of them hides what was left
+undone. `ITERATE polish` reads the open items here and marks them fixed. A later
 review appends a new dated section rather than overwriting the old one.
 
 Sources: the two-assessment independence, heuristic scoring with mode

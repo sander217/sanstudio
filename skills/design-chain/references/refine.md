@@ -51,7 +51,7 @@ read as a steer for the next round.
 ### polish
 
 Refinement, never a concealed redesign. Read `docs/review.md` first and take
-its open P0 and P1 issues as the backlog. Classify each drift before fixing
+its open issues as the backlog, P0 and P1 first. Classify each drift before fixing
 it: a missing token, a one-off that should use an existing component, a
 conceptual mismatch with neighboring screens, or a local defect. Fix at the
 narrowest correct level, in this order: broken or misleading states; missing

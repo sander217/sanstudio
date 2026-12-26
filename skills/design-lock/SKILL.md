@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.8.0
+  version: 3.8.1
   suite: sanstudio
   gate: "3"
 ---
@@ -258,8 +258,8 @@ hexes are exact and binding — never "improve" them with these defaults.
 - **Max 1 accent color, used page-wide.** Once chosen, the accent appears the same
   everywhere — a warm-grey page does not grow a blue CTA in section 7. Saturation < 80%.
 - **No AI-purple default.** Skip the reflexive purple/blue-glow button gradient. Pair a
-  neutral base (zinc / slate / stone) with ONE high-contrast accent (emerald, electric
-  blue, deep rose, burnt orange). Gradients only with a recipe (`CR-COLOR-005`).
+  neutral base (zinc / slate / stone) with ONE high-contrast accent taken from the
+  product's own things. Gradients only with a recipe (`CR-COLOR-005`).
 - **Tint shadows to the background hue.** No pure-black drop shadows on light surfaces.
 - **One corner scale per page, matched to the tone.** Use the scale in `## Shapes`;
   bigger boxes get bigger corners and nested corners are concentric (`CR-RADIUS-001`).
@@ -830,8 +830,10 @@ shipped viewports into `<session>/review/`, validate every capture, hand the
 reviewer only the brief, the direction contract, the rule paths and the
 captures (a subagent when the agent can spawn one; otherwise a separate pass
 marked `DEGRADED`), then act on the disposition: `recapture`, `rebuild`, `fix`
-(P0 and P1, then a verdict pass on those fixes only) or `ship`. Two fix rounds
-at most; the rest goes to the user and stays in `docs/review.md`.
+(every P0 and P1 and every removal test verdict other than `keep`, then a
+verdict pass on those fixes only) or `ship`. Two fix rounds at most; the rest
+goes to the user and stays in `docs/review.md`. After the last verdict only the
+small edits `review.md` § 4 allows are made, each one listed.
 
 **Amending the session `DESIGN.md` during the build.** When a craft rule or
 the review forces a token or component change, change `DESIGN.md` first, add
@@ -842,7 +844,7 @@ written under `## Session rules` first, marked `(added at Gate 3)` and listed
 in the DESIGN-LOCK block.
 
 ```
-REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> · P0 <n> · P1 <n> · disposition <word>
+REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> · P0 <n> · P1 <n> · removal <done>/<called for> · disposition <word>[, <n> small edits after the verdict]
 ```
 
 ## Step 20: Showcase Capture (when a capture is shown to the user)
@@ -925,7 +927,7 @@ craft_exceptions: [rule ids approved by the user, or none]
 session_rules_added: [rule ids Gate 3 added under Session rules after the Gate 1 stop, or none]
 qa_status: all-clear|warnings|fixed
 review_method: subagent|degraded-single-context|degraded-no-render
-review_disposition: ship|fix
+review_disposition: ship|fix   # add ", <n> small edits after the verdict" when there were any
 review_score: [total]/[max]   # from the full review, before fixes
 showcase: [review/showcase.png, or none]
 open_issues: [P2/P3 count; P0/P1 must be 0 or listed as user-approved]
