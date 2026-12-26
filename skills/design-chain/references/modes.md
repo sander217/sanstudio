@@ -136,10 +136,12 @@ with a reason (`skills/design-lock/references/panel-styles.md`) is not the
 rut: glass over a live map or a camera has a job, glass cards as a mood do not.
 
 The main colour the category usually wears belongs to the category default
-(for much software it is blue). When a brand, a contract, a reference or a
+(for much software it is blue), and its whole family goes with it: blue, green
+with teal, red with orange, yellow, purple, or the neutrals. Another shade of
+the same family is the same answer. When a brand, a contract, a reference or a
 host (`CR-HOST-001`) fixes the main colour, that settles it. When none does,
-taking the category colour needs a reason from this product, written where
-the colour is set.
+taking a colour from that family needs a reason from this product, written
+where the colour is set.
 
 Also refuse the clusters AI interfaces fall into regardless of subject when
 the brief leaves the aesthetic free (`CR-WORLD-001`): an off-white paper ground with a sharp serif headline and a rust or tomato accent; a black screen lit by one electric color with glow; newspaper rules with a slanted serif display and tiny spaced-out monospace captions; neo-brutalist slabs of bright color with black outlines, solid drop shadows and squeezed bold type. Each is legitimate when the brief, `TASTE.md` or a

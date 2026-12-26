@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.8.0
+  version: 3.8.1
   suite: sanstudio
   gate: "1"
 ---
@@ -617,8 +617,9 @@ being designed, not from the product:
   Gate 2 refuses it and its predictable opposite. Name the main colour the
   category usually wears with it. When no brand, contract, reference or host fixes
   this session's main colour (a taste file that offers a family of colours
-  does not fix it), do not take the category colour without a reason from
-  this product, written beside `colors.primary` in the session `DESIGN.md`.
+  does not fix it), do not take the category colour, or another from its
+  colour family (`modes.md` § The rut), without a reason from this product,
+  written beside `colors.primary` in the session `DESIGN.md`.
 - **Invented subject:** when the brief leaves the product or the situation
   open, carry the `SUBJECT` block design-chain printed before G0. Missing (a
   direct invocation)? Pick it now by `modes.md` § The invented subject.

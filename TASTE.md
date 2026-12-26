@@ -35,12 +35,12 @@ colors:
 **鐵則：每個畫面最多 3 種顏色 = 1 個中性底 + 1 個主色(dominant) + 最多 1 個點綴(accent)。** 常態是 2 色(底+主色)就夠。不花花綠綠、不彩虹、不霓虹。
 
 - **中性底(挑一個)：** white `#FFFFFF`（淺色預設）/ cool-gray `#F2F2EF` / warm-paper `#F5F1E8`；深色版 charcoal `#1A1C1E` / carbon `#242321`。**永不用純 `#000000`**；白 `#FFFFFF` 只當底，不當深底上的字。
-- **主色油墨(挑一個，現代編輯家族)，分兩組：**
-  - 可以當文字，也可以當外殼（上面放近白字）：Cobalt `#2148B8` · Royal Blue `#2058D4` · Petrol `#1F6F78` · Forest `#1F4D3A` · Oxblood `#8F3434` · Aubergine `#63365F` · Signal Red `#C83232` · Charcoal `#30343A`。
-  - 原色只當色塊，要當文字、細線、圖示，或當放小字的外殼時，換成它的深一階：Botanical Green `#008A4B`（深一階 `#007D44`）· Terracotta `#C65F38`（`#AC5331`）· Mint `#5EB783`（`#367952`）。色塊上直接放字：Mint 放深色字；Botanical Green 和 Terracotta 只放大字。原色和它的深一階算同一個顏色。
-  - 挑法：先寫下這個題目第一個想到的顏色，那也是每個人都會選的，放掉它。再從這個產品自己的東西（材料、工具、現場、時段）找一個顏色，對到清單裡最近的一個。品牌已經有顏色時不適用；app 住在別人的介面裡時也不適用，介面用宿主的顏色，畫面的顏色來自產品本身（`CR-HOST-001`、`CR-HOST-002`）。
+- **主色油墨(挑一個，現代編輯家族)，分兩組。** 每個顏色屬於一個色系：藍、綠（含藍綠）、紅橙、黃、紫、中性（含黑白灰，只管主色，不管底色）。
+  - 可以當文字，也可以當外殼（上面放近白字）：藍 Cobalt `#2148B8` · Royal Blue `#2058D4`；綠 Petrol `#1F6F78` · Forest `#1F4D3A`；紅橙 Oxblood `#8F3434` · Signal Red `#C83232`；紫 Aubergine `#63365F`；中性 Charcoal `#30343A`。
+  - 原色只當色塊，要當文字、細線、圖示，或當放小字的外殼時，換成它的深一階：紅橙 Terracotta `#C65F38`（深一階 `#AC5331`）；黃 Ochre `#B8862B`（`#8A6114`）。色塊上直接放字：Ochre 放深色字；Terracotta 只放大字。原色和它的深一階算同一個顏色。深一階是給淺色底用的；深色底上直接用原色，Terracotta 只放大字。主色是 Ochre 時，黃色警示要另外帶圖示和字，不能只靠顏色分。
+  - 挑法：先寫下這個題目第一個想到的顏色，那也是每個人都會選的，把它所在的整個色系都放掉，換成同色系的另一個不算。再從這個產品自己的東西（材料、工具、現場、時段）找一個顏色，對到剩下的色系裡最近的一個。品牌已經有顏色時不適用；app 住在別人的介面裡時也不適用，介面用宿主的顏色，畫面的顏色來自產品本身（`CR-HOST-001`、`CR-HOST-002`）。
 - **點綴(可選，最多 1 個，覆蓋面積 < 15%，且要有明確角色：例如只用在數據正負、選中態，不當裝飾)。** 需要配對時從已知組合挑，不亂配：
-  Cobalt+Terracotta · Charcoal+Signal Red · Mint+Charcoal · Botanical Green+Oxblood `#8F3434` · Ultramarine `#263E99`+Safety Orange `#E55D2B`。
+  Cobalt+Terracotta · Charcoal+Signal Red · Charcoal+Ochre · Aubergine+Ochre · Ultramarine `#263E99`+Safety Orange `#E55D2B`。
 - **對比是硬規(見 #6)：** 內文文字對底色 **WCAG AA ≥ 4.5:1**，大字(≥18pt / 14pt bold)**≥ 3:1**。主色若拿來當文字，也要在底色上過 4.5:1。**禁止低對比的灰字疊灰底。**
 - 主色出現 ≥3 處建立識別(CTA + 一處強調 + 選中/active)，但不因此變第二主色。產品介面照 `## Operate`：主色給訊號，另外最多一個外殼區塊。
 

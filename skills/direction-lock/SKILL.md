@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.8.0
+  version: 3.8.1
   suite: sanstudio
   gate: "2"
 ---
@@ -118,7 +118,7 @@ Before any direction, write in the brief:
 RUT
 Category default: [from CONTEXT-LOCK, sharpened]
 Predictable opposite: [the reflexive escape from it]
-Category colour: [the main colour this category usually wears]
+Category colour: [the main colour this category usually wears, and its family]
 Mechanism: [the product's mechanism in one sentence]
 Audience scene: [where and how they meet this surface]
 First idea: [what came to mind first, and what replaced it]
@@ -131,10 +131,10 @@ purpose and is exempt from this line; Colour-led and Concept are not. On
 convention work (Step 3) neither rut line applies to the metaphors.
 
 The category colour is part of the rut. A brand, a contract or a reference
-that fixes the main colour settles it. When none does, a direction takes the
-category colour only with a reason from this product, said in the card's
-pitch, and on
-`world` scope the three never all wear it.
+that fixes the main colour settles it. When none does, a direction takes a
+colour from that family (`modes.md` § The rut) only with a reason from this
+product, said in the card's pitch, and on `world` scope the three never all
+wear it.
 
 For `world` scope, and `surface` scope when the structure is genuinely open,
 build the candidate pool (`modes.md` § Candidate pool and spread): five to seven
