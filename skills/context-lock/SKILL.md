@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.8.2
+  version: 3.8.3
   suite: sanstudio
   gate: "1"
 ---
@@ -766,7 +766,7 @@ invention_scope: extend|surface|world
 category_default: [one line, naming the category's usual main colour too]
 existing_identity: [name; logo source; brand colour #hex] | none
 host: [name; guideline URL, one per host] | none   # the product whose screen this opens inside
-invented_subject: [{"draw":"<number> <division>","subject":"...","shape":"...","main_region":"..."}, one per piece] | none   # none when the user named the subject
+invented_subject: [{"draw":"<number> <division>, <number> <class>","subject":"...","shape":"...","main_region":"..."}, one per piece] | none   # none when the user named the subject
 color_posture: restrained|committed|full-palette|drenched
 product_md: .sanstudio/PRODUCT.md | PRODUCT.md | none
 design_system_digest: [JSON] | none

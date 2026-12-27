@@ -117,16 +117,25 @@ given. Pick it before the research, which reads that subject's facts.
    product stays one that everybody else could use tomorrow: no control,
    sorting or view that only this trade needs. The shape in step 3 then lives
    in the content.
-3. **Pick by the shape of the data.** Inside the drawn division take a real
-   job whose work has a shape of its own (its own order, unit, figure or
-   process) that the screen can be built around. Records with a name, an
+3. **Draw the class too, then pick by the shape of the data.** Inside one
+   division every run thinks of the same job, and told to drop it, of the same
+   second one. So write down the classes ISIC puts in the division (its
+   four-digit lines, as well as you know them) in order, draw a second number
+   and take the class it lands on: the remainder after dividing by how many
+   there are, counting from 0. In that class take a real job whose work has a
+   shape of its own (its own order, unit, figure or process) that the screen
+   can be built around. Records with a name, an
    owner, a status and a date are the shape of every tool, so they are
    nobody's own. It is still a real job: its words and rules can be looked
    up, and someone needs this screen to do it.
 4. **In a set, one draw per piece and no shape twice.** A division already in
    the set is drawn again. Give each piece one line with its subject, its
-   shape and its main region. Two main regions of the same kind are one
-   design whatever the columns and colours say: two tables count as the same.
+   shape and its main region. When the request is for a component big enough
+   to have one (a sidebar, a modal, a table), the main region is what fills
+   the component, not the screen beside it: eight lists next to eight
+   different charts are one sidebar drawn eight times. Two main regions of
+   the same kind are one design whatever the columns and colours say: two
+   tables count as the same.
    Change the second subject, not its styling.
 5. **The lead picture is part of the pick.** When a picture will lead the
    screen, write down the first one this subject brings to mind, leave it, and
@@ -137,7 +146,7 @@ There is no list of good subjects here on purpose: examples get copied.
 ```
 SUBJECT (invented)
 Usual three, not used: [a], [b], [c]
-Drawn: [number] [division]   (one per piece; every number drawn, the used one last)
+Drawn: [number] [division] · [number] [class]   (one per piece; every number drawn, the used one last)
 [subject] · shape: [order, unit, figure or process] · main region: [what it is]   (one line per piece)
 Lead picture: [what it shows] · first idea, not used: [what]   (only when a picture leads)
 ```

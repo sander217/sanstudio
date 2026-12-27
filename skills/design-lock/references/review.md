@@ -81,6 +81,7 @@ it. Spawn it with only:
 - the `references` from the research lock, `existing_identity` from the
   CONTEXT-LOCK block and `brand_colour` from the DIRECTION-LOCK block;
 - the reference captures, when Gate 1 extracted a reference;
+- any limit the user set on the run, such as the only folder it may write in;
 - the output contract below.
 
 Do not pass your reasoning, your self-assessment or the QA results; they anchor
@@ -99,9 +100,15 @@ A silent single-context review is a failed review.
 the `CR-WORLD-001` cluster if it landed in one. When the CONTEXT-LOCK block
 carries `invented_subject`, judge the subject too: one of the three this kind
 of screen is always shown with, or in a set two main regions of the same
-kind, is a P1. In a set the later piece is rebuilt with another subject; on a
-single screen it goes to the user as `BACK G1`, and the disposition covers
-the rest.
+kind, is a P1. In a set the later piece is rebuilt with another subject. On a
+single screen it is carried to the user as `BACK G1` (Disposition, below).
+When the set was asked for as different designs, judge it as a whole too:
+write down what fills each piece, leaving out the frame its category fixes (a
+sidebar's name on top, its account at the bottom). When the locked direction
+filled most of them the same way (grouped rows with a figure at the end),
+colour and content do not make them different designs. That is one P1 for the
+set, carried to the user as `BACK G2`. When the card planned them apart and
+the build did not, it is an ordinary P1, fixed here.
 
 **Removal test.** Everything on the screen has a job. On each screen take at
 least five things, the least needed looking first, among them one picture,
@@ -153,9 +160,8 @@ for each pair: are these two different layouts? List each first screen's
 regions in reading order. The same list with other words, colours or card
 contents is one direction built twice: a P1 on the page that was to be the
 model's own (the later-built page when neither or both were). It is not
-fixed inside Gate 3: the finding goes to the user with both lists, and the
-way back is `BACK G2`, where a replacement gets its card and the user's
-pick. The report's one disposition covers the rest of the review. For a
+fixed inside Gate 3: it is carried to the user with both lists as `BACK G2`,
+where a replacement gets its card and the user's pick. For a
 direction marked own, also answer whether it could be reached from a named
 reference by changing words and colour. If it could, that is a P1. Skip this
 paragraph on the component axis and on convention work, where Gate 2 keeps
@@ -271,7 +277,7 @@ impactful first, each tagged:
 | Tag | Meaning | Action |
 |---|---|---|
 | P0 | blocks the task | fix before the user sees it |
-| P1 | significant difficulty; a user would contact support | fix before the user sees it |
+| P1 | significant difficulty; a user would contact support | fix before the user sees it; the ways out are under Disposition |
 | P2 | annoyance with a workaround | backlog |
 | P3 | polish | backlog |
 
@@ -281,10 +287,30 @@ addresses it (`skills/design-chain/references/refine.md`).
 **Craft.** Rule ids from `craft-rules.md` that fail, and `.sanstudio/qa-policy.yml`
 gates that fail.
 
-**Disposition.** Exactly one: `ship`, `fix`, `rebuild` or `recapture`. A
-heuristics total never earns `ship` by itself: a visual surface ships only
-when it was rendered, the craft verdict `holds`, no P0 or P1 is open, and no
-removal test line still waits on `remove` or `give it the job`.
+**Disposition.** Exactly one of four words: `ship`, `fix`, `rebuild` or
+`recapture`. `pass` and `accept` are not among them. A heuristics total never
+earns `ship` by itself: a visual surface ships only when it was rendered, the
+craft verdict `holds`, no P0 is open, no P1 blocks it, and no removal test
+line still waits on `remove` or `give it the job`.
+
+A P1 blocks `ship` until one of three things is true:
+
+1. It is fixed.
+2. The user has accepted it in their own words, in `docs/decisions.md`.
+3. It is carried to the user, because an earlier gate made it and Gate 3 cannot
+   undo it. There are three of these and no others: the subject of a single
+   screen is one of the usual three (`BACK G1`); a direction that was built
+   is the same as another, or is not the model's own though it says so
+   (`BACK G2`); the locked direction gave a set of different designs one
+   skeleton (`BACK G2`). The disposition covers the rest and says so in the
+   same breath: `ship, 1 P1 to the user`, or `fix, 1 P1 to the user` when
+   another P1 is open too.
+
+Any other P1 keeps the disposition at `fix`, however good the reason it was
+not fixed. "Declared backlog", "known limit" and "no source for it" are
+reasons, not a fourth way. Ending on `fix` is an honest result, not a failed
+gate.
+
 Heuristics are scored once, in the full review. A verdict pass rules on the
 fixes and does not rescore, so the number describes the draft, not the
 finished design. Write it as `24/40 before fixes` wherever it appears, and
@@ -297,26 +323,41 @@ P2.
 ## 4. Act on the disposition
 
 A report without its removal test lines, with a line that has no verb or two,
-or with an all-`keep` screen and no `weakest` line, is not finished: send it
-back to the same reviewer before acting on anything.
+with an all-`keep` screen and no `weakest` line, or with a disposition that is
+not one of the four words, is not finished: send it back to the same reviewer
+before acting on anything. The disposition is the reviewer's. The builder
+copies it into the REVIEW line and the DESIGN-LOCK block and never sets,
+rewords or upgrades it.
 
 - `recapture`: the evidence failed, not the design. Recapture and review again
   in full.
 - `rebuild`: fidelity failed wholesale. Regenerate the named regions and review
   again in full, not as a verdict on a fix list.
-- `fix`: apply every P0 and P1 fix and every removal test verdict other than
-  `keep`, then run a verdict pass that scores only those fixes and says of
-  each new issue whether one of the fixes caused it.
+- `fix`: apply every P0 and P1 fix, apart from a carried P1, and every
+  removal test verdict other than `keep`. Then run a verdict pass that rules
+  only on those fixes, says of each new issue whether one of the fixes caused
+  it, gives the craft verdict again for what was fixed, and ends on a
+  disposition of its own.
 - `ship`: show the user.
 
 At most two fix rounds inside the gate, with one exception, used once: when
 the second round itself caused a P0 or P1, repair what it broke and nothing
 else, and have the same reviewer look at that repair alone. The gate ends
 there, whatever that look says. An older problem found late is not an
-exception.
+exception, and neither is a fix that was only half done: the gate ends on
+`fix`.
 
-Whatever remains goes to the user in the gate summary and stays in
-`docs/review.md` as the backlog for `ITERATE polish`. Report at the scope
+When the reviewer is gone (the session restarted, the agent cannot be
+reached), a new one takes over the verdict from `docs/review.md` and the
+captures. It rules on the listed fixes, gives its own disposition and does not
+rescore. The rounds already used still count, so a new reviewer never means a
+new round. Say so in the method: `subagent, second reviewer for the verdict`.
+
+Whatever remains goes to the user in the gate summary, an open or carried P1
+first, and stays in `docs/review.md` as the backlog for `ITERATE polish`. On
+such a P1 the user's `APPROVE` accepts it: write the item and their words to
+`docs/decisions.md` and set its status line. The disposition stays as the
+reviewer gave it. Report at the scope
 actually reviewed: a verdict pass that scored three fixes supports "the three
 fixes are resolved", not "no issues remain".
 
@@ -335,7 +376,8 @@ when all three hold:
 Everything else is large, however short the diff: leave it in the backlog for
 the user. List each small edit under `## After the verdict` and put the count
 in the disposition: `ship, 2 small edits after the verdict` (or `fix, ...` when
-the second round ended that way). The page is still captured once more (Gate
+the second round ended that way; after a carried P1 it is `ship, 1 P1 to the
+user, 2 small edits after the verdict`). The page is still captured once more (Gate
 3, Step 22) to see that it renders; that is not a review. The user's `ITERATE`
 opens the screen again.
 
@@ -378,9 +420,9 @@ contract values instead and record `evidence gap: no render`.
 
 ```markdown
 # Review, <surface>, <date>
-Method: independent subagent | DEGRADED: single-context (<reason>)
+Method: independent subagent[, second reviewer for the verdict] | DEGRADED: single-context (<reason>)
 Captures: <paths>   Evidence gaps: <list or none>
-Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>[, <n> small edits after the verdict]
+Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>[, <n> P1 to the user][, <n> small edits after the verdict]
 Craft: <holds|gives away>   Heuristics: <total>/<max> before fixes
 
 ## Specificity
@@ -392,7 +434,7 @@ Craft: <holds|gives away>   Heuristics: <total>/<max> before fixes
 ## Heuristics  (<total>/<max> before fixes)
 ## Personas
 ## Priority issues
-- [P1] <what> | why | fix | verb | status: open|fixed (<date>)
+- [P1] <what> | why | fix | verb | status: open|fixed (<date>)|accepted by the user (<date>)|to the user, BACK G<n>
 ## Craft and contract failures
 ## Reference fidelity  (when a reference was extracted)
 ## After the verdict  (small edits, one line each; only when there were any)
