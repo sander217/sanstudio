@@ -3,7 +3,7 @@ name: production-lock
 description: Gate 4 of sanstudio. Hardens a validated Gate 3 prototype into a complete, buildable design package with full state and screen coverage, responsive matrix, component spec, final copy, interaction and accessibility specs and a dev handoff. Reports an honest readiness scorecard and never claims the design is auto-shippable.
 when_to_use: Invoked by design-chain on the major lane after design-lock is approved. Use directly only when the user asks for a production package, dev handoff, state matrix or component spec by name and a DESIGN-LOCK block already exists. Emits a PRODUCTION-LOCK handoff block.
 metadata:
-  version: 3.8.1
+  version: 3.8.2
   suite: sanstudio
   gate: "4"
 ---
@@ -214,16 +214,21 @@ Compose `design:design-handoff`. Write to `docs/dev-handoff.md`.
 ## Step 9: Production Readiness Scorecard (the honest gate)
 
 Score each dimension. Be ruthless — this is the credibility of the whole gate.
-Run the fresh-eyes review (`skills/design-lock/references/review.md`) over the
-hardened screen set first: its heuristic total, open P0/P1 issues and persona
-breaks feed the Interaction, Accessibility and States rows, and the `harden`
-recipe in `skills/design-chain/references/refine.md` is the checklist for
-extreme inputs:
+**Review the added states first (MANDATORY).** Gate 3's `ship` covers what its
+reviewer saw, and nobody but the builder has seen what this gate added. Run
+the fresh-eyes review (`skills/design-lock/references/review.md`) over the
+added states, screens and breakpoints, by a reviewer that did not build them
+and under the same fix limits. On a state of a screen Gate 3 already reviewed,
+the removal test covers only what the state adds. Its open P0/P1 issues and
+persona breaks feed the Interaction, Accessibility and States rows, and the
+`harden` recipe in `skills/design-chain/references/refine.md` is the checklist
+for extreme inputs:
 
 ```
 🏁 PRODUCTION READINESS
 Dimension                    | Status
 State coverage               | ✅ complete | ⚠️ partial | ❌ gaps
+Added states reviewed        | ✅ <N> of <N> | ⚠️ <n> of <N> | ❌ 0 of <N>, DEGRADED: only the builder saw them
 Responsive matrix            | ...
 Component library            | ...
 Content finalized            | ⚠️ needs human copy/legal
@@ -273,6 +278,7 @@ hardened_from: design-lock (Gate 3)
 screens_total: [N]
 states_designed: [X] / [Y required]
 state_coverage: [Z]%
+states_reviewed: [N] / [N added at Gate 4]   # by a reviewer that did not build them
 breakpoints: [list]
 locales: [list | single]
 component_library: docs/component-library.md
