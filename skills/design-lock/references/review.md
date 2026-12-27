@@ -106,9 +106,13 @@ the rest.
 **Removal test.** Everything on the screen has a job. On each screen take at
 least five things, the least needed looking first, among them one picture,
 one control and one gap (no picture on the screen: say so and take another
-thing). Look first for what says a thing twice: an icon beside its own word,
-the same mark on every row, a line another part already gives. Write one
-line for each: what does the person lose without it?
+thing). Look first for what says a thing twice: an icon beside its own word
+on a lone button, the same mark on every row, a line another part already
+gives. Some repeats do have a job and stay: the different icons down a
+navigation list or along a toolbar (people find the place by shape), the mark
+that explains the same mark elsewhere in the product, a part that holds still
+while the screen changes state, the screen's own title and the product's own
+logo. Write one line for each: what does the person lose without it?
 
 - A loss in the person's own terms, something they could no longer see,
   decide or do, keeps it.
@@ -128,6 +132,13 @@ issues, and its line still says `keep`. When a thing has no job but has to stay 
 the owner can cut, something the request or the direction contract names),
 write `keep` and that reason. A thing you find useless anywhere else in the
 review gets its line here too, not a priority tag.
+
+When every line on a screen says `keep`, add one more for that screen:
+`weakest`, the thing it would miss least, and what the person would get wrong
+or fail to do without it. If you cannot finish that sentence, or another part
+of the screen already gives the answer, the verb is `remove`. It may be a
+thing already listed; this line's verb then wins. There is no number to
+reach: `keep` stands once the loss is real.
 
 The test asks for purpose, not for less. A large or unusual drawing that
 carries the decision has the strongest job on the screen, and cutting it to
@@ -275,7 +286,9 @@ heuristics total never earns `ship` by itself: a visual surface ships only
 when it was rendered, the craft verdict `holds`, no P0 or P1 is open, and no
 removal test line still waits on `remove` or `give it the job`.
 Heuristics are scored once, in the full review. A verdict pass rules on the
-fixes and does not rescore, so a report may read "24/40, then ship".
+fixes and does not rescore, so the number describes the draft, not the
+finished design. Write it as `24/40 before fixes` wherever it appears, and
+take out any second number.
 A craft rule id that fails at its session answer is at least P1, so it blocks
 `ship`, unless
 `docs/decisions.md` records the user's exception. A failing taste line may be
@@ -283,28 +296,34 @@ P2.
 
 ## 4. Act on the disposition
 
-A report without its removal test lines, or with a line that has no verb or
-two, is not finished: send it back to the same reviewer before acting on
-anything.
+A report without its removal test lines, with a line that has no verb or two,
+or with an all-`keep` screen and no `weakest` line, is not finished: send it
+back to the same reviewer before acting on anything.
 
 - `recapture`: the evidence failed, not the design. Recapture and review again
   in full.
 - `rebuild`: fidelity failed wholesale. Regenerate the named regions and review
   again in full, not as a verdict on a fix list.
 - `fix`: apply every P0 and P1 fix and every removal test verdict other than
-  `keep`, then run a verdict pass that scores only those fixes.
+  `keep`, then run a verdict pass that scores only those fixes and says of
+  each new issue whether one of the fixes caused it.
 - `ship`: show the user.
 
-At most two fix rounds inside the gate. Whatever remains goes to the user in
-the gate summary and stays in `docs/review.md` as the backlog for
-`ITERATE polish`. Report at the scope actually reviewed: a verdict pass that
-scored three fixes supports "the three fixes are resolved", not "no issues
-remain".
+At most two fix rounds inside the gate, with one exception, used once: when
+the second round itself caused a P0 or P1, repair what it broke and nothing
+else, and have the same reviewer look at that repair alone. The gate ends
+there, whatever that look says. An older problem found late is not an
+exception.
 
-**After the last verdict** (a `ship`, or the end of the second round) only
-small edits are allowed, and the review does not run again: every new look
-finds new small things, so it would never end. An edit is small when all three
-hold:
+Whatever remains goes to the user in the gate summary and stays in
+`docs/review.md` as the backlog for `ITERATE polish`. Report at the scope
+actually reviewed: a verdict pass that scored three fixes supports "the three
+fixes are resolved", not "no issues remain".
+
+**After the last verdict** (a `ship`, or the end of the second round and its
+one repair) only small edits are allowed, and the review does not run again:
+every new look finds new small things, so it would never end. An edit is small
+when all three hold:
 
 1. The reviewer already listed it as open. It is not a new idea of yours.
 2. It changes only the text, the colour or the spacing of one element that is
@@ -362,15 +381,15 @@ contract values instead and record `evidence gap: no render`.
 Method: independent subagent | DEGRADED: single-context (<reason>)
 Captures: <paths>   Evidence gaps: <list or none>
 Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>[, <n> small edits after the verdict]
-Craft: <holds|gives away>   Heuristics: <total>/<max>
+Craft: <holds|gives away>   Heuristics: <total>/<max> before fixes
 
 ## Specificity
-## Removal test  (thing | what the person loses without it | keep, remove or give it the job | done, when not keep)
+## Removal test  (thing | what the person loses without it | keep, remove or give it the job | done, when not keep; `weakest` on an all-keep screen)
 ## Promise check
 ## Directions side by side  (when more than one was built)
 ## Identity kept  (redesign of an existing product)
 ## Craft verdict
-## Heuristics  (<total>/<max>)
+## Heuristics  (<total>/<max> before fixes)
 ## Personas
 ## Priority issues
 - [P1] <what> | why | fix | verb | status: open|fixed (<date>)

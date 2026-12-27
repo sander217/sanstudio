@@ -101,22 +101,45 @@ given. Pick it before the research, which reads that subject's facts.
 1. **Name the usual three.** Write down the three subjects this kind of
    screen is most often shown with: the first ones that come to mind. None of
    them is used.
-2. **Pick by the shape of the data.** Take a subject whose work has a shape of
-   its own (its own order, unit, figure or process) that the screen can be
-   built around. Records with a name, an owner, a status and a date are the
-   shape of every tool, so they are nobody's own. It is still a real job: its
-   words and rules can be looked up, and someone needs this screen to do it.
-3. **In a set, no shape twice.** Give each piece one line with its subject,
-   its shape and its main region. Two main regions of the same kind are one
+2. **Draw the line of work, do not choose it.** Past the usual three, every
+   run lands on the same next few, so the start has to come from outside your
+   own head. Take the last two digits of a random number from the shell
+   (`od -An -N2 -tu2 /dev/urandom`), or without a shell of a clock reading. A
+   number you thought of is not a draw. It names a division of ISIC Rev. 4,
+   the UN's list of industries (47 is retail trade); when no division has it,
+   take the next one up. The brief fixes the screen, the draw fixes whose it
+   is: whose inbox, whose trip, which clients, which team's tool. Draw again
+   only when nobody in that work would ever use this screen, twice at most,
+   and record every number. "Dull" is no reason: the everyday job is often
+   the better screen.
+   When the brief names a product anyone uses (webmail, a car, a booking
+   app), the draw supplies the person and what is on the screen that day. The
+   product stays one that everybody else could use tomorrow: no control,
+   sorting or view that only this trade needs. The shape in step 3 then lives
+   in the content.
+3. **Pick by the shape of the data.** Inside the drawn division take a real
+   job whose work has a shape of its own (its own order, unit, figure or
+   process) that the screen can be built around. Records with a name, an
+   owner, a status and a date are the shape of every tool, so they are
+   nobody's own. It is still a real job: its words and rules can be looked
+   up, and someone needs this screen to do it.
+4. **In a set, one draw per piece and no shape twice.** A division already in
+   the set is drawn again. Give each piece one line with its subject, its
+   shape and its main region. Two main regions of the same kind are one
    design whatever the columns and colours say: two tables count as the same.
    Change the second subject, not its styling.
+5. **The lead picture is part of the pick.** When a picture will lead the
+   screen, write down the first one this subject brings to mind, leave it, and
+   name another that shows something only this work has.
 
 There is no list of good subjects here on purpose: examples get copied.
 
 ```
 SUBJECT (invented)
 Usual three, not used: [a], [b], [c]
+Drawn: [number] [division]   (one per piece; every number drawn, the used one last)
 [subject] · shape: [order, unit, figure or process] · main region: [what it is]   (one line per piece)
+Lead picture: [what it shows] · first idea, not used: [what]   (only when a picture leads)
 ```
 
 ## The rut

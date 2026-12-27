@@ -7,8 +7,10 @@ A lane is the depth of the chain. It decides which gates run and how heavy G0 is
 | Signal in the request or evidence | Lane |
 |---|---|
 | "tweak", "adjust", "polish", "make X bigger", one component of an existing screen or contract, ITERATE on a previous session | fast |
-| "redesign", "new screen", "new flow", "landing page", "onboarding", a screenshot plus "improve this", one component of a product with no screens or visual authority yet | standard |
-| "new app", "design system", "whole product", "for the engineers", "production", "handoff", three or more screens named | major |
+| "redesign", "new screen", "new flow", "landing page", "onboarding", a screenshot plus "improve this", one component of a product with no screens or visual authority yet, a set of separate pieces of one kind ("eight sidebars", "ten buttons", an icon set) | standard |
+| "new app", "design system", "whole product", "for the engineers", "production", "handoff", three or more screens of one product named | major |
+
+A set of separate pieces is one component shown several ways, however many there are, for one product or for several: each stands alone and nobody moves from one to the next. It is major only when the request asks for a handoff or says engineers will build from it.
 
 When signals conflict, pick the heavier lane and say why in one line.
 
@@ -35,7 +37,7 @@ No G2. The fast lane does not explore alternatives; if G0 or G1 shows the approa
 
 Standard plus:
 
-5. G4 production lock: state matrix, screen inventory, responsive matrix, component spec, final copy, interaction and accessibility spec, dev handoff, readiness scorecard.
+5. G4 production lock: state matrix, screen inventory, responsive matrix, component spec, final copy, interaction and accessibility spec, dev handoff, an independent review of the states it adds, readiness scorecard.
 
 ## Upgrades
 
