@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.8.2
+  version: 3.8.3
   suite: sanstudio
   gate: "2"
 ---
@@ -189,8 +189,14 @@ other agents (a fan-out of the same request), give them no example
 directions: examples get copied.
 
 Always exactly three; when the brief asks for a set of designs, they are three
-directions for the whole set. On the component axis they are the three named
-above. Otherwise each pairs one candidate from the pool with one scope cut
+directions for the whole set. When it asks for the pieces to be different
+designs, each card also says what fills each piece, one line per piece, and no
+two pieces are filled the same way. The frame people know (a sidebar's name on
+top, its account at the bottom) may stay; what sits inside it is where the
+pieces part. Each still has to read and work as the component, so the usual
+list is a fair answer for one of them. The one structure the component axis
+keeps is shared by the three directions, never by the pieces inside one. On
+the component axis they are the three named above. Otherwise each pairs one candidate from the pool with one scope cut
 below, and varies what the visitor mode allows (`modes.md`): Persuade varies
 the world and the opening's demonstration; Operate varies the navigation model,
 how work areas divide the screen, which data leads and the density, never the

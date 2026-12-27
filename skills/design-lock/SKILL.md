@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.8.2
+  version: 3.8.3
   suite: sanstudio
   gate: "3"
 ---
@@ -833,7 +833,9 @@ marked `DEGRADED`), then act on the disposition: `recapture`, `rebuild`, `fix`
 (every P0 and P1 and every removal test verdict other than `keep`, then a
 verdict pass on those fixes only) or `ship`. Two fix rounds at most, plus one
 repair of a P0 or P1 the second round itself caused; the rest goes to the user
-and stays in `docs/review.md`. After the last verdict only the small edits
+and stays in `docs/review.md`. A P1 still open then means the gate ends on
+`fix`; only the three kinds `review.md` names are carried as `ship, <n> P1 to
+the user`. After the last verdict only the small edits
 `review.md` § 4 allows are made, each one listed.
 
 **Amending the session `DESIGN.md` during the build.** When a craft rule or
@@ -845,8 +847,10 @@ written under `## Session rules` first, marked `(added at Gate 3)` and listed
 in the DESIGN-LOCK block.
 
 ```
-REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> before fixes · P0 <n> · P1 <n> · removal <done>/<called for, or "all kept, weakest: <thing>"> · disposition <word>[, <n> small edits after the verdict]
+REVIEW: <method> · craft <holds|gives away> · <heuristics total>/<max> before fixes · P0 <open> open of <found> · P1 <open> open of <found> · removal <done>/<called for, or "all kept, weakest: <thing>"> · disposition <word>[, <n> P1 to the user][, <n> small edits after the verdict]
 ```
+
+A P1 carried to the user counts as open here until they accept it.
 
 ## Step 20: Showcase Capture (when a capture is shown to the user)
 
@@ -891,7 +895,7 @@ Screens, states, viewport, dark mode, DS, and what NOT to change
 
 ## Step 22: Final Gate
 
-Present outputs, leading with the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. That copy has to open from where it sits: every local image the page uses (the logo, anything under `assets/`) is inlined as a data URI in both files, never a relative path. They are inlined when the page is built (Step 10), so QA and the review captures come from the file that is delivered; a page changed after its last capture is rendered once more, and every image checked to load, before the gate ends. "Confirm, or adjust?"
+Present outputs. An open or carried P1 comes first, in one plain sentence with the choice it leaves (accept it, `ITERATE` on it, or the `BACK` it was carried with). Then the showcase capture when Step 20 made one, and give the full path of every file, the hi-fi file first. A file the user named is written where they said (a bare name is relative to the working directory) as an identical copy of the session's own. That copy has to open from where it sits: every local image the page uses (the logo, anything under `assets/`) is inlined as a data URI in both files, never a relative path. They are inlined when the page is built (Step 10), so QA and the review captures come from the file that is delivered; a page changed after its last capture is rendered once more, and every image checked to load, before the gate ends. "Confirm, or adjust?"
 
 When the user asked for more than one direction to be built, each is its own page with its own showcase capture (`review/showcase-<name>.png`) and its own DESIGN-LOCK block, and one review covers them together (`review.md`, Directions side by side). Until the pick, the lint checks each component pair with both colours. When the user then picks one, the pick is finished here: a picked page that wore `colors.primary-proposed` has that value written to `colors.primary` with the tokens derived from it, every `-proposed` token is removed whichever page was picked, one line with the user's words goes to `docs/decisions.md`, and the lint runs again.
 
@@ -927,11 +931,11 @@ taste_rules_applied: [N or "template-defaults"]
 craft_exceptions: [rule ids approved by the user, or none]
 session_rules_added: [rule ids Gate 3 added under Session rules after the Gate 1 stop, or none]
 qa_status: all-clear|warnings|fixed
-review_method: subagent|degraded-single-context|degraded-no-render
-review_disposition: ship|fix   # add ", <n> small edits after the verdict" when there were any
+review_method: subagent|degraded-single-context|degraded-no-render   # add ", second reviewer for the verdict" when the first was lost
+review_disposition: ship|fix   # the reviewer's word; add ", <n> P1 to the user" and ", <n> small edits after the verdict" when there were any
 review_score: [total]/[max]   # from the full review, before fixes
 showcase: [review/showcase.png, or none]
-open_issues: [P2/P3 count; P0/P1 must be 0 or listed as user-approved]
+open_issues: [every P0/P1 that was not fixed, by name: accepted by the user, to the user, or open under `fix`; then the P2/P3 count]
 hifi_fill_status: all-pass|regenerated-N-times
 iteration_rounds: [N]
 companion_docs: DDR,interaction-spec,handoff-summary
