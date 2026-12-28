@@ -3,7 +3,7 @@ name: production-lock
 description: Gate 4 of sanstudio. Hardens a validated Gate 3 prototype into a complete, buildable design package with full state and screen coverage, responsive matrix, component spec, final copy, interaction and accessibility specs and a dev handoff. Reports an honest readiness scorecard and never claims the design is auto-shippable.
 when_to_use: Invoked by design-chain on the major lane after design-lock is approved. Use directly only when the user asks for a production package, dev handoff, state matrix or component spec by name and a DESIGN-LOCK block already exists. Emits a PRODUCTION-LOCK handoff block.
 metadata:
-  version: 3.8.3
+  version: 3.9.0
   suite: sanstudio
   gate: "4"
 ---
@@ -213,22 +213,22 @@ Compose `design:design-handoff`. Write to `docs/dev-handoff.md`.
 
 ## Step 9: Production Readiness Scorecard (the honest gate)
 
-Score each dimension. Be ruthless — this is the credibility of the whole gate.
+Mark each dimension. Be ruthless: this is the credibility of the whole gate.
 **Review the added states first (MANDATORY).** Gate 3's `ship` covers what its
 reviewer saw, and nobody but the builder has seen what this gate added. Run
 the fresh-eyes review (`skills/design-lock/references/review.md`) over the
-added states, screens and breakpoints, by a reviewer that did not build them
-and under the same fix limits. On a state of a screen Gate 3 already reviewed,
-the removal test covers only what the state adds. Its open P0/P1 issues and
-persona breaks feed the Interaction, Accessibility and States rows, and the
-`harden` recipe in `skills/design-chain/references/refine.md` is the checklist
+added states, screens and breakpoints, by a reviewer that did not build them.
+It has two fix rounds of its own, however many Gate 3 used. On a state of a
+screen Gate 3 already reviewed, the removal test and the task walk cover only
+what the state adds. Its open P0/P1 issues and worst steps feed the
+Interaction, Accessibility and States rows, and the `harden` recipe in `skills/design-chain/references/refine.md` is the checklist
 for extreme inputs:
 
 ```
 🏁 PRODUCTION READINESS
 Dimension                    | Status
 State coverage               | ✅ complete | ⚠️ partial | ❌ gaps
-Added states reviewed        | ✅ <N> of <N> | ⚠️ <n> of <N> | ❌ 0 of <N>, DEGRADED: only the builder saw them
+Added states reviewed        | ✅ <N> of <N>, no P0 or P1 open | ⚠️ <n> of <N>, or open: <each by name> | ❌ 0 of <N>, DEGRADED: only the builder saw them
 Responsive matrix            | ...
 Component library            | ...
 Content finalized            | ⚠️ needs human copy/legal
@@ -236,7 +236,7 @@ Interaction + motion spec    | ...
 Accessibility (WCAG 2.1 AA)  | ...
 Dev handoff                  | ...
 
-Overall: <N>% complete-by-design
+Not complete by design: <each row that is not ✅, and what it lacks | none>
 Still required before ship (NOT producible by this gate):
 - [ ] Real finalized content / legal copy
 - [ ] Human design review + sign-off
@@ -244,7 +244,7 @@ Still required before ship (NOT producible by this gate):
 ```
 
 The tool's ceiling is "complete-by-design". The remaining items are human and
-engineering work. Never report 100% from the gate alone.
+engineering work. Give no percentage: name what is missing instead.
 
 ---
 
@@ -283,7 +283,7 @@ breakpoints: [list]
 locales: [list | single]
 component_library: docs/component-library.md
 a11y_status: AA-pass | AA-pass-with-flags | blocked
-readiness_pct: [N]%   # complete-by-design, never 100 from the tool alone
+not_complete: [each scorecard row that is not ✅, by name, or none]
 human_required: [content, design-review, eng-feasibility, ...]
 companion_docs: completeness-matrix,component-library,interaction-spec,a11y,dev-handoff,production-readiness
 ---END-PRODUCTION-LOCK---

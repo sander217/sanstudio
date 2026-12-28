@@ -54,7 +54,7 @@ Refine verbs give scoped passes at Gate 3: `ITERATE polish|bolder|quieter|distil
 - **The rut.** Gate 2 names the page the category always ships and its predictable opposite, refuses both, and picks three directions from a candidate pool by spread rather than rank.
 - **Where a direction comes from.** At least one direction stands on references named from the research and at least one is the model's own idea. Each card says which, and the review checks that two built directions are different layouts.
 - **Direction contract.** Six short blocks (idea, look, journey, first screen, signature move, done when) that Gate 3 builds to.
-- **Fresh-eyes review.** Gate 3's result is captured in a browser and reviewed by a context that did not build it: specificity, Nielsen heuristics, persona walks, P0 to P3 issues, and a ship, fix, rebuild or recapture disposition.
+- **Fresh-eyes review.** Gate 3's result is captured in a browser and reviewed by a context that did not build it: specificity, a removal test, the key tasks walked step by step, P0 to P3 issues, and a ship, fix, rebuild or recapture disposition.
 
 ## What binds and what is yours
 

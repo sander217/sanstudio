@@ -8,7 +8,9 @@ CRITIQUE request on an existing design and for `REVIEW` on demand.
 ## When
 
 - Gate 3, after the Anti-Slop Pass and Hi-Fi Fill, before the user sees the
-  mockup. Every lane.
+  mockup. Every lane. On the fast lane the removal test and the task walk
+  cover what the change touches, not the rest of the screen.
+- Gate 4, for the states it added, under the scope and rounds it sets there.
 - Gate 1, when the entry type is CRITIQUE: the review is the critique.
 - On demand: the user replies `REVIEW` at any gate that has a rendered artifact.
 
@@ -41,8 +43,8 @@ a CSS transition half way, so a selected state looks unselected: add
 the capture. Then open each capture once and check that it really shows the screen and state its filename says: no blank or black region, the right screen, fonts
 loaded, images loaded. An invalid capture is recaptured, never reviewed.
 
-No browser tool, but a local Chrome, Chromium or Edge binary: capture in
-headless mode. Give each capture a fresh profile in a temporary directory and
+No browser tool, or the one you were told to use does not answer, but a local
+Chrome, Chromium or Edge binary: capture in headless mode. Give each capture a fresh profile in a temporary directory and
 read the file back to check it rendered:
 
 ```
@@ -57,10 +59,16 @@ On macOS the binary is usually
 `google-chrome`, `chromium` or `msedge` on the path. This captures the page at
 rest only; states the brief names need a class that forces them in the HTML.
 
-No browser tool and no browser binary: review from source, record `evidence
-gap: no render`, and say so on the first line of the report. A visual surface
-reviewed without a render cannot be `ship`; the best disposition is `fix`,
-and the gate summary tells the user the mockup was never looked at.
+No such binary either: any engine already on the machine will do, such as the
+system's own web view or a browser a test tool brought along. Try before you
+give up. A rule about which browser to use for the web does not cover drawing
+your own local file; a rule against starting other programs does, and then
+there is no render.
+
+Nothing rendered: review from source and record `evidence gap: no render`
+with what you tried and how each try failed. The best disposition is then
+`fix, no render`, and the craft verdict is `not judged`. The independent
+reviewer still runs: a fresh reader of the source sees more than the builder.
 
 ## 2. Keep it independent
 
@@ -92,16 +100,29 @@ review as a separate pass and lead the report with:
 DEGRADED: single-context review (<reason>)
 ```
 
-A silent single-context review is a failed review.
+A silent single-context review is a failed review, and a degraded one never
+gives `ship`. On two test builds the builder's own pass found no P1; a fresh
+reviewer then found four on one and three on the other. The best it can end on
+is `fix, no independent review`, once its own fixes are in. The user hears it
+first. Their `APPROVE` accepts it, and `REVIEW` in a new conversation gives
+the mockup the fresh eyes it lacked.
 
 ## 3. What the reviewer returns
 
-**Specificity verdict.** Was this made for this product, or would it fit a different product with only the logo swapped? Cover the name and say what remains. Name
-the `CR-WORLD-001` cluster if it landed in one. When the CONTEXT-LOCK block
-carries `invented_subject`, judge the subject too: one of the three this kind
-of screen is always shown with, or in a set two main regions of the same
-kind, is a P1. In a set the later piece is rebuilt with another subject. On a
-single screen it is carried to the user as `BACK G1` (Disposition, below).
+**Specificity verdict.** Was this made for this product? Put a competitor's
+name on it and answer in one word: `own` when something on the screen turns
+false, and say what; `swappable` when nothing does. Leave out the frame that
+the category or a host fixes. In a set, one word per piece. `swappable` is a
+P1. When the build dropped what the locked card promised, it is fixed here.
+When the build kept it, the card itself was the cause, and it is carried to
+the user as `BACK G2`. Do not ask it when no direction was locked (the fast lane), on convention work, or of a
+direction that is the category's usual answer on purpose (the Baseline, the
+familiar version). Name the `CR-WORLD-001` cluster if it landed in one.
+
+When the CONTEXT-LOCK block carries `invented_subject`, judge the subject
+too: one of the three this kind of screen is always shown with, or in a set
+two main regions of the same kind, is a P1. In a set the later piece is
+rebuilt with another subject. On a single screen it is carried to the user as `BACK G1` (Disposition, below).
 When the set was asked for as different designs, judge it as a whole too:
 write down what fills each piece, leaving out the frame its category fixes (a
 sidebar's name on top, its account at the bottom). When the locked direction
@@ -190,9 +211,9 @@ question is answered. A surface read from far away gets one more capture,
 scaled to its apparent size at that distance. Check that the states the
 `Unattended` and `A slip costs` lines name were designed.
 
-**Craft verdict.** The heuristics below measure usability, not finish: a
-screen can score 37 of 40 and still look like a template. Judge finish on its
-own, from the captures:
+**Craft verdict.** The task walk below asks whether the screen works, not how
+finished it is: one can pass every step and still look like a template. Judge
+finish on its own, from the captures:
 
 - Put the capture beside the best product in its category you can name (and
   beside the reference captures, when there are any) at the same scale. Could
@@ -222,34 +243,39 @@ own, from the captures:
   concept with no established picture passes only where its label is shown
   beside it.
 
-Report the verdict as one word, `holds` or `gives away`, with the list.
+Report the verdict as `holds` or `gives away`, with the list.
 
-**Heuristics.** Score Nielsen's ten heuristics 0 to 4 (0 absent, 2 workable
-with friction, 4 genuinely excellent). On Persuade and Experience surfaces,
-"flexibility and efficiency" and "help and documentation" may be `n/a` with a
-one-line reason; total over the applicable maximum (`/32` when two are n/a,
-never `/40` over a partial set). Be honest: most real interfaces land between
-20 and 32 of 40.
+**Task walk.** Name the two or three tasks this surface exists for, or one
+task per piece in a set of separate pieces, and give each to the persona below
+most likely to fail it. On Persuade and Experience one of them is saying, from
+the first screen alone, what is offered and to whom. When the CONTEXT-LOCK
+block names a `host`, one is putting right something the assistant got wrong:
+seeing what changed and why, and taking it back, with nothing moved that
+nobody asked for.
 
-| # | Heuristic | Score | Key issue |
-|---|---|---|---|
-| 1 | Visibility of system status | | |
-| 2 | Match with the real world | | |
-| 3 | User control and freedom | | |
-| 4 | Consistency and standards | | |
-| 5 | Error prevention | | |
-| 6 | Recognition over recall | | |
-| 7 | Flexibility and efficiency | | |
-| 8 | Aesthetic and minimal design | | |
-| 9 | Error recognition and recovery | | |
-| 10 | Help and documentation | | |
+Break each task into its steps and do them on the page; when you cannot drive
+it, read the handlers and say so. Type the way a person does, key by key, and
+make one slip on the way: a script that sets a whole value at once misses what
+happens in between. Rate each step for that persona:
 
-**Cognitive load.** Decision points with more than four visible options;
-anything the user must remember from another screen; jargon; visual noise
-competing with the task.
+| Rating | The step |
+|---|---|
+| 1 | done without trouble |
+| 2 | done, with effort: a guess, a second look, something to remember |
+| 3 | some of these people get it wrong or give up here |
 
-**Personas.** Pick two or three by surface and walk the primary action as each.
-List what broke for them by element name, not a description of the persona.
+A 3 is a P1, or a P0 when nobody gets past it. A 2 with a clear fix is a P2.
+Report each task by its worst step, by name. Never add steps up or average
+them: one step that loses people is not made good by five easy ones. A verdict
+pass walks each repaired step again.
+
+On the way, look through Nielsen's ten heuristics for what the steps do not
+show: status in sight, the person's own words, a way back, consistency, errors
+prevented, nothing to remember, a quick way for regulars, nothing competing
+for attention, errors that say how to recover, and first use (with nothing
+explained, does a newcomer know what each control does and what unit each
+figure is in?). They are a list of places to look, not a scale. Give no score;
+what you find goes to the priority issues.
 
 | Persona | Who | Picks up |
 |---|---|---|
@@ -267,6 +293,7 @@ List what broke for them by element name, not a description of the persona.
 | Onboarding | Theo, Lu |
 | Forms, wizards | Theo, Ana, Lu |
 | Docs, reading | Theo, Ana |
+| App inside a host | Theo, Lu |
 
 When `.sanstudio/PRODUCT.md` or a contract names real audiences, add one
 project persona built from them.
@@ -276,7 +303,7 @@ impactful first, each tagged:
 
 | Tag | Meaning | Action |
 |---|---|---|
-| P0 | blocks the task | fix before the user sees it |
+| P0 | blocks the task | fix before the user sees it; still open after the last round, it is the first thing they hear |
 | P1 | significant difficulty; a user would contact support | fix before the user sees it; the ways out are under Disposition |
 | P2 | annoyance with a workaround | backlog |
 | P3 | polish | backlog |
@@ -288,8 +315,8 @@ addresses it (`skills/design-chain/references/refine.md`).
 gates that fail.
 
 **Disposition.** Exactly one of four words: `ship`, `fix`, `rebuild` or
-`recapture`. `pass` and `accept` are not among them. A heuristics total never
-earns `ship` by itself: a visual surface ships only when it was rendered, the
+`recapture`. `pass` and `accept` are not among them. A visual surface ships
+only when it was rendered, a context that did not build it reviewed it, the
 craft verdict `holds`, no P0 is open, no P1 blocks it, and no removal test
 line still waits on `remove` or `give it the job`.
 
@@ -298,8 +325,9 @@ A P1 blocks `ship` until one of three things is true:
 1. It is fixed.
 2. The user has accepted it in their own words, in `docs/decisions.md`.
 3. It is carried to the user, because an earlier gate made it and Gate 3 cannot
-   undo it. There are three of these and no others: the subject of a single
-   screen is one of the usual three (`BACK G1`); a direction that was built
+   undo it. There are four of these and no others: the subject of a single
+   screen is one of the usual three (`BACK G1`); the locked card was
+   built as promised and is still `swappable` (`BACK G2`); a direction that was built
    is the same as another, or is not the model's own though it says so
    (`BACK G2`); the locked direction gave a set of different designs one
    skeleton (`BACK G2`). The disposition covers the rest and says so in the
@@ -311,20 +339,18 @@ not fixed. "Declared backlog", "known limit" and "no source for it" are
 reasons, not a fourth way. Ending on `fix` is an honest result, not a failed
 gate.
 
-Heuristics are scored once, in the full review. A verdict pass rules on the
-fixes and does not rescore, so the number describes the draft, not the
-finished design. Write it as `24/40 before fixes` wherever it appears, and
-take out any second number.
+The review gives no total and no grade, here or in any summary of it: what a
+reader needs is what is still open, and the counts say that.
+
 A craft rule id that fails at its session answer is at least P1, so it blocks
-`ship`, unless
-`docs/decisions.md` records the user's exception. A failing taste line may be
-P2.
+`ship`, unless `docs/decisions.md` records the user's exception. A failing
+taste line may be P2.
 
 ## 4. Act on the disposition
 
-A report without its removal test lines, with a line that has no verb or two,
-with an all-`keep` screen and no `weakest` line, or with a disposition that is
-not one of the four words, is not finished: send it back to the same reviewer
+A report without its removal test lines or its task walk, with a line that has
+no verb or two, with an all-`keep` screen and no `weakest` line, or with a
+disposition that is not one of the four words, is not finished: send it back to the same reviewer
 before acting on anything. The disposition is the reviewer's. The builder
 copies it into the REVIEW line and the DESIGN-LOCK block and never sets,
 rewords or upgrades it.
@@ -349,17 +375,17 @@ exception, and neither is a fix that was only half done: the gate ends on
 
 When the reviewer is gone (the session restarted, the agent cannot be
 reached), a new one takes over the verdict from `docs/review.md` and the
-captures. It rules on the listed fixes, gives its own disposition and does not
-rescore. The rounds already used still count, so a new reviewer never means a
-new round. Say so in the method: `subagent, second reviewer for the verdict`.
+captures. It rules on the listed fixes and gives its own disposition. The
+rounds already used still count, so a new reviewer never means a new round.
+Say so in the method: `subagent, second reviewer for the verdict`.
 
-Whatever remains goes to the user in the gate summary, an open or carried P1
-first, and stays in `docs/review.md` as the backlog for `ITERATE polish`. On
-such a P1 the user's `APPROVE` accepts it: write the item and their words to
-`docs/decisions.md` and set its status line. The disposition stays as the
-reviewer gave it. Report at the scope
-actually reviewed: a verdict pass that scored three fixes supports "the three
-fixes are resolved", not "no issues remain".
+Whatever remains goes to the user in the gate summary: first that the review
+was degraded, when it was, then any P0 or P1 still open or carried. The rest stays in
+`docs/review.md` as the backlog for `ITERATE polish`. On a P1 the user's
+`APPROVE` accepts it: write the item and their words to `docs/decisions.md`
+and set its status line. The disposition stays as the reviewer gave it. Report
+at the scope actually reviewed: a verdict pass that ruled on three fixes
+supports "the three fixes are resolved", not "no issues remain".
 
 **After the last verdict** (a `ship`, or the end of the second round and its
 one repair) only small edits are allowed, and the review does not run again:
@@ -420,19 +446,18 @@ contract values instead and record `evidence gap: no render`.
 
 ```markdown
 # Review, <surface>, <date>
-Method: independent subagent[, second reviewer for the verdict] | DEGRADED: single-context (<reason>)
+Method: independent subagent[, second reviewer for the verdict][, DEGRADED: no render (<what was tried>)] | DEGRADED: single-context (<reason>)
 Captures: <paths>   Evidence gaps: <list or none>
-Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>[, <n> P1 to the user][, <n> small edits after the verdict]
-Craft: <holds|gives away>   Heuristics: <total>/<max> before fixes
+Mode: <mode>   Scope: <scope>   Disposition: <ship|fix|rebuild|recapture>[, no render][, no independent review][, <n> P1 to the user][, <n> small edits after the verdict]
+Craft: <holds|gives away|not judged, no render>
 
-## Specificity
+## Specificity  (own: what turns false | swappable | not asked: why)
 ## Removal test  (thing | what the person loses without it | keep, remove or give it the job | done, when not keep; `weakest` on an all-keep screen)
 ## Promise check
 ## Directions side by side  (when more than one was built)
 ## Identity kept  (redesign of an existing product)
 ## Craft verdict
-## Heuristics  (<total>/<max> before fixes)
-## Personas
+## Task walk  (task | persona | each step with its rating | worst step, by name)
 ## Priority issues
 - [P1] <what> | why | fix | verb | status: open|fixed (<date>)|accepted by the user (<date>)|to the user, BACK G<n>
 ## Craft and contract failures
@@ -444,8 +469,11 @@ Copy the removal test lines in full. A summary of them hides what was left
 undone. `ITERATE polish` reads the open items here and marks them fixed. A later
 review appends a new dated section rather than overwriting the old one.
 
-Sources: the two-assessment independence, heuristic scoring with mode
-applicability, severity scale and persona walk are adapted from impeccable by
-Paul Bakaus (Apache 2.0); the persona set and wording are original. Nielsen's
-heuristics are by Jakob Nielsen. The fidelity comparison order is adapted from
+Sources: the two-assessment independence, severity scale and persona walk are
+adapted from impeccable by Paul Bakaus (Apache 2.0); the persona set and
+wording are original. The heuristics are by Jakob Nielsen. Rating each step
+from 1 to 3 and letting the worst one decide follows PURE by Nielsen Norman
+Group; PURE also adds the steps up and uses three raters, and this does
+neither. The correction task for a host follows Microsoft's Guidelines for
+Human-AI Interaction (2019). The fidelity comparison order is adapted from
 extract-taste by Julien Thibeaut (MIT).
