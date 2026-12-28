@@ -3,7 +3,7 @@ name: direction-lock
 description: Gate 2 of sanstudio. Takes the locked context and research findings, validates feasibility and visual-contract fit, and proposes three directions that differ in information architecture, interaction or composition, each tied to a finding. Produces flow diagrams, wireframes and a Direction Brief.
 when_to_use: Invoked by design-chain on the standard and major lanes after context-lock. Use directly only when the user asks for design directions, options, approaches or wireframes by name. Emits a DIRECTION-LOCK handoff block.
 metadata:
-  version: 3.8.3
+  version: 3.9.0
   suite: sanstudio
   gate: "2"
 ---
@@ -282,6 +282,7 @@ Stands on: reference ([product or page]: [what is taken]; ...) | own ([what make
 First screen: [its regions in reading order]
 Brand colour: kept [#hex] | change [#current] -> [#proposed], [reason]   (existing product only)
 Signature move: [the one product-specific device, named concretely]
+Rival test: [put a competitor's name on this first screen: what turns false]
 Differs on: [information architecture | interaction | composition | emphasis]
 What it solves: [core problem]
 What it cuts: [excluded — A only]
@@ -298,6 +299,10 @@ Design debt: [A only]
 ```
 
 After all three, give your recommendation, a hybrid or a starting point, not "pick one."
+
+A card that answers "nothing" to the rival test is a page anyone in the
+category could run. Replace it now: here it costs a paragraph, after Gate 3 a rebuild. The
+Baseline, the familiar version and convention work leave the line out.
 
 Three directions that differ only in color, radius or type are one direction.
 If two share the same `Differs on` axis and layout, replace one before showing them.

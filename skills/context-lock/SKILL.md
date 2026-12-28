@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.8.3
+  version: 3.9.0
   suite: sanstudio
   gate: "1"
 ---
@@ -729,7 +729,7 @@ Then: "(1) Use verdict, done. (2) Gate 3. (3) Gate 2."
 
 ### CRITIQUE: Analysis Output
 Run the fresh-eyes review in `skills/design-lock/references/review.md` on the
-target (render, capture, independent reviewer, heuristics, personas, P0-P3).
+target (render, capture, independent reviewer, task walk, P0-P3).
 Lead with the specificity verdict, then 3-6 priority issues with root cause,
 fix and the refine verb that addresses each, then one quick win. Write it to
 `docs/review.md` so `ITERATE polish` can use it as a backlog.

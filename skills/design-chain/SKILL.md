@@ -3,7 +3,7 @@ name: design-chain
 description: One entry point for the whole sanstudio design pipeline. Turns a design request plus evidence into research, a locked visual contract, meaningfully different directions, a hi-fi mockup and, when asked, a production design package, pausing for your decision at every gate.
 when_to_use: Use when the user wants to design, redesign, critique or iterate on any interface (website, landing page, mobile app, dashboard, component or flow) and has not named a single gate. Triggers include "design this", "redesign", "make a mockup", "I need a landing page", "help me design", "幫我設計", "設計一個", "改一下這個 UI", a UI screenshot, a Figma link or a reference URL. Do not use for a one-line copy fix or a question that needs no design artifact.
 metadata:
-  version: 3.8.3
+  version: 3.9.0
   suite: sanstudio
   role: orchestrator
 ---
@@ -23,7 +23,7 @@ Resolve the user-owned inputs in the working directory, in this order:
 0. `PRODUCT.md`: durable product truth (users, purpose, positioning, operating context, evidence on hand), at `.sanstudio/PRODUCT.md` or the working directory root. G0 reads it as supplied context and G1 fills user and goal from it instead of re-asking. Template: `assets/PRODUCT.template.md`.
 1. `.sanstudio/`: a project contract folder (brand `DESIGN.md`, `TASTE.md` or `taste.yml`, `EXPERIENCE.md`, `qa-policy.yml`, `memory/`). When present, read [references/contracts.md](references/contracts.md) and announce `CONTRACT LOADED`. The contract's `DESIGN.md` becomes the base of the session `DESIGN.md`; its QA gates join Gate 3 and 4 checks; its accepted memory becomes prior decisions.
 2. `TASTE.md` in the working directory, when `.sanstudio/` has no taste file: the user's brand taste. If neither exists, use `assets/TASTE.template.md` defaults and tell the user once that they can copy the template to `TASTE.md` to make the chain theirs.
-3. Output root: `$SANSTUDIO_OUTPUT` if set, else `./sanstudio-output/`. Every artifact goes under `<output-root>/sessions/<YYYYMMDD-HHMM>-<slug>/` with `html/`, `review/`, `docs/`, `research/` and `DESIGN.md`. A copy of the finished mockup also goes to a file the user named (5. Deliver). Refresh `<output-root>/latest` to point at the current session. Never write artifacts into `skills/`.
+3. Output root: `$SANSTUDIO_OUTPUT` if set, else `./sanstudio-output/`. Every artifact goes under `<output-root>/sessions/<YYYYMMDD-HHMM>-<slug>/` with `html/`, `review/`, `docs/`, `research/` and `DESIGN.md`. A copy of the finished mockup also goes to a file the user named (5. Deliver). Refresh `<output-root>/latest` to point at the current session. Never write artifacts into `skills/`. Scratch that has to live in the session (browser profiles, film frames, test captures) goes into one folder, `work/`, so it can be thrown away in one move.
 
 Announce once:
 
@@ -133,7 +133,7 @@ At the end of the lane, list what exists and where:
 
 Print the full path of every deliverable, the hi-fi file first. When the user named a file or a folder for the result, the finished mockup is written there as well (a bare file name is relative to the working directory, not the session folder), and that copy is identical to the session's own under `html/` when the gate ends. It has to open from where it sits, so its local images are inlined (Gate 3, Step 22).
 
-Then state remaining risks and evidence gaps in two or three lines. Do not describe the mockup as production code. Production code lives in the user's product repository, and this chain never edits it. Outside the output root it writes only what the user asked for or agreed to: a mockup at a file they named, and `.sanstudio/PRODUCT.md` after a yes.
+Then state remaining risks and evidence gaps in two or three lines, and name `work/` with its size when it exists, as safe to delete. Do not describe the mockup as production code. Production code lives in the user's product repository, and this chain never edits it. Outside the output root it writes only what the user asked for or agreed to: a mockup at a file they named, and `.sanstudio/PRODUCT.md` after a yes.
 
 ## Rules
 
@@ -143,7 +143,7 @@ Then state remaining risks and evidence gaps in two or three lines. Do not descr
 4. Craft floors bind, craft defaults fit the scenario, taste is the user's. The floors in `skills/design-lock/references/craft-rules.md` are hard constraints. Its other lines are defaults: Gate 1 keeps or changes each for the session's scenario and writes the changes, each with its scenario fact, under `## Session rules` in the session `DESIGN.md`. Load the user's `TASTE.md` as defaults they own.
 4a. A project contract is exact. Values in `.sanstudio/DESIGN.md` and gates in `.sanstudio/qa-policy.yml` are used verbatim; the chain adds overrides on top and never edits the contract files. A contract value that collides with a craft ban is raised at G1 as a contract gap for the user to decide.
 5. Evidence gaps are recorded, not papered over.
-5a. The builder does not grade its own work. G3's review runs from rendered captures in a separate context when the agent can spawn one, and says DEGRADED when it cannot. States G4 adds get their own review; G3's `ship` does not cover them.
+5a. The builder does not grade its own work. G3's review runs from rendered captures in a separate context when the agent can spawn one, and says DEGRADED when it cannot; a degraded review never ends on `ship`. States G4 adds get their own review; G3's `ship` does not cover them.
 5b. Scope is sovereign on ITERATE. A refine verb touches only its target and adds no color, font or component without asking.
 6. No em or en dashes in any user-facing copy, and no trailing punctuation in titles.
 7. Match the user's language. Keep design terms in English.

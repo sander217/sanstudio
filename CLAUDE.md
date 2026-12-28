@@ -29,7 +29,7 @@ skills/
 │       ├── surface-operate.md     # Operate work surfaces: which layout rules apply, checklist variants
 │       ├── panel-styles.md        # Glass, Expressive, Precision Dark: when each fits, recipes, checks
 │       ├── craft-rules.md         # Binding, brand-independent rules with ids (UI-PILL-001, UI-STROKE-001, ...)
-│       ├── review.md              # Fresh-eyes review: captures, independent reviewer, heuristics, personas, P0-P3
+│       ├── review.md              # Fresh-eyes review: captures, independent reviewer, removal test, task walk, P0-P3
 │       ├── INDEX.md               # Curated reference library lookup
 │       └── mobile-app-examples/
 └── production-lock/           # Gate 4: state matrix, component spec, handoff, readiness scorecard
