@@ -3,7 +3,7 @@ name: context-lock
 description: Gate 1 of sanstudio. Turns a fuzzy design request plus the research lock into a locked design spec with concrete visual constraints (hex colors, fonts, layout, surface) and a session DESIGN.md. Infers who the user is and why they need this before asking anything.
 when_to_use: Invoked by design-chain after research. Use directly only when the user asks for the context or visual contract step by name, uploads a UI screenshot or reference URL for extraction, or asks for a design critique or comparison. Emits a CONTEXT-LOCK handoff block.
 metadata:
-  version: 3.9.0
+  version: 3.10.0
   suite: sanstudio
   gate: "1"
 ---
@@ -351,7 +351,10 @@ create it. The session slug is derived from the user's request.
   contract radii win. On a dashboard, a control console or any screen built
   from panels, add `Panel style: Glass | Expressive | Precision Dark | solid`
   and why, using the questions under "Pick one" in
-  `skills/design-lock/references/panel-styles.md`.
+  `skills/design-lock/references/panel-styles.md`. Question 1 there is asked on
+  every surface; when all three of its conditions hold, write `Panel style:
+  Physical` and the five lines from "Find the situation" in
+  `skills/design-lock/references/physical.md`.
 - **`## Session rules`**: written in Step 6.6, once the surface and the
   visitor mode are declared.
 

@@ -197,6 +197,7 @@ reviewer can verify on a render.
   never darker than its canvas. A glass panel is judged by `CR-GLASS-001`
   instead of that last clause, and takes its shadow from the glass recipe in
   `panel-styles.md`; a shadow limit in the taste file is for solid surfaces.
+  A Physical scene has one light instead (`physical.md`).
 - `CR-GLASS-001` Glass is a material with a job. A panel may be translucent
   with a blurred backdrop when it floats over something the person wants to
   keep seeing: a map, a camera, a photo, a video, their own content. It is
@@ -454,6 +455,7 @@ labels too large to rank, cards padded like posters.
 - `CR-MODE-001` On an Operate surface the chosen world lends type, palette,
   density and one signature move, and nothing else. Navigation, page structure and controls remain the platform's usual ones: standard web components on the web, native controls in apps. A terminal's function-key bar, an
   instrument bezel or ruled ledger paper standing in for a table is a costume.
+  A Physical scene (`physical.md`) is not one while its material carries the data.
   On a Read surface the world owns the frame and never the reading column.
 - `CR-MODE-002` The first screen states the idea; it is not a header bar. It does the job `modes.md` gives its visitor mode, and passes the recall test: someone who saw only that screen can name something specific the next day.
 

@@ -109,8 +109,8 @@ A shadow limit here is for solid surfaces; glass panels follow the recipe in
 
 The tone your corners should carry (precise, neutral, soft, expressive; see
 `CR-RADIUS-001`), pill usage, icon style (outline or filled, stroke width),
-and the panel style you prefer for consoles and dashboards (Glass,
-Expressive, Precision Dark or solid).
+and the panel style you prefer: Glass, Expressive, Precision Dark or solid for
+consoles and dashboards, Physical for screens that can be a real situation.
 
 ## Components
 

@@ -24,7 +24,7 @@ at the sizes it ships at:
   capture and says so. Headless Chrome will not size its window below about
   500px: for a 390 capture, load the page in a 390px wide `iframe` inside a
   wrapper page and capture the wrapper.
-- Mobile app: the declared device at its point size (390 x 844 by default),
+- Mobile app: the declared device at its point size (393 x 852 by default),
   each key screen.
 - The user's own viewport, when the host reports it.
 - An icon set: one more capture with every label hidden, at the smallest
@@ -226,7 +226,8 @@ finish on its own, from the captures:
 - Check the corners against the tone in `## Shapes` (`CR-RADIUS-001`): size
   steps, nesting, and whether type and corners speak the same language. When
   a panel style is named, run "Check on the render" in
-  `skills/design-lock/references/panel-styles.md`. A miss is a P1.
+  `skills/design-lock/references/panel-styles.md`, or in
+  `skills/design-lock/references/physical.md` for Physical. A miss is a P1.
 - When a reference was supplied, check `CR-FINISH-003` against it: its
   modules, content and actions must not reappear. A copied module is a P1.
 - When the CONTEXT-LOCK block names a `host`, ask two things of the capture:
