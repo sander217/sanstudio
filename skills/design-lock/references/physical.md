@@ -1,8 +1,9 @@
 # Physical
 
 Read this only when `## Shapes` in the session `DESIGN.md` says `Panel style:
-Physical`. The numbers come from two screens built with the kit below: a hike
-planned on a phone, 390 x 844, and a home library, 1440 x 900.
+Physical`. The numbers come from two screens: a hike planned on a phone, 390 x
+844, built with the kit below and then again as a render, and a home library,
+1440 x 900.
 
 **The idea.** The whole screen is one real situation, and the data is made of
 its material. In the hike, contour lines are pressed into a sheet of paper;
@@ -81,6 +82,51 @@ count towards the palette limit. The interface's own accent stays one: the cord
 and the pin in the hike. Cream paper with a serif and rust is what everyone
 reaches for (`CR-WORLD-001`).
 
+## How fine it has to be
+
+The idea gets a look, the finish keeps it. The first hike had the right idea and
+looked cheap: twenty thin steps in one texture, thick grooves with a white rim,
+large heavy type. The second changed only these.
+
+- **Few layers, each its own stuff.** Six or seven, thick enough to throw a
+  shadow on the next, and told apart by surface before colour (in the hike crumbs,
+  cracked clay, split slate, speckled stone and snow).
+- **A quiet ground.** Paper, walnut or felt looks smooth until you lean in. What shows from a
+  distance is the light falling off slowly across it.
+- **Hairlines.** A pressed line is no wider than the thinnest stroke of the type
+  and has a dark side only. A white rim all along it is an emboss filter.
+- **Edges tell the material.** A cut sheet shows its thickness and a torn,
+  lighter core; stone sheds grains at its foot. A clean step is plastic.
+- **One hot colour.** Everything else is the natural colour of its material.
+  The hot one belongs to the thing you follow or move.
+- **Two to four small real things** that belong to the place do more than a
+  large one: in the hike a twisted cord, brass nails and an eyelet.
+- **Type finer than the things.** One family and no heavy heading competing with
+  the material: one large, light figure for the answer, the rest small and
+  exact. The hike, planned at a table the night before, has a condensed face at
+  60px, a 22px title and 13px for the rest; a screen read while walking starts
+  higher. Names are printed on the layers. A hairline with one bend runs from a
+  word to its point, and what is measured has ticks.
+
+These are the hike's answers. Another place has its own: a till slip, the print
+on a spine, a stamped tag. Keep the fineness, not the map.
+
+## Three ways to make it
+
+Take the first one that is possible and write which in `docs/decisions.md`.
+
+1. **Render it.** With a 3D renderer installed (try `blender --version`), build
+   the scene once and light it once per state: `physical-render.md` has the
+   parts and a small scene to start from. The screen shows the picture for its
+   state; text and controls stay live on top. Use it whenever the states can be
+   counted: the hours of a day, on and off, five shelves.
+2. **Photograph it.** A real photo, or an image tool the person has, for the
+   ground and the objects, with the data drawn to fit and lit from the same
+   side. Only where the shape need not come from the data.
+3. **Light it live** with the kit below. For scenes that change shape freely
+   (any search, any book opened; an amount alone is still 1), and when nothing else is installed. Its finish is
+   a step lower: tell the person so, and that a renderer would raise it.
+
 ## It still has to work
 
 - **Real controls.** Text, buttons and fields are DOM on top of the canvas; the
@@ -124,8 +170,8 @@ the first frame. Without WebGL2 it paints the same layout in flat colours.
 
 ```js
 const r = relief(canvas, 390, 844);                       // CSS px, y down
-r.lay({ z: 0, fill: '#DFE0DE', grain: .5, draw: c => c.fillRect(0, 0, 390, 844) });          // the ground
-r.lay({ dz: -1.9, soft: .4, draw: c => c.stroke(line) });                                    // pressed in
+r.lay({ z: 0, fill: '#DFE0DE', grain: .15, draw: c => c.fillRect(0, 0, 390, 844) });         // the ground
+r.lay({ dz: -.9, soft: .2, draw: c => { c.lineWidth = .6; c.stroke(line); } });              // pressed in
 r.lay({ z: -12, fill: '#3D5A72', grain: .8, box, draw: c => c.fill(section) });              // cut open
 r.lay({ z: 24, paint: 1, box, shape: x => -6 * u(x) ** 2, draw: c => spine(c) });            // a thing, with its own curve and print
 r.keep();                                                 // everything above stays still
@@ -137,7 +183,9 @@ r.back(box); r.lay({ ... }); r.light({ dir: [-.6, -.6, .6], sun, sky, amb });   
   `gloss` 0 to 1 is shine, `glow` is a lamp's own light.
 - Give `box: [x, y, w, h]` to every small layer; without it the whole screen is
   redrawn. When something moves: `back()` its box, `lay()` it again, `light()`.
-- `dir` points to the light: x right, y down, z towards the person. `soft` is how
+- `dir` points to the light: x right, y down, z towards the person. `sun`, `sky` and
+  `amb` are one number or one per channel; left out, they are a plain day, and
+  with a `lamp` there is no sun. `soft` is how
   blurred its shadow is (.05), `lamp: [x, y, z]` with `lampC` and `lampR` a bulb
   and its size, `win: [x, y, w, h]` a window the sun comes through.
 - Give the canvas its size in CSS. The kit draws at up to 2x and 3.3 million
@@ -145,12 +193,12 @@ r.back(box); r.lay({ ... }); r.light({ dir: [-.6, -.6, .6], sun, sky, amb });   
 
 | What | Values that held |
 |---|---|
-| Pressed line | `dz` -1.9, about 1px wide, `soft` .4 |
-| Stacked sheets | 5px a step |
+| Pressed line | `dz` -.9, .6px wide, `soft` .2 |
+| Stacked sheets | six or seven, 7px each |
 | Slip or tag on the ground | 2px above it; a button 5 above, pressed -2.6 |
 | Pin head | radius 9, lifted 9 |
 | Shelf | front edge 62, back -118, books 20 to 36, a match pulled to 58 |
-| Fibre | paper .5, cloth .75, card with small text .14 |
+| Fibre | paper .15, cloth .75, card with small text .14 |
 | Day | sun 1.0 to 1.4 per channel, sky .17 to .31, amb .2 to .25, `dir` z .6 |
 | Low sun | sun `[1.28, .84, .47]`, `dir` z .1 to .3 |
 | Night | no sun, sky .1 to .25, amb .14 to .2, `lampC` `[2.5, 1.75, 1.02]` |
@@ -240,7 +288,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1;vec3 c=texelFetc
   function frame(t) {
     if (last && t - last > 45) per = 1; last = t; raf = 0; push(); gl.useProgram(pa); const l = light; gl.viewport(0, 0, w, h);
     bind(pa, 'tz', 0, tx.z); bind(pa, 'tc', 1, tx.c); bind(pa, 'tm', 2, tx.m); bind(pa, 'tn', 3, tx.n); gl.uniform2f(loc(pa, 'res'), w, h); gl.uniform1f(loc(pa, 'S'), S); gl.uniform1f(loc(pa, 'top'), top + .5); gl.uniform1f(loc(pa, 'soft'), l.soft ?? .05); gl.uniform1f(loc(pa, 'lampR'), l.lampR || 14);
-    const v = Math.hypot(...l.dir); gl.uniform3f(loc(pa, 'L'), ...l.dir.map(x => x / v)); ['sun', 'sky', 'amb', 'lampC'].forEach((k, i) => gl.uniform3f(loc(pa, ['sunC', 'skyC', 'ambC', 'lampC'][i]), ...(l[k] || [0, 0, 0]))); gl.uniform3f(loc(pa, 'lamp'), ...(l.lamp || [0, 0, 99])); gl.uniform4f(loc(pa, 'win'), ...(l.win || [0, 0, 0, 0]));
+    const v3 = x => x.length ? x : [x, x, x], v = Math.hypot(...l.dir); gl.uniform3f(loc(pa, 'L'), ...l.dir.map(x => x / v)); ['sun', 'sky', 'amb', 'lampC'].forEach((k, i) => gl.uniform3f(loc(pa, ['sunC', 'skyC', 'ambC', 'lampC'][i]), ...v3(l[k] ?? [l.lamp ? 0 : [1.2, 1.15, 1.08], .2, .22, 0][i]))); gl.uniform3f(loc(pa, 'lamp'), ...(l.lamp || [0, 0, 99])); gl.uniform4f(loc(pa, 'win'), ...(l.win || [0, 0, 0, 0]));
     for (let i = 0; i < per; i++) { bind(pa, 'th', 4, A.t); gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.uniform1i(loc(pa, 'frame'), ++tick); gl.uniform1f(loc(pa, 'mixA'), 1 / (n + 1)); gl.drawArrays(gl.TRIANGLES, 0, 3); if (wash) wash--; else n++;[A, B] = [B, A]; }
     gl.useProgram(pb); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.uniform1f(gl.getUniformLocation(pb, 'n'), n); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.uniform1i(gl.getUniformLocation(pb, 't'), 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     api.n = n; if (n < (o.max || 150)) kick(); else last = 0;
@@ -261,6 +309,9 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1;vec3 c=texelFetc
 
 ## Check on the render
 
+- **At 3x.** Crop an edge, a line and an object. Each has to pass for a photo of
+  its material. With a reference picture, put its crop beside yours at the same
+  size and name what it has that yours lacks; the worst one goes back.
 - **Take the material away.** Picture the same screen as an ordinary list or
   chart. Name what it no longer says, or what the person no longer does by hand
   (a coin lifted out of the row before it is booked). Nothing to name means the
