@@ -23,7 +23,8 @@ own situation.
 3. **Place the words** on that one frame before rendering the rest. Where a word
    lands, multiply the relief of lines by a box that fades to 0 over 34px.
 4. **All states** at the real pixel size, in the background, the opening state
-   first. A phone screen at 3x took 16 seconds a picture on a laptop GPU.
+   first. A phone screen at 3x took 16 seconds a picture on a laptop GPU. One
+   Blender at a time: two at once crashed it.
    `shot` saves WebP at quality 82, about 250 to 350 KB each.
 
 Render only the states someone can reach. A slider over a day needs one
@@ -33,18 +34,22 @@ same light (`crop` in `shot`), not a CSS shadow.
 
 **When an amount can be anything** (a row of coins, a level, a stack), do not cut
 the thing out and paste it. Three whole pictures of that strip in the same light
-show every amount without a seam:
+show every amount:
 
 - the strip empty, the strip full, and the strip at one amount in between;
 - draw the empty one, then the full one clipped just before the last four
   pieces, then from the third picture those four pieces with their shadow and a
   little empty strip after them, moved to the end;
-- every cut falls between two pieces, or where both pictures show the same
-  empty strip.
+- a cut falls between two pieces, on a whole device pixel. The empty strip after
+  the shadow fades out over its last 8 to 16px, because the pieces still dim it
+  a little further than the eye sees;
+- a row that does not start at the wall takes its first four pieces from the
+  third picture too, and a row of eight or fewer is a picture of its own.
 
-It works only while the light is even along the strip: sun and sky, no window
-bars or lamp pool across it. One test build pasted cut-out coins under a window
-shadow, and every edge of every paste showed.
+It needs an even light and an even ground along the strip: no window bars, no
+lamp pool, no large grain. One test build pasted cut-out coins under a window
+shadow, and every edge of every paste showed. The price is a calmer night, so
+let the lamp fall where nothing moves.
 
 ## The parts
 
@@ -68,7 +73,7 @@ lin = lambda h: np.array([(lambda v: v / 12.92 if v <= .04045 else ((v + .055) /
 fy, fx = np.meshgrid(np.fft.fftfreq(hh, 1 / K), np.fft.rfftfreq(ww, 1 / K), indexing='ij')
 
 def noise(lo, hi, seed, beta=1., angle=None, stretch=1.):
-    """a map of grain between two sizes in px, mean 0, spread 1. beta: 0 even, 1.5 soft hills. angle in degrees and stretch draw it out that way (slate, wood, brushed metal)"""
+    """a map of grain between two sizes in px, mean 0, spread 1. beta: 0 even, 1.5 soft hills. angle in degrees and stretch draw it out that way: lo and hi are its length along the grain, stretch times finer across (slate, wood, brushed metal)"""
     a, b = fx, fy
     if angle is not None: c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle)); a, b = fx * c + fy * s, (fy * c - fx * s) / stretch
     f = np.hypot(a, b) + 1e-9; n = np.fft.irfft2(np.fft.rfft2(np.random.default_rng(seed).standard_normal((hh, ww))) * f ** -beta * np.exp(-(f * lo) ** 4) * (1 - np.exp(-(f * hi) ** 4)), s=(hh, ww))
@@ -79,9 +84,9 @@ def plain(color, rough=.8, metal=0., coat=0.):
     m = bpy.data.materials.new('m'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF'].inputs
     b['Base Color'].default_value = (*lin(color), 1); b['Roughness'].default_value = rough; b['Metallic'].default_value = metal; b['Coat Weight'].default_value = coat; return m
 
-def mapped(color, relief):
-    """a colour map (hh, ww, 3, through lin) and a relief map (px) laid over everything from above"""
-    m = plain('#FFFFFF', .93); n, l = m.node_tree.nodes, m.node_tree.links; b = n['Principled BSDF']; b.inputs['Specular IOR Level'].default_value = .25
+def mapped(color, relief, rough=.93, metal=0., coat=0.):
+    """a colour map (hh, ww, 3, through lin) and a relief map (px) laid over everything from above; the rest as in plain"""
+    m = plain('#FFFFFF', rough, metal, coat); n, l = m.node_tree.nodes, m.node_tree.links; b = n['Principled BSDF']; b.inputs['Specular IOR Level'].default_value = .25
     g, v = n.new('ShaderNodeNewGeometry'), n.new('ShaderNodeMapping'); v.inputs['Scale'].default_value = (1 / ((W + 2 * M) * U), 1 / ((H + 2 * M) * U), 1); v.inputs['Location'].default_value = (M / (W + 2 * M), 1 - M / (H + 2 * M), 0); l.new(g.outputs['Position'], v.inputs[0]); t = []
     for a in (color, np.repeat(relief[..., None] + 4, 3, 2)):
         im = bpy.data.images.new('i', ww, hh, float_buffer=True, is_data=True); q = np.ones((hh, ww, 4), np.float32); q[..., :3] = a; im.pixels.foreach_set(q[::-1].ravel()); im.update()
@@ -197,6 +202,11 @@ These are the hike's, sheets of paper and stone on a phone:
 | Nail head, moving pin | radius 3px and 5px |
 | Day | `power` 2, `fill` .46 and one soft lamp 500px wide, 520px up, off one corner. It stands in for the room: it has no edge of its own and throws no second shadow |
 | Before sunrise | `power` 0, `fill` .52 in a greyed blue `(.6, .67, .82)`, one small warm lamp where the person is; at .36 the 13px text fell to 4.1:1 |
+
+On another material the numbers move. Enamel and metal want a tenth of the
+paper's relief (.03px), or they turn to plaster. Metal is dead under an even sky:
+the soft lamp gives it something to mirror. A lamp over a glossy ground shows as
+a white disc, so it stands outside the page.
 
 A black-brown layer needs more light than it seems: below `#3E3935` its grain is
 lost. Keep the power up as the sun gets low, or evening turns to fog.

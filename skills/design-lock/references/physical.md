@@ -322,6 +322,7 @@ void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1;vec3 c=texelFetc
 - **Two states side by side** (day and night, or before and after). The scene
   changed, not only a label.
 - Contrast in each state; text, targets and keyboard as on any screen.
-- One capture with WebGL off (`getContext` returns null for `webgl2`): the layout holds.
+- One capture with WebGL off (`getContext` returns null for `webgl2`), or for a
+  render with its pictures blocked: the layout holds.
 - **Toy check.** Name five things from the picture alone, without their labels.
 - `prefers-reduced-motion`: your own animation jumps to its end state.
