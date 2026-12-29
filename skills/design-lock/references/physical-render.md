@@ -8,6 +8,9 @@ as one finished picture per state, at the end of this file. Either way the page
 lays live text and controls over it. This is where the fine finish comes from:
 real thickness, real fibre. The kit drawn in code cannot reach it.
 
+Wood, stone, brass and things made by hand are in `physical-detail.md`; the
+parts here are sheets, cords, beads and discs.
+
 Take the method, not the look: ground, objects and colours come from the session's
 own situation.
 

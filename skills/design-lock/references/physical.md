@@ -1,9 +1,10 @@
 # Physical
 
 Read this only when `## Shapes` in the session `DESIGN.md` says `Panel style:
-Physical`. The numbers come from seven screens: a hike planned on a phone, built
+Physical`. The numbers come from eight screens: a hike planned on a phone, built
 three times, a home library on a desktop, a café's closing count, and a till, a
-bookshelf, a house's lamps and a pottery kiln on a phone.
+bookshelf, a house's lamps, a pottery kiln and a potter's drying shelf on a
+phone.
 
 **The idea.** The whole screen is one real situation, and the data is made of
 its material. In the hike, contour lines are pressed into a sheet of paper;
@@ -46,6 +47,22 @@ three directions are three different situations, not three finishes of one.
   detail view, each named as a part of the place (a label in the shelf edge, a
   tag on the lamp's string, the bookmark). A row of white buttons across the top
   is a toolbar, and an answer like "top right" is not a place.
+
+**The place has to make sense.** Then write one sentence a builder could follow:
+what the wall or the table is made of, what is set into it or stands on it, how
+it is held there, and why the control is at that spot. The kiln had no such
+sentence. Its pots hung in front of a grey wall nobody could name, the
+temperature strip under them came from another world, and it got 60 out of 100
+with the question why it was made that way. The drying shelf that replaced it
+has one: a marble wall in a pottery, a walnut cabinet let into it where wet pots
+dry, and above the cabinet the sun's path cut into the same marble and laid with
+the same walnut.
+
+- Two or three materials, each with a job, and the control is made of them.
+- What the control does shows in the scene. The brass ball on the sun's path is
+  the hour: move it and the light moves through the cabinet, and the damp line
+  sinks down every pot.
+- A thing or a material that is only there for its looks goes.
 
 Choose things you can make look real. Books, coins, sheets, boxes, drawers, tags
 and jars are plain shapes, and light alone makes them convincing. Power tools
@@ -93,6 +110,16 @@ The idea gets a look, the finish keeps it. The first hike had the right idea and
 looked cheap: twenty thin steps in one texture, thick grooves with a white rim,
 large heavy type. The second changed only these.
 
+**Detail is the point, not the last step.** Clean, smooth and even reads as
+plastic however good the light is. Spend more rounds here than on the layout.
+Everything real was made by someone, was used, and stands in a place: give each
+thing two or three traces of that (a dent, a chip, a rim that is not level, a
+ring a wet foot left, glaze that ran, a screw slot at its own angle), and never
+the same ones twice. No two of a kind are alike: ten pots are ten shapes, not
+one in ten sizes. Light reaches only part of the scene, and shadows fall from
+one thing onto the next. `physical-detail.md` has the list, and wood, stone,
+brass and pots made so.
+
 - **Few layers, each its own stuff.** Six or seven, thick enough to throw a
   shadow on the next, and told apart by surface before colour (in the hike crumbs,
   cracked clay, split slate, speckled stone and snow).
@@ -123,9 +150,10 @@ Take the first one that fits and write which in `docs/decisions.md`.
 1. **Build it, then light it in the page.** The default with Blender installed
    (try `blender --version`). Blender makes the ground and one of each thing
    that moves; the page keeps their shape and does the sun, the lamps and the
-   shadows itself. Any amount, any hour, things that move, and a phone screen is one
-   file under 1 MB. The parts are in `physical-render.md`, the light in
-   `physical-light.md`.
+   shadows itself. Any amount, any hour, things that move, and a phone screen is
+   one file of 1 MB or less. The parts are in `physical-render.md`, the light in
+   `physical-light.md`, and things that stand on a shelf or are made by hand in
+   `physical-detail.md`.
 2. **One picture per state**, with `physical-render.md` alone. For large glass,
    water or chrome, or where light thrown from one thing onto another is the look,
    and only when the states can be counted. The hike took 66 pictures and 18 MB
@@ -179,7 +207,12 @@ Take the first one that fits and write which in `docs/decisions.md`.
 
 - **At 3x.** Crop an edge, a line and an object. Each has to pass for a photo of
   its material. With a reference picture, put its crop beside yours at the same
-  size and name what it has that yours lacks; the worst one goes back.
+  size and name what it has that yours lacks; the worst one goes back. A real
+  photo of such a place is the measure when there is no reference.
+- **Ask why.** Point at every material and thing and say why it is in this
+  place. No answer, or "for the look", and it goes.
+- **Two of a kind.** Take any two at 3x and name three differences besides size
+  and colour.
 - **Take the material away.** Picture the same screen as an ordinary list or
   chart. Name what it no longer says, or what the person no longer does by hand
   (a coin lifted out of the row before it is booked). Nothing to name means the
