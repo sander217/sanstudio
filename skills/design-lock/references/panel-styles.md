@@ -21,7 +21,9 @@ precise corners.
    workbench, a recipe box, a record crate. Take **Physical** when all three
    hold, and go on to question 2 when one fails:
    - you can name three facts the material carries (thickness is the page
-     count, a gap is what is lent out), all from the product's real data;
+     count, a gap is what is lent out), all from the product's real data, and
+     at least one of them is carried by light, a shadow or a size, not by a
+     picture or a printed word. A real-looking background is no reason;
    - the brief, a contract or the host has not already settled the look;
    - the screen is not a dense table, not watched or worked at for hours, and
      not used while driving.

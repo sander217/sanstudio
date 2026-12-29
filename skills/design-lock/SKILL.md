@@ -34,8 +34,7 @@ pointers named in place in this file (the reference procedure in Step 3 and
 the image methods in Step 8) and `skills/design-lock/references/panel-styles.md`,
 which any surface reads when `## Shapes` in the session `DESIGN.md` names a
 panel style (`skills/design-lock/references/physical.md` in its place when the
-style is Physical, and `physical-render.md` beside it when that file sends you
-there). On direct invocation with no CONTEXT-LOCK
+style is Physical, and the `physical-*.md` files it sends you to, no others). On direct invocation with no CONTEXT-LOCK
 block, declare the surface in the Surface-Fit Check (Step 0) and pick the
 file from that.
 

@@ -1,12 +1,12 @@
-# Physical, rendered
+# Physical, built in Blender
 
 Read this only when Gate 3 builds a Physical screen and Blender is installed
 (`blender --version` answers, or `/Applications/Blender.app` or its Windows and
-Linux counterpart exists). The
-scene is built once in Blender, lit once per state, and saved as pictures. The
-page shows the picture for the state it is in and lays live text and controls
-over it. This is where the fine finish comes from: real thickness, real fibre,
-light that bounces. The live kit in `physical.md` cannot reach it.
+Linux counterpart exists). The scene is built once here. Then it goes one of two
+ways: as maps that the page lights itself (`physical-light.md`, the default), or
+as one finished picture per state, at the end of this file. Either way the page
+lays live text and controls over it. This is where the fine finish comes from:
+real thickness, real fibre. The kit drawn in code cannot reach it.
 
 Take the method, not the look: ground, objects and colours come from the session's
 own situation.
@@ -20,36 +20,10 @@ own situation.
    laptop. Crop three places at 3x: an edge, a line, an object. Put them beside
    the person's reference, or a photo of that material when there is none, and
    fix the worst one. Expect four to six rounds.
-3. **Place the words** on that one frame before rendering the rest. Where a word
+3. **Place the words** on that one frame before going on. Where a word
    lands, multiply the relief of lines by a box that fades to 0 over 34px.
-4. **All states** at the real pixel size, in the background, the opening state
-   first. A phone screen at 3x took 16 seconds a picture on a laptop GPU. One
-   Blender at a time: two at once crashed it.
-   `shot` saves WebP at quality 82, about 250 to 350 KB each.
-
-Render only the states someone can reach. A slider over a day needs one
-picture for each step it can stop at; a switch needs two. What moves within a
-state (a pressed tag, a pin) is a second small picture of that corner in the
-same light (`crop` in `shot`), not a CSS shadow.
-
-**When an amount can be anything** (a row of coins, a level, a stack), do not cut
-the thing out and paste it. Three whole pictures of that strip in the same light
-show every amount:
-
-- the strip empty, the strip full, and the strip at one amount in between;
-- draw the empty one, then the full one clipped just before the last four
-  pieces, then from the third picture those four pieces with their shadow and a
-  little empty strip after them, moved to the end;
-- a cut falls between two pieces, on a whole device pixel. The empty strip after
-  the shadow fades out over its last 8 to 16px, because the pieces still dim it
-  a little further than the eye sees;
-- a row that does not start at the wall takes its first four pieces from the
-  third picture too, and a row of eight or fewer is a picture of its own.
-
-It needs an even light and an even ground along the strip: no window bars, no
-lamp pool, no large grain. One test build pasted cut-out coins under a window
-shadow, and every edge of every paste showed. The price is a calmer night, so
-let the lamp fall where nothing moves.
+4. **Make what the page needs**: the maps, or all the pictures. One Blender at a
+   time: two at once crashed it.
 
 ## The parts
 
@@ -211,8 +185,17 @@ a white disc, so it stands outside the page.
 A black-brown layer needs more light than it seems: below `#3E3935` its grain is
 lost. Keep the power up as the sun gets low, or evening turns to fog.
 
-## The page
+## One picture per state
 
+Only for the second way in `physical.md`. An amount that can be anything, or a
+thing that moves, cannot be done with pictures; that is what the maps are for.
+
+- Render only the states someone can reach, at the real pixel size, in the
+  background, the opening state first: a slider over a day needs one picture for
+  each step it can stop at, a switch needs two. A phone screen at 3x took 16
+  seconds on a laptop GPU, and `shot` saves WebP at quality 82, 250 to 350 KB each.
+- What moves within a state (a pressed tag, a pin) is a second small picture of
+  that corner in the same light (`crop` in `shot`), not a CSS shadow.
 - One `canvas` or `img` the size of the screen; load the neighbours of the
   current state ahead, and show the newest one asked for.
 - Text sits over it with `mix-blend-mode: multiply`, so it takes the paper's
