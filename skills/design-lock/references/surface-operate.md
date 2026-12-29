@@ -39,7 +39,8 @@ panel style (Glass, Expressive or Precision Dark), read
 `skills/design-lock/references/panel-styles.md` before Step 2 and build to
 its recipe. A control console with a map, camera or photo behind it and
 opaque panels on top is a miss: say why in `docs/decisions.md` or use Glass.
-A screen watched for hours is the exception and takes Precision Dark.
+A screen watched for hours is the exception and takes Precision Dark. When it
+names Physical, read `skills/design-lock/references/physical.md` instead.
 Corners follow the scale in `## Shapes` (`CR-RADIUS-001`).
 
 ---

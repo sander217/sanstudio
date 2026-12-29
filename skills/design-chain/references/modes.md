@@ -166,6 +166,8 @@ Both are the rut. Neither may be one of the three directions. They are named so
 everyone can see what the directions are refusing. A panel style Gate 1 picked
 with a reason (`skills/design-lock/references/panel-styles.md`) is not the
 rut: glass over a live map or a camera has a job, glass cards as a mood do not.
+When the style is Physical, the three directions are three different real
+situations, each with the facts its material carries.
 
 The main colour the category usually wears belongs to the category default
 (for much software it is blue), and its whole family goes with it: blue, green

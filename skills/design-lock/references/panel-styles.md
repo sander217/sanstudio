@@ -1,9 +1,11 @@
-# Panel styles: Glass, Expressive, Precision Dark
+# Panel styles: Glass, Expressive, Precision Dark, Physical
 
-Read this only when `## Shapes` in the session `DESIGN.md` names a panel
-style. Gate 1 picks it for dashboards, control consoles (a car screen, a
+Gate 1 reads "Pick one" to choose; Gate 3 reads the rest only when `## Shapes`
+in the session `DESIGN.md` names a panel style. Gate 1 picks it for dashboards, control consoles (a car screen, a
 home or device panel, a kiosk, a player) and any screen whose main parts are
-panels. The numbers come from a car home screen, 1920 x 1080, built in all
+panels, and asks question 1 on every surface. Physical has its own file,
+`skills/design-lock/references/physical.md`; what follows after "Pick one" is
+for the other three. The numbers come from a car home screen, 1920 x 1080, built in all
 three styles, and from four screens built by agents who had only these files
 (a wall panel, a drone tablet, a harbour control room, a children's kiosk).
 They are defaults: a contract, a reference or a session rule wins.
@@ -14,21 +16,34 @@ Ask in order and stop at the first yes. Write the answer and its reason in
 `## Shapes`. The style never sets the tone: an instrument in Glass keeps its
 precise corners.
 
-1. **Is there something worth seeing behind the panels, on a screen nobody
+1. **Does this job have a real situation people know by hand, whose material
+   could carry this screen's own data?** A shelf, a map on the table, a
+   workbench, a recipe box, a record crate. Take **Physical** when all three
+   hold, and go on to question 2 when one fails:
+   - you can name three facts the material carries (thickness is the page
+     count, a gap is what is lent out), all from the product's real data, and
+     at least one of them is carried by light, a shadow or a size, not by a
+     picture or a printed word. A real-looking background is no reason;
+   - the brief, a contract or the host has not already settled the look;
+   - the screen is not a dense table, not watched or worked at for hours, and
+     not used while driving.
+
+   An object on an ordinary page is not a yes.
+2. **Is there something worth seeing behind the panels, on a screen nobody
    watches for hours?** A map, a camera, a photo, a video, a 3D scene. Take
    **Glass**.
-2. **Is it used in the dark, or watched for hours for something to change?**
+3. **Is it used in the dark, or watched for hours for something to change?**
    A cabin at night, a control room, a studio. Take **Precision Dark**; a map
    or chart becomes the main canvas beside solid panels. Working through a
    table all day is not watching.
-3. **Is it a few large controls for everyday people, with no picture
+4. **Is it a few large controls for everyday people, with no picture
    behind?** Take **Expressive**.
-4. **None of these**, such as a dense admin table on a light ground: solid
+5. **None of these**, such as a dense admin table on a light ground: solid
    panels (`CR-LAYOUT-004`), and no panel style. That is a correct answer.
 
 When Glass fails its checks below, change the tint first, most often to the
 mixed one. Only when no tint both passes contrast and shows the backdrop, go
-to question 2, then 3. One style per product; a dark version of an
+to question 3, then 4. One style per product; a dark version of an
 Expressive product is still Expressive.
 
 ## Glass

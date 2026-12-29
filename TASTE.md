@@ -101,6 +101,7 @@ gradient:
 
 - 收斂陰影。深色用 surface tonal layer(底→高一階)+ 1px hairline，不用陰影。
 - 淺色陰影限 `0 1px 3px rgba(0,0,0,.08)` 以下，且**染底色色相**，禁止純黑陰影、禁止彩色光暈裝飾。
+- 有真實情境可用的題目，優先走 Physical：整個畫面就是那個情境，資訊長在材質裡，不是在介面上放一個立體的東西。做法在 `skills/design-lock/references/physical.md`，那裡面的光影不受上面的陰影限制，東西本身的顏色也不算進三色上限。
 - 上面這條只管實心的面。玻璃面板用 `skills/design-lock/references/panel-styles.md` 的玻璃陰影（淺色玻璃是 `0 12px 32px`、18%），兩者不衝突。
 - 用留白與 hairline 分層，優先於卡片堆疊。
 

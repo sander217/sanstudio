@@ -28,6 +28,11 @@ skills/
 │       ├── surface-mobile-app.md  # Mobile app: A rules, device table, reference lookup, app QA lines
 │       ├── surface-operate.md     # Operate work surfaces: which layout rules apply, checklist variants
 │       ├── panel-styles.md        # Glass, Expressive, Precision Dark: when each fits, recipes, checks
+│       ├── physical.md            # Physical, the fourth style: the screen is one real situation; finish, four ways to make it
+│       ├── physical-render.md     # Physical built in Blender: parts, a sample scene, values
+│       ├── physical-light.md      # The default way: four small maps, lit in the page by its own program
+│       ├── physical-detail.md     # Things that stand on a shelf: wood, stone, brass, pots, no two alike
+│       ├── physical-kit.md        # Without Blender: drawn in code and lit live, a step lower in finish
 │       ├── craft-rules.md         # Binding, brand-independent rules with ids (UI-PILL-001, UI-STROKE-001, ...)
 │       ├── review.md              # Fresh-eyes review: captures, independent reviewer, removal test, task walk, P0-P3
 │       ├── INDEX.md               # Curated reference library lookup

@@ -3,7 +3,7 @@ name: design-lock
 description: Gate 3 of sanstudio. Executes the confirmed direction as a hi-fi HTML mockup with real content and images, enforces DESIGN.md tokens, craft rules and the user's taste, runs the Hi-Fi Fill Checklist and lint, and has the result reviewed by a fresh context.
 when_to_use: Invoked by design-chain after a direction is approved, or on the fast lane right after context-lock. Use directly when the user says ITERATE on an existing mockup or asks for a hi-fi mockup or a pixel-level design by name. Emits a DESIGN-LOCK handoff block.
 metadata:
-  version: 3.9.0
+  version: 3.10.0
   suite: sanstudio
   gate: "3"
 ---
@@ -33,7 +33,8 @@ Do not open the other files. The only exceptions are the two section
 pointers named in place in this file (the reference procedure in Step 3 and
 the image methods in Step 8) and `skills/design-lock/references/panel-styles.md`,
 which any surface reads when `## Shapes` in the session `DESIGN.md` names a
-panel style. On direct invocation with no CONTEXT-LOCK
+panel style (`skills/design-lock/references/physical.md` in its place when the
+style is Physical, and the `physical-*.md` files it sends you to, no others). On direct invocation with no CONTEXT-LOCK
 block, declare the surface in the Surface-Fit Check (Step 0) and pick the
 file from that.
 
