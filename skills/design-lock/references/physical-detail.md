@@ -26,6 +26,22 @@ builds it. More than three is a prop shop.
   a box stops at the corner, and the eye finds that corner.
 - **No two alike.** A different outline first, then a different hand (`seed`),
   clay and faults. The same outline in another size is a copy.
+- **The kind before the wear.** One kind is made in several ways, and that is
+  the first thing to tell apart. Books: leather with raised bands and gilding,
+  cloth, cloth in a paper jacket, paperback, thread-sewn. Each wears in its own
+  way: leather cracks and peels, cloth goes pale and frays at the joints, a jacket
+  creases, chips and slips to show the cloth, a paperback's spine breaks white.
+- **What is printed wears with it.** A title, a stamp or gilding is part of
+  the material in the model, so a crease cuts through it and rubbing takes it
+  off. Words laid on by the page stay brand new and give the thing away.
+- **Big enough to see.** At page size a crease needs .4 to 1px of height, a band
+  about 1.7; .05 is nothing. Give the size of a grain in page px: one unit off
+  turned dried water into gravel.
+- **Dark where they touch.** Things that stand or lie close need a dark line
+  between them: `crowd: 1` in `stage()`.
+
+How many of these a screen may carry is settled in `physical.md`, under "How far
+they may differ".
 
 Look at a real photo of such a place before the first render and beside every
 crop after it. What a photo of a shelf teaches: most of it is in shade, the

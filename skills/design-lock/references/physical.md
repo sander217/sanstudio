@@ -1,10 +1,10 @@
 # Physical
 
 Read this only when `## Shapes` in the session `DESIGN.md` says `Panel style:
-Physical`. The numbers come from eight screens: a hike planned on a phone, built
+Physical`. The numbers come from ten screens: a hike planned on a phone, built
 three times, a home library on a desktop, a café's closing count, and a till, a
-bookshelf, a house's lamps, a pottery kiln and a potter's drying shelf on a
-phone.
+bookshelf, a house's lamps, a pottery kiln, a potter's drying shelf, a bookcase
+and an inbox on a phone.
 
 **The idea.** The whole screen is one real situation, and the data is made of
 its material. In the hike, contour lines are pressed into a sheet of paper;
@@ -120,11 +120,28 @@ one in ten sizes. Light reaches only part of the scene, and shadows fall from
 one thing onto the next. `physical-detail.md` has the list, and wood, stone,
 brass and pots made so.
 
+**How far they may differ depends on the job.** Decide it before modelling and
+write it beside "What carries what".
+
+- **Chosen by looking** (books, records, pots): let them differ in everything,
+  how they are made, what they are made of, what happened to them. The colours
+  may stay close, for they are one kind.
+- **Rows read for their words** (an inbox, a form, a list): one material in one
+  colour, the one it has in life. Envelopes are white, and one in a dozen is
+  kraft because it came with a parcel. They differ only by what time and hands
+  leave behind: a little warmer with age, from the edges in; a crease; an edge
+  that was cut, torn or peeled open. No stains, stamps, prints or tints. An inbox
+  where each letter had its own paper, stain and stamp was turned down as too
+  much for such a dense screen.
+
 - **Few layers, each its own stuff.** Six or seven, thick enough to throw a
   shadow on the next, and told apart by surface before colour (in the hike crumbs,
   cracked clay, split slate, speckled stone and snow).
 - **A quiet ground.** Paper, walnut or felt looks smooth until you lean in. What shows from a
-  distance is the light falling off slowly across it.
+  distance is the light falling off slowly across it. Quiet is not empty: what
+  detail it has comes from the subject, pressed in thin and in its own colour
+  (contour lines round the hike's cut, words of the chosen book on the wall round
+  the bookcase, the postmark on the envelope that holds the inbox).
 - **Hairlines.** A pressed line is no wider than the thinnest stroke of the type
   and has a dark side only. A white rim all along it is an emboss filter.
 - **Edges tell the material.** A cut sheet shows its thickness and a torn,
@@ -183,9 +200,10 @@ Take the first one that fits and write which in `docs/decisions.md`.
   scene itself.
 - **Thin things need a second way in.** A spine 18px wide is no target. Sliding
   along the row chooses, and the name shows large in one fixed place.
-- **Leave it out** for dense tables, mail, code and long text, for a screen
+- **Leave it out** for dense tables, code and long text, for a screen
   watched or worked at for hours, and for anything used while driving. Such a screen inside a Physical product
-  is plain solid panels on the scene's ground colour.
+  is plain solid panels on the scene's ground colour. A short list on a phone,
+  like an inbox, can be Physical with the calm rows described above.
 - **Honest physics.** When the light carries a fact (sun or shade at 09:00), it is
   computed from the data and the words agree with the picture.
 
@@ -212,7 +230,8 @@ Take the first one that fits and write which in `docs/decisions.md`.
 - **Ask why.** Point at every material and thing and say why it is in this
   place. No answer, or "for the look", and it goes.
 - **Two of a kind.** Take any two at 3x and name three differences besides size
-  and colour.
+  and colour. For rows read for their words, turn it round: at page size the
+  names come first, and no row stands out unless it means something.
 - **Take the material away.** Picture the same screen as an ordinary list or
   chart. Name what it no longer says, or what the person no longer does by hand
   (a coin lifted out of the row before it is booked). Nothing to name means the
