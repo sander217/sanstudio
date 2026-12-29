@@ -152,6 +152,7 @@ words(); stage($('cv'), 390, 844, MAPS, { again: ask }).catch(() => null).then(s
   0 for reduced motion.
 - `paint('parts', g => ...)` prints on a set before it is lit: titles on spines,
   a band, a stripe. Words that belong to a moving thing go there, in the page as text too.
+  Call it again in `again`, or the words are gone after the browser drops the picture.
 - `look(x, y, w, h)` gives how bright the lit picture is behind some words, 0 to
   1. Above .18 dark ink reads better, below it white. Ask once the light has settled.
 - `stage()` gives null without WebGL2. Hide the canvas then: the ground colour,
